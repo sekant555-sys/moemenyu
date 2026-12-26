@@ -327,14 +327,13 @@ fun ProfileScreen(vm: AppViewModel) {
                         )
                     }
                     Spacer(Modifier.height(4.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column {
                         SettingsAction(
                             text = if (vm.updateChecking) "Проверяем…" else "Проверить обновления",
                             onClick = { vm.checkForUpdatesManually() },
                         )
-                        Spacer(Modifier.weight(1f))
                         SettingsAction(
-                            text = "Релизы GitHub ↗",
+                            text = "Релизы на GitHub ↗",
                             onClick = {
                                 if (!openExternalUrl(context, vm.releasePageUrl())) vm.message = "Не удалось открыть ссылку"
                             },

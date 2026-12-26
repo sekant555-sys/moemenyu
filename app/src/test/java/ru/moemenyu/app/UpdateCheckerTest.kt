@@ -92,6 +92,17 @@ class UpdateCheckerTest {
     }
 
     @Test
+    fun releaseNotesAreShownAsPlainText() {
+        val raw = "**Что умеет**\n- Пункт один\n* Пункт два\n## Заголовок\n`код` и __важно__\n\n  Хвост  "
+        assertEquals(
+            "Что умеет\n• Пункт один\n• Пункт два\nЗаголовок\nкод и важно\nХвост",
+            UpdateChecker.plainNotes(raw),
+        )
+        assertEquals("", UpdateChecker.plainNotes("  \n "))
+        assertEquals("Обычный текст", UpdateChecker.plainNotes("Обычный текст"))
+    }
+
+    @Test
     fun updateEndpointsPointToTheProject() {
         assertEquals("https://api.github.com/repos/sekant555-sys/moemenyu/releases/latest", UpdateChecker.RELEASES_LATEST_URL)
         assertEquals("https://github.com/sekant555-sys/moemenyu/releases/latest", UpdateChecker.RELEASES_PAGE_URL)

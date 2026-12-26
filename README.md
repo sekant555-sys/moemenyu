@@ -32,6 +32,10 @@ Android-приложение — аналог «Лёгкости» только 
 |---|---|---|
 | ![cart stock](docs/screenshots/cart_stock_and_pantry.png) | ![budget](docs/screenshots/budget.png) | ![favorites](docs/screenshots/favorites.png) |
 
+| Профиль: обновления | Окно новой версии |
+|---|---|
+| ![profile updates](docs/screenshots/profile_updates.png) | ![update available](docs/screenshots/update_available.png) |
+
 Больше экранов — в [docs/screenshots](docs/screenshots).
 
 ## Что умеет
@@ -78,10 +82,10 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 
 ## Тесты
 
-23 JVM-теста, все проходят:
+24 JVM-теста, все проходят:
 
 - `CatalogAndEngineTest` (18): целостность каталога, диеты/аллергии/техника/число приёмов пищи, отсутствие повторов и пары «впрок», укладывание в бюджет и честный перерасход, влияние избранного, замена блюда, округление упаковок, продукты дома, заготовки (полное и частичное вычитание), акции, сериализация состояния (включая настройку обновлений и пропущенную версию), форматирование.
-- `UpdateCheckerTest` (5): нормализация и числовое сравнение версий, разбор JSON релиза GitHub с APK-ассетом и без него, игнорирование черновиков/пре-релизов/битых ответов, адреса API и страницы релизов.
+- `UpdateCheckerTest` (6): нормализация и числовое сравнение версий, разбор JSON релиза GitHub с APK-ассетом и без него, игнорирование черновиков/пре-релизов/битых ответов, превращение Markdown-заметок релиза в простой текст, адреса API и страницы релизов.
 
 ## Структура проекта
 
@@ -124,7 +128,7 @@ python tools\build_catalog.py
 
 ## Как выпустить новую версию
 
-1. Обновите версию в `gradle.properties` (`APP_VERSION_NAME=1.1`, `APP_VERSION_CODE=2`) — или соберите разово: `.\gradlew.bat assembleDebug -PAPP_VERSION_NAME=1.1 -PAPP_VERSION_CODE=2`.
+1. Обновите версию в `gradle.properties` (`APP_VERSION_NAME=1.1`, `APP_VERSION_CODE=2`) — или переопределите её при сборке (в PowerShell аргументы с `=` берите в кавычки): `.\gradlew.bat assembleDebug "-PAPP_VERSION_NAME=1.1" "-PAPP_VERSION_CODE=2"`.
 2. Соберите APK и положите копию в `dist/MoeMenu-1.1.apk`, закоммитьте изменения и поставьте тег `v1.1`.
 3. Создайте GitHub Release с тегом `v1.1` и прикрепите к нему APK:
 

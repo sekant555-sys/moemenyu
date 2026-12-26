@@ -46,6 +46,20 @@ object UpdateChecker {
     fun isNewer(remote: String, current: String): Boolean =
         normalizeVersion(remote).isNotEmpty() && compareVersions(remote, current) > 0
 
+    /** Turns Markdown release notes into compact plain text for the in-app dialog. */
+    fun plainNotes(notes: String): String = notes.lineSequence()
+        .map { raw ->
+            var line = raw.trim()
+            line = line.replace(Regex("\\*\\*(.+?)\\*\\*")) { it.groupValues[1] }
+            line = line.replace(Regex("__(.+?)__")) { it.groupValues[1] }
+            line = line.replace("`", "")
+            line = line.replace(Regex("^#{1,6}\\s*"), "")
+            line = line.replace(Regex("^[-*]\\s+"), "• ")
+            line
+        }
+        .filter { it.isNotBlank() }
+        .joinToString("\n")
+
     /** Parses a GitHub "release" object. Drafts, pre-releases and malformed payloads are ignored. */
     fun parseRelease(json: String): UpdateInfo? = runCatching {
         val root = JSONObject(json)

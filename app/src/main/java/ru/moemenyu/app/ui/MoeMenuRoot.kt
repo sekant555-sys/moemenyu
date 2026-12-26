@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import ru.moemenyu.app.data.UpdateChecker
 import ru.moemenyu.app.data.UpdateInfo
 import ru.moemenyu.app.ui.components.EmojiTile
 import ru.moemenyu.app.ui.components.openExternalUrl
@@ -129,7 +130,7 @@ private fun UpdateAvailableDialog(
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )
-                val notes = info.notes.trim()
+                val notes = UpdateChecker.plainNotes(info.notes)
                 if (notes.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
                     Text("Что нового", style = MaterialTheme.typography.titleSmall, color = colors.onSurface)
