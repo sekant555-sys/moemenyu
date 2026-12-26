@@ -1,0 +1,732 @@
+[
+ {
+  "ingredientId": "milk",
+  "title": "Молоко 3,2%",
+  "packSize": 930,
+  "packLabel": "бутылка 0,93 л",
+  "unit": "ml",
+  "price": 89,
+  "oldPrice": 109,
+  "discountPercent": 18
+ },
+ {
+  "ingredientId": "kefir",
+  "title": "Кефир 2,5%",
+  "packSize": 900,
+  "packLabel": "бутылка 0,9 л",
+  "unit": "ml",
+  "price": 79,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "sour_cream",
+  "title": "Сметана 15%",
+  "packSize": 300,
+  "packLabel": "стаканчик 300 г",
+  "unit": "ml",
+  "price": 129,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "cottage_cheese",
+  "title": "Творог 5%",
+  "packSize": 300,
+  "packLabel": "упаковка 300 г",
+  "unit": "g",
+  "price": 149,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "cheese",
+  "title": "Сыр «Российский»",
+  "packSize": 200,
+  "packLabel": "упаковка 200 г",
+  "unit": "g",
+  "price": 279,
+  "oldPrice": 329,
+  "discountPercent": 15
+ },
+ {
+  "ingredientId": "butter",
+  "title": "Масло сливочное 82,5%",
+  "packSize": 180,
+  "packLabel": "упаковка 180 г",
+  "unit": "g",
+  "price": 199,
+  "oldPrice": 229,
+  "discountPercent": 13
+ },
+ {
+  "ingredientId": "yogurt",
+  "title": "Йогурт натуральный",
+  "packSize": 300,
+  "packLabel": "стаканчик 300 г",
+  "unit": "g",
+  "price": 89,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "eggs",
+  "title": "Яйца куриные С1",
+  "packSize": 10,
+  "packLabel": "упаковка 10 шт",
+  "unit": "pcs",
+  "price": 109,
+  "oldPrice": 129,
+  "discountPercent": 16
+ },
+ {
+  "ingredientId": "chicken_fillet",
+  "title": "Куриное филе",
+  "packSize": 900,
+  "packLabel": "лоток 900 г",
+  "unit": "g",
+  "price": 289,
+  "oldPrice": 349,
+  "discountPercent": 17
+ },
+ {
+  "ingredientId": "chicken_thigh",
+  "title": "Куриные бёдра",
+  "packSize": 900,
+  "packLabel": "лоток 900 г",
+  "unit": "g",
+  "price": 219,
+  "oldPrice": 259,
+  "discountPercent": 15
+ },
+ {
+  "ingredientId": "chicken_mince",
+  "title": "Фарш куриный",
+  "packSize": 500,
+  "packLabel": "лоток 500 г",
+  "unit": "g",
+  "price": 199,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "minced_meat",
+  "title": "Фарш «Домашний»",
+  "packSize": 500,
+  "packLabel": "лоток 500 г",
+  "unit": "g",
+  "price": 279,
+  "oldPrice": 319,
+  "discountPercent": 13
+ },
+ {
+  "ingredientId": "pork_neck",
+  "title": "Свиная шея",
+  "packSize": 700,
+  "packLabel": "лоток 700 г",
+  "unit": "g",
+  "price": 329,
+  "oldPrice": 399,
+  "discountPercent": 18
+ },
+ {
+  "ingredientId": "beef_pulp",
+  "title": "Говядина (лопатка)",
+  "packSize": 700,
+  "packLabel": "лоток 700 г",
+  "unit": "g",
+  "price": 549,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "turkey_fillet",
+  "title": "Филе индейки",
+  "packSize": 700,
+  "packLabel": "лоток 700 г",
+  "unit": "g",
+  "price": 399,
+  "oldPrice": 459,
+  "discountPercent": 13
+ },
+ {
+  "ingredientId": "sausages",
+  "title": "Сосиски молочные",
+  "packSize": 400,
+  "packLabel": "упаковка 400 г",
+  "unit": "g",
+  "price": 199,
+  "oldPrice": 229,
+  "discountPercent": 13
+ },
+ {
+  "ingredientId": "ham",
+  "title": "Ветчина из индейки",
+  "packSize": 300,
+  "packLabel": "упаковка 300 г",
+  "unit": "g",
+  "price": 179,
+  "oldPrice": 209,
+  "discountPercent": 14
+ },
+ {
+  "ingredientId": "broth_homemade",
+  "title": "Бульон куриный (домашний)",
+  "packSize": 1000,
+  "packLabel": "бульон 1 л",
+  "unit": "ml",
+  "price": 149,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "cutlets_homemade",
+  "title": "Котлеты домашние",
+  "packSize": 500,
+  "packLabel": "лоток 500 г (4 шт)",
+  "unit": "g",
+  "price": 279,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "pollock",
+  "title": "Филе минтая",
+  "packSize": 400,
+  "packLabel": "упаковка 400 г",
+  "unit": "g",
+  "price": 199,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "cod",
+  "title": "Филе трески",
+  "packSize": 300,
+  "packLabel": "упаковка 300 г",
+  "unit": "g",
+  "price": 259,
+  "oldPrice": 309,
+  "discountPercent": 16
+ },
+ {
+  "ingredientId": "pink_salmon",
+  "title": "Филе горбуши",
+  "packSize": 300,
+  "packLabel": "упаковка 300 г",
+  "unit": "g",
+  "price": 399,
+  "oldPrice": 469,
+  "discountPercent": 15
+ },
+ {
+  "ingredientId": "canned_tuna",
+  "title": "Тунец консервированный",
+  "packSize": 185,
+  "packLabel": "банка 185 г",
+  "unit": "g",
+  "price": 129,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "shrimp",
+  "title": "Креветки очищенные",
+  "packSize": 400,
+  "packLabel": "упаковка 400 г",
+  "unit": "g",
+  "price": 369,
+  "oldPrice": 429,
+  "discountPercent": 14
+ },
+ {
+  "ingredientId": "potato",
+  "title": "Картофель",
+  "packSize": 1000,
+  "packLabel": "весовой, 1 кг",
+  "unit": "g",
+  "price": 39,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "onion",
+  "title": "Лук репчатый",
+  "packSize": 1000,
+  "packLabel": "весовой, 1 кг",
+  "unit": "g",
+  "price": 35,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "carrot",
+  "title": "Морковь",
+  "packSize": 1000,
+  "packLabel": "весовая, 1 кг",
+  "unit": "g",
+  "price": 39,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "cabbage",
+  "title": "Капуста белокочанная",
+  "packSize": 1000,
+  "packLabel": "весовая, 1 кг",
+  "unit": "g",
+  "price": 35,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "beetroot",
+  "title": "Свёкла",
+  "packSize": 1000,
+  "packLabel": "весовая, 1 кг",
+  "unit": "g",
+  "price": 39,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "tomato",
+  "title": "Помидоры",
+  "packSize": 500,
+  "packLabel": "упаковка 500 г",
+  "unit": "g",
+  "price": 199,
+  "oldPrice": 249,
+  "discountPercent": 20
+ },
+ {
+  "ingredientId": "cucumber",
+  "title": "Огурцы свежие",
+  "packSize": 500,
+  "packLabel": "упаковка 500 г",
+  "unit": "g",
+  "price": 149,
+  "oldPrice": 179,
+  "discountPercent": 17
+ },
+ {
+  "ingredientId": "bell_pepper",
+  "title": "Перец болгарский",
+  "packSize": 500,
+  "packLabel": "упаковка 500 г",
+  "unit": "g",
+  "price": 199,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "zucchini",
+  "title": "Кабачки",
+  "packSize": 500,
+  "packLabel": "упаковка 500 г",
+  "unit": "g",
+  "price": 89,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "eggplant",
+  "title": "Баклажаны",
+  "packSize": 500,
+  "packLabel": "упаковка 500 г",
+  "unit": "g",
+  "price": 149,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "broccoli",
+  "title": "Капуста брокколи",
+  "packSize": 400,
+  "packLabel": "упаковка 400 г",
+  "unit": "g",
+  "price": 139,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "pumpkin",
+  "title": "Тыква",
+  "packSize": 1000,
+  "packLabel": "весовая, 1 кг",
+  "unit": "g",
+  "price": 49,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "mushrooms",
+  "title": "Шампиньоны",
+  "packSize": 400,
+  "packLabel": "лоток 400 г",
+  "unit": "g",
+  "price": 139,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "garlic",
+  "title": "Чеснок",
+  "packSize": 100,
+  "packLabel": "упаковка 100 г",
+  "unit": "g",
+  "price": 39,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "greens",
+  "title": "Зелень свежая (укроп, петрушка)",
+  "packSize": 100,
+  "packLabel": "пучок 100 г",
+  "unit": "g",
+  "price": 59,
+  "oldPrice": 79,
+  "discountPercent": 25
+ },
+ {
+  "ingredientId": "avocado",
+  "title": "Авокадо",
+  "packSize": 1,
+  "packLabel": "1 шт",
+  "unit": "pcs",
+  "price": 99,
+  "oldPrice": 129,
+  "discountPercent": 23
+ },
+ {
+  "ingredientId": "banana",
+  "title": "Бананы",
+  "packSize": 1000,
+  "packLabel": "весовые, 1 кг",
+  "unit": "g",
+  "price": 109,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "apple",
+  "title": "Яблоки",
+  "packSize": 1000,
+  "packLabel": "весовые, 1 кг",
+  "unit": "g",
+  "price": 99,
+  "oldPrice": 119,
+  "discountPercent": 17
+ },
+ {
+  "ingredientId": "rice",
+  "title": "Рис круглозёрный",
+  "packSize": 900,
+  "packLabel": "пакет 900 г",
+  "unit": "g",
+  "price": 109,
+  "oldPrice": 129,
+  "discountPercent": 16
+ },
+ {
+  "ingredientId": "buckwheat",
+  "title": "Гречка ядрица",
+  "packSize": 900,
+  "packLabel": "пакет 900 г",
+  "unit": "g",
+  "price": 89,
+  "oldPrice": 109,
+  "discountPercent": 18
+ },
+ {
+  "ingredientId": "oatmeal",
+  "title": "Овсяные хлопья",
+  "packSize": 500,
+  "packLabel": "пакет 500 г",
+  "unit": "g",
+  "price": 69,
+  "oldPrice": 89,
+  "discountPercent": 22
+ },
+ {
+  "ingredientId": "pearl_barley",
+  "title": "Перловка",
+  "packSize": 800,
+  "packLabel": "пакет 800 г",
+  "unit": "g",
+  "price": 49,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "pasta",
+  "title": "Макароны «Рожки»",
+  "packSize": 450,
+  "packLabel": "пачка 450 г",
+  "unit": "g",
+  "price": 89,
+  "oldPrice": 109,
+  "discountPercent": 18
+ },
+ {
+  "ingredientId": "flour",
+  "title": "Мука пшеничная",
+  "packSize": 2000,
+  "packLabel": "пакет 2 кг",
+  "unit": "g",
+  "price": 59,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "sugar",
+  "title": "Сахар-песок",
+  "packSize": 1000,
+  "packLabel": "пакет 1 кг",
+  "unit": "g",
+  "price": 79,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "salt",
+  "title": "Соль поваренная",
+  "packSize": 1000,
+  "packLabel": "пачка 1 кг",
+  "unit": "g",
+  "price": 19,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "black_pepper",
+  "title": "Перец чёрный молотый",
+  "packSize": 50,
+  "packLabel": "пачка 50 г",
+  "unit": "g",
+  "price": 59,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "veg_oil",
+  "title": "Масло растительное",
+  "packSize": 900,
+  "packLabel": "бутылка 0,9 л",
+  "unit": "ml",
+  "price": 119,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "tomato_paste",
+  "title": "Томатная паста",
+  "packSize": 380,
+  "packLabel": "банка 380 г",
+  "unit": "g",
+  "price": 109,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "canned_tomatoes",
+  "title": "Томаты резаные консервированные",
+  "packSize": 400,
+  "packLabel": "банка 400 г",
+  "unit": "g",
+  "price": 119,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "soy_sauce",
+  "title": "Соевый соус",
+  "packSize": 250,
+  "packLabel": "бутылка 250 мл",
+  "unit": "ml",
+  "price": 189,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "mayonnaise",
+  "title": "Майонез «Провансаль»",
+  "packSize": 380,
+  "packLabel": "банка 380 г",
+  "unit": "g",
+  "price": 139,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "honey",
+  "title": "Мёд цветочный",
+  "packSize": 500,
+  "packLabel": "банка 500 г",
+  "unit": "g",
+  "price": 249,
+  "oldPrice": 299,
+  "discountPercent": 17
+ },
+ {
+  "ingredientId": "walnuts",
+  "title": "Орехи грецкие",
+  "packSize": 150,
+  "packLabel": "пакет 150 г",
+  "unit": "g",
+  "price": 399,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "olives",
+  "title": "Оливки без косточки",
+  "packSize": 250,
+  "packLabel": "банка 250 г",
+  "unit": "g",
+  "price": 189,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "corn_canned",
+  "title": "Кукуруза сахарная консервированная",
+  "packSize": 340,
+  "packLabel": "банка 340 г",
+  "unit": "g",
+  "price": 79,
+  "oldPrice": 99,
+  "discountPercent": 20
+ },
+ {
+  "ingredientId": "beans_canned",
+  "title": "Фасоль красная консервированная",
+  "packSize": 400,
+  "packLabel": "банка 400 г",
+  "unit": "g",
+  "price": 89,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "lentils",
+  "title": "Чечевица зелёная",
+  "packSize": 450,
+  "packLabel": "пакет 450 г",
+  "unit": "g",
+  "price": 89,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "chickpeas",
+  "title": "Нут",
+  "packSize": 450,
+  "packLabel": "пакет 450 г",
+  "unit": "g",
+  "price": 109,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "jam_homemade",
+  "title": "Варенье домашнее",
+  "packSize": 500,
+  "packLabel": "банка 500 г",
+  "unit": "g",
+  "price": 149,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "pickles_homemade",
+  "title": "Огурцы солёные (домашние)",
+  "packSize": 1000,
+  "packLabel": "банка 1 л",
+  "unit": "g",
+  "price": 159,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "sauerkraut_homemade",
+  "title": "Капуста квашеная (домашняя)",
+  "packSize": 500,
+  "packLabel": "банка 500 г",
+  "unit": "g",
+  "price": 119,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "tomato_sauce_homemade",
+  "title": "Соус томатный домашний",
+  "packSize": 350,
+  "packLabel": "баночка 350 г",
+  "unit": "g",
+  "price": 119,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "water",
+  "title": "Вода питьевая",
+  "packSize": 1000,
+  "packLabel": "из-под крана",
+  "unit": "ml",
+  "price": 0,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "bread_sliced",
+  "title": "Хлеб белый нарезной",
+  "packSize": 350,
+  "packLabel": "половина 350 г",
+  "unit": "g",
+  "price": 49,
+  "oldPrice": 59,
+  "discountPercent": 17
+ },
+ {
+  "ingredientId": "bread_borodinsky",
+  "title": "Хлеб «Бородинский»",
+  "packSize": 300,
+  "packLabel": "половина 300 г",
+  "unit": "g",
+  "price": 59,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "lavash",
+  "title": "Лаваш тонкий",
+  "packSize": 200,
+  "packLabel": "упаковка 200 г",
+  "unit": "g",
+  "price": 59,
+  "oldPrice": null,
+  "discountPercent": 0
+ },
+ {
+  "ingredientId": "frozen_veg",
+  "title": "Овощная смесь «Мексика» (заморозка)",
+  "packSize": 400,
+  "packLabel": "пакет 400 г",
+  "unit": "g",
+  "price": 129,
+  "oldPrice": 159,
+  "discountPercent": 19
+ },
+ {
+  "ingredientId": "frozen_berries",
+  "title": "Ягоды замороженные",
+  "packSize": 300,
+  "packLabel": "пакет 300 г",
+  "unit": "g",
+  "price": 149,
+  "oldPrice": 179,
+  "discountPercent": 17
+ }
+]

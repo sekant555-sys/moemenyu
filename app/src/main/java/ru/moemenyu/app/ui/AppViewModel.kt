@@ -1,0 +1,492 @@
+package ru.moemenyu.app.ui
+
+import android.app.Application
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import ru.moemenyu.app.BuildConfig
+import ru.moemenyu.app.data.Allergens
+import ru.moemenyu.app.data.Appliances
+import ru.moemenyu.app.data.Cart
+import ru.moemenyu.app.data.Catalog
+import ru.moemenyu.app.data.CatalogLoader
+import ru.moemenyu.app.data.Diet
+import ru.moemenyu.app.data.Dislikes
+import ru.moemenyu.app.data.Ingredient
+import ru.moemenyu.app.data.Pantry
+import ru.moemenyu.app.data.PersistedState
+import ru.moemenyu.app.data.Profile
+import ru.moemenyu.app.data.Recipe
+import ru.moemenyu.app.data.UpdateChecker
+import ru.moemenyu.app.data.UpdateInfo
+import ru.moemenyu.app.data.UpdateRepository
+import ru.moemenyu.app.data.UserStore
+import ru.moemenyu.app.data.WeekPlan
+import ru.moemenyu.app.domain.MenuGenerator
+import kotlin.random.Random
+
+sealed interface Screen {
+    data object Welcome : Screen
+    data object Onboarding : Screen
+    data class Main(val tab: Int = 0) : Screen
+    data class Recipe(val recipeId: String, val day: Int? = null, val mealType: String? = null) : Screen
+    data object Budget : Screen
+    data object Stock : Screen
+}
+
+object Tabs {
+    const val MENU = 0
+    const val CART = 1
+    const val FAVORITES = 2
+    const val PROFILE = 3
+}
+
+class AppViewModel(app: Application) : AndroidViewModel(app) {
+
+    private val catalog: Catalog = loadCatalog(app)
+    private val store = UserStore(app)
+    private val generator = MenuGenerator(catalog)
+
+    val catalogData: Catalog get() = catalog
+
+    var profile by mutableStateOf<Profile?>(null)
+        private set
+    var plan by mutableStateOf<WeekPlan?>(null)
+        private set
+    var cart by mutableStateOf<Cart?>(null)
+        private set
+    var favorites by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var checked by mutableStateOf<Set<String>>(emptySet())
+        private set
+
+    var screen by mutableStateOf<Screen>(Screen.Welcome)
+        private set
+    private val backStack = mutableStateListOf<Screen>()
+
+    // Onboarding / editing
+    var editing by mutableStateOf(false)
+        private set
+    var onboardingStep by mutableStateOf(0)
+        private set
+    var draft by mutableStateOf(Profile())
+        private set
+    var onboardingError by mutableStateOf<String?>(null)
+
+    // UI-only state
+    var selectedDay by mutableStateOf(0)
+    var message by mutableStateOf<String?>(null)
+    var showResetDialog by mutableStateOf(false)
+
+    // Update check (GitHub Releases) — the only network feature, can be disabled in Profile
+    private val updateRepository = UpdateRepository()
+    var updateInfo by mutableStateOf<UpdateInfo?>(null)
+        private set
+    var updateChecking by mutableStateOf(false)
+        private set
+    var lastUpdateCheck by mutableStateOf<String?>(null)
+        private set
+    var skippedUpdateVersion by mutableStateOf<String?>(null)
+        private set
+    val currentVersionName: String get() = BuildConfig.VERSION_NAME
+
+    private val rng = Random(System.currentTimeMillis())
+    private val allergenIds = Allergens.options.map { it.id }.toSet()
+    private val dislikeIds = Dislikes.options.map { it.id }.toSet()
+    private val dietIds = Diet.options.map { it.id }.toSet()
+    private val pantryIds = Pantry.ids.toSet()
+
+    init {
+        restore()
+        checkForUpdatesOnStart()
+    }
+
+    // ------------------------------ Bootstrap -------------------------------
+
+    private fun loadCatalog(context: Context): Catalog {
+        val assets = context.assets
+        fun read(name: String): String = assets.open("catalog/$name").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        return CatalogLoader.parse(
+            read("departments.json"), read("ingredients.json"),
+            read("products.json"), read("recipes.json"),
+        )
+    }
+
+    private fun restore() {
+        val persisted = store.load()
+        skippedUpdateVersion = persisted.skippedUpdateVersion
+        val savedProfile = persisted.profile?.let { normalize(it) }
+        if (savedProfile != null) {
+            profile = savedProfile
+            favorites = persisted.favorites.filter { it in catalog.recipeById }.toSet()
+            val savedPlan = persisted.plan?.takeIf { pl ->
+                pl.slots.isNotEmpty() && pl.slots.all { it.recipeId in catalog.recipeById && it.day in 0..6 && it.portions > 0.0 }
+            }
+            if (savedPlan != null) {
+                val rebuiltCart = generator.buildCart(savedProfile, savedPlan)
+                plan = savedPlan.copy(withinBudget = rebuiltCart.withinBudget)
+                cart = rebuiltCart
+                checked = persisted.checked.filter { id -> rebuiltCart.lines.any { it.ingredientId == id } }.toSet()
+            }
+        }
+        screen = if (profile != null && plan != null) Screen.Main(Tabs.MENU) else Screen.Welcome
+    }
+
+    private fun normalize(p: Profile): Profile {
+        val stock = p.stock.filter { (id, amount) ->
+            val ing = catalog.ingredientById[id]
+            ing != null && ing.homemade && amount > 0.0
+        }
+        return p.copy(
+            adults = p.adults.coerceIn(1, 6),
+            kids = p.kids.coerceIn(0, 6),
+            mealsPerDay = p.mealsPerDay.coerceIn(2, 4),
+            budget = ((p.budget + 250) / 500 * 500).coerceIn(3000, 15000),
+            appliances = p.appliances.filter { it in Appliances.ids }.toSet(),
+            diet = if (p.diet in dietIds) p.diet else "any",
+            allergens = p.allergens.filter { it in allergenIds }.toSet(),
+            dislikes = p.dislikes.filter { it in dislikeIds }.toSet(),
+            pantry = p.pantry.filter { it in pantryIds }.toSet(),
+            stock = stock,
+        )
+    }
+
+    private fun persist() {
+        store.save(
+            PersistedState(
+                profile = profile,
+                plan = plan,
+                favorites = favorites,
+                checked = checked,
+                skippedUpdateVersion = skippedUpdateVersion,
+            )
+        )
+    }
+
+    private fun newSeed(): Long = rng.nextLong() and 0x7FFF_FFFF_FFFF_FFFFL
+
+    // ------------------------------ Navigation ------------------------------
+
+    val canGoBack: Boolean get() = backStack.isNotEmpty()
+
+    fun navigate(next: Screen) {
+        backStack.add(screen)
+        screen = next
+    }
+
+    fun back(): Boolean {
+        if (backStack.isEmpty()) return false
+        screen = backStack.removeAt(backStack.lastIndex)
+        return true
+    }
+
+    fun switchTab(tab: Int) {
+        backStack.clear()
+        screen = Screen.Main(tab)
+    }
+
+    fun openRecipe(recipeId: String, day: Int? = null, mealType: String? = null) {
+        if (recipeId !in catalog.recipeById) return
+        navigate(Screen.Recipe(recipeId, day, mealType))
+    }
+
+    fun openBudget() = navigate(Screen.Budget)
+    fun openStock() = navigate(Screen.Stock)
+
+    // ------------------------------- Onboarding -----------------------------
+
+    fun startOnboarding() {
+        draft = profile ?: Profile()
+        editing = profile != null
+        onboardingStep = 0
+        onboardingError = null
+        if (screen is Screen.Welcome) {
+            backStack.clear()
+            screen = Screen.Onboarding
+        } else {
+            navigate(Screen.Onboarding)
+        }
+    }
+
+    fun editProfile(startStep: Int = 0) {
+        val current = profile ?: return
+        draft = current
+        editing = true
+        onboardingStep = startStep.coerceIn(0, 4)
+        onboardingError = null
+        navigate(Screen.Onboarding)
+    }
+
+    fun updateDraft(transform: (Profile) -> Profile) {
+        draft = transform(draft)
+    }
+
+    fun updateDraftStock(ingredient: Ingredient, count: Int) {
+        val step = ingredient.stockStep
+        if (step <= 0.0) return
+        val stock = draft.stock.toMutableMap()
+        if (count <= 0) stock.remove(ingredient.id) else stock[ingredient.id] = step * count
+        draft = draft.copy(stock = stock)
+    }
+
+    fun onboardingNext() {
+        if (onboardingStep < 4) {
+            onboardingStep++
+            onboardingError = null
+        } else {
+            submitOnboarding()
+        }
+    }
+
+    fun onboardingBack() {
+        if (onboardingStep > 0) {
+            onboardingStep--
+            onboardingError = null
+        } else {
+            back()
+        }
+    }
+
+    fun onboardingCanGoBack(): Boolean = onboardingStep > 0 || backStack.isNotEmpty()
+
+    fun submitOnboarding() {
+        val newProfile = normalize(draft)
+        val result = generator.generate(newProfile, newSeed(), favorites)
+        if (result.error != null || result.plan == null || result.cart == null) {
+            onboardingError = result.error ?: "Не получилось собрать меню. Измените настройки и попробуйте ещё раз."
+            return
+        }
+        val wasEditing = editing && backStack.any { it is Screen.Main }
+        profile = newProfile
+        plan = result.plan
+        cart = result.cart
+        checked = emptySet()
+        onboardingError = null
+        editing = false
+        selectedDay = 0
+        backStack.clear()
+        persist()
+        screen = Screen.Main(if (wasEditing) Tabs.PROFILE else Tabs.MENU)
+        message = if (wasEditing) "Меню пересобрано с новыми настройками" else null
+        checkForUpdatesOnStart()
+    }
+
+    // ------------------------------- Generation -----------------------------
+
+    fun regenerate() {
+        val p = profile ?: return
+        val previous = plan
+        var result = generator.generate(p, newSeed(), favorites)
+        var tries = 0
+        while (result.error == null && previous != null && result.plan?.slots == previous.slots && tries < 5) {
+            result = generator.generate(p, newSeed(), favorites)
+            tries++
+        }
+        if (result.error != null || result.plan == null || result.cart == null) {
+            message = result.error ?: "Не получилось собрать меню"
+            return
+        }
+        plan = result.plan
+        cart = result.cart
+        checked = emptySet()
+        persist()
+        message = if (result.cart.withinBudget) "Собрали новое меню на неделю" else "Новое меню готово, но оно выходит за бюджет"
+    }
+
+    /** Replaces the dish in the given slot; returns the new recipe id or null. */
+    fun swapMeal(day: Int, mealType: String): String? {
+        val p = profile ?: return null
+        val currentPlan = plan ?: return null
+        val updated = generator.swapMeal(p, currentPlan, day, mealType, favorites, newSeed())
+        if (updated == null) {
+            message = "Другого подходящего блюда нет — попробуйте собрать меню заново или изменить настройки"
+            return null
+        }
+        val newCart = generator.buildCart(p, updated)
+        val finalPlan = updated.copy(withinBudget = newCart.withinBudget)
+        plan = finalPlan
+        cart = newCart
+        checked = checked.filter { id -> newCart.lines.any { it.ingredientId == id } }.toSet()
+        persist()
+        val newId = finalPlan.slot(day, mealType)?.recipeId
+        if (newId != null) message = "Заменили блюдо: «${catalog.recipeById[newId]?.title.orEmpty()}»"
+        return newId
+    }
+
+    fun swapFromRecipeScreen(day: Int?, mealType: String?) {
+        if (day == null || mealType == null) return
+        val newId = swapMeal(day, mealType) ?: return
+        val current = screen
+        if (current is Screen.Recipe) {
+            screen = Screen.Recipe(newId, day, mealType)
+        }
+    }
+
+    // --------------------------- Favorites & cart ---------------------------
+
+    fun toggleFavorite(recipeId: String) {
+        if (recipeId !in catalog.recipeById) return
+        favorites = if (recipeId in favorites) favorites - recipeId else favorites + recipeId
+        persist()
+    }
+
+    fun setFavorFavorites(value: Boolean) {
+        val p = profile ?: return
+        profile = p.copy(favorFavorites = value)
+        persist()
+    }
+
+    // ------------------------------ Updates ---------------------------------
+
+    /** Silent check on launch: only shows the dialog when a newer release exists and was not skipped. */
+    fun checkForUpdatesOnStart() {
+        val p = profile ?: return
+        if (!p.checkUpdates) return
+        if (updateChecking) return
+        if (plan == null) return
+        updateChecking = true
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { updateRepository.fetchLatest() }
+            updateChecking = false
+            result.onSuccess { info ->
+                if (UpdateChecker.isNewer(info.version, currentVersionName)) {
+                    lastUpdateCheck = "Доступна версия ${info.version}"
+                    if (info.version != skippedUpdateVersion) updateInfo = info
+                } else {
+                    lastUpdateCheck = "Установлена последняя версия $currentVersionName"
+                }
+            }
+        }
+    }
+
+    /** Explicit "Проверить обновления" from Profile: reports the result via snackbar. */
+    fun checkForUpdatesManually() {
+        if (updateChecking) return
+        updateChecking = true
+        lastUpdateCheck = null
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { updateRepository.fetchLatest() }
+            updateChecking = false
+            result.onSuccess { info ->
+                if (UpdateChecker.isNewer(info.version, currentVersionName)) {
+                    lastUpdateCheck = "Доступна версия ${info.version}"
+                    updateInfo = info
+                } else {
+                    lastUpdateCheck = "Установлена последняя версия $currentVersionName"
+                    message = "У вас последняя версия — $currentVersionName"
+                }
+            }.onFailure {
+                lastUpdateCheck = "Не удалось проверить обновления"
+                message = "Не удалось проверить обновления. Проверьте интернет и попробуйте ещё раз."
+            }
+        }
+    }
+
+    /** User tapped "Позже" or opened the download link: don't offer this version again. */
+    fun dismissUpdate() {
+        val info = updateInfo ?: return
+        skippedUpdateVersion = info.version
+        updateInfo = null
+        persist()
+    }
+
+    fun setCheckUpdates(value: Boolean) {
+        val p = profile ?: return
+        profile = p.copy(checkUpdates = value)
+        persist()
+        if (value) {
+            lastUpdateCheck = null
+            checkForUpdatesOnStart()
+        } else {
+            lastUpdateCheck = null
+            updateInfo = null
+        }
+    }
+
+    fun releasePageUrl(): String = UpdateChecker.RELEASES_PAGE_URL
+
+    fun toggleChecked(ingredientId: String) {
+        val currentCart = cart ?: return
+        if (currentCart.lines.none { it.ingredientId == ingredientId }) return
+        checked = if (ingredientId in checked) checked - ingredientId else checked + ingredientId
+        persist()
+    }
+
+    fun clearChecked() {
+        if (checked.isEmpty()) return
+        checked = emptySet()
+        persist()
+    }
+
+    // ------------------------------- Stock edit -----------------------------
+
+    fun updateStock(ingredient: Ingredient, count: Int) {
+        val p = profile ?: return
+        val step = ingredient.stockStep
+        if (step <= 0.0) return
+        val stock = p.stock.toMutableMap()
+        if (count <= 0) stock.remove(ingredient.id) else stock[ingredient.id] = step * count
+        val updated = p.copy(stock = stock)
+        profile = updated
+        val currentPlan = plan
+        if (currentPlan != null) {
+            val newCart = generator.buildCart(updated, currentPlan)
+            cart = newCart
+            plan = currentPlan.copy(withinBudget = newCart.withinBudget)
+            checked = checked.filter { id -> newCart.lines.any { it.ingredientId == id } }.toSet()
+        }
+        persist()
+    }
+
+    // --------------------------------- Reset --------------------------------
+
+    fun resetAll() {
+        showResetDialog = false
+        profile = null
+        plan = null
+        cart = null
+        favorites = emptySet()
+        checked = emptySet()
+        editing = false
+        draft = Profile()
+        onboardingStep = 0
+        onboardingError = null
+        selectedDay = 0
+        backStack.clear()
+        store.clear()
+        updateInfo = null
+        updateChecking = false
+        lastUpdateCheck = null
+        skippedUpdateVersion = null
+        screen = Screen.Welcome
+        message = "Все данные удалены"
+    }
+
+    // -------------------------------- Helpers -------------------------------
+
+    fun recipe(id: String): Recipe? = catalog.recipeById[id]
+
+    fun ingredient(id: String): Ingredient? = catalog.ingredientById[id]
+
+    fun consumeMessage() {
+        message = null
+    }
+
+    fun pantryIngredients(): List<Ingredient> = pantryIds.mapNotNull { catalog.ingredientById[it] }
+
+    companion object {
+        fun factory(app: Application): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = AppViewModel(app) as T
+        }
+    }
+}

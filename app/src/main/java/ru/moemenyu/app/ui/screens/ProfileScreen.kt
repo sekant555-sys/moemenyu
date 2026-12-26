@@ -1,0 +1,462 @@
+package ru.moemenyu.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import ru.moemenyu.app.R
+import ru.moemenyu.app.data.Diet
+import ru.moemenyu.app.data.Fmt
+import ru.moemenyu.app.data.Ingredient
+import ru.moemenyu.app.ui.AppViewModel
+import ru.moemenyu.app.ui.Tabs
+import ru.moemenyu.app.ui.components.EmojiTile
+import ru.moemenyu.app.ui.components.GradientSurface
+import ru.moemenyu.app.ui.components.HomemadeStockRows
+import ru.moemenyu.app.ui.components.ScreenHeader
+import ru.moemenyu.app.ui.components.SoftCard
+import ru.moemenyu.app.ui.components.openExternalUrl
+import ru.moemenyu.app.ui.mealWord
+import ru.moemenyu.app.ui.productWord
+
+@Composable
+fun StockScreen(vm: AppViewModel) {
+    val colors = MaterialTheme.colorScheme
+    val profile = vm.profile ?: return
+    val ingredients = vm.catalogData.homemadeIngredients
+    val count = profile.stockCount(ingredients)
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.background)
+            .statusBarsPadding()
+            .navigationBarsPadding(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        item {
+            ScreenHeader(
+                title = "Домашние заготовки",
+                subtitle = "Что уже приготовлено и стоит в кладовке",
+                onBack = { vm.back() },
+            )
+        }
+        item {
+            GradientSurface(modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().padding(20.dp)) {
+                    Text(
+                        "Запасы на неделю",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.88f),
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        if (count == 0) "Пока ничего не указано" else "$count ${productWord(count)} в запасах",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Color.White,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Вычитаем заготовки из списка покупок и чаще подбираем блюда с ними.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.White.copy(alpha = 0.9f),
+                    )
+                }
+            }
+        }
+        item {
+            Text(
+                "Укажите, сколько банок, порций или литров у вас есть. Если заготовок не хватит на блюдо, в список покупок попадёт только остаток.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
+        }
+        item {
+            SoftCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)) {
+                HomemadeStockRows(
+                    ingredients = ingredients,
+                    stock = profile.stock,
+                    onChange = { ingredient, value -> vm.updateStock(ingredient, value) },
+                )
+            }
+        }
+        item {
+            Text(
+                "Например, одна банка варенья — 0,5 л. Если варенья нет, оставьте 0: при необходимости оно появится в списке покупок по цене «Магнита».",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+        }
+        item {
+            SoftCard(
+                modifier = Modifier.fillMaxWidth(),
+                color = colors.tertiaryContainer.copy(alpha = 0.5f),
+                contentPadding = PaddingValues(14.dp),
+            ) {
+                Text(
+                    "💡 Список покупок и сумма в меню пересчитываются сразу после каждого изменения.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurface,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ProfileScreen(vm: AppViewModel) {
+    val colors = MaterialTheme.colorScheme
+    val profile = vm.profile ?: return
+    val catalog = vm.catalogData
+    val homemade = catalog.homemadeIngredients
+    val stockCount = profile.stockCount(homemade)
+    val favoriteCount = vm.favorites.size
+    val context = LocalContext.current
+
+    Box(Modifier.fillMaxSize().background(colors.background)) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            item {
+                ScreenHeader(title = "Профиль", subtitle = "Настройки меню и покупок")
+            }
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        GradientSurface(modifier = Modifier.size(58.dp), shape = RoundedCornerShape(18.dp)) {
+                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                Text("🍽️", fontSize = 28.sp, lineHeight = 32.sp)
+                            }
+                        }
+                        Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(profile.peopleLabel, style = MaterialTheme.typography.titleLarge)
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                "${profile.mealsPerDay} ${mealWord(profile.mealsPerDay)} в день · бюджет ${Fmt.money(profile.budget)}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            // ------------------------- Family & diet -------------------------
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("Семья и бюджет", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        SettingsAction(text = "Изменить", onClick = { vm.editProfile(0) })
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    ProfileInfoRow("Состав семьи", profile.peopleLabel)
+                    ProfileInfoRow("Приёмов пищи", "${profile.mealsPerDay} ${mealWord(profile.mealsPerDay)} в день")
+                    ProfileInfoRow("Бюджет на неделю", Fmt.money(profile.budget))
+                    ProfileInfoRow("Питание", "${Diet.emoji(profile.diet)} ${Diet.title(profile.diet)}")
+                    ProfileInfoRow(
+                        "Аллергии",
+                        if (profile.allergens.isEmpty()) "не выбраны" else profile.allergens.joinToString(", ") { ru.moemenyu.app.data.Allergens.title(it).lowercase() },
+                    )
+                    ProfileInfoRow(
+                        "Нелюбимые продукты",
+                        if (profile.dislikes.isEmpty()) "нет" else "${profile.dislikes.size} ${productWord(profile.dislikes.size)}: " +
+                            profile.dislikes.take(3).joinToString(", ") { ru.moemenyu.app.data.Dislikes.title(it).lowercase() } +
+                            if (profile.dislikes.size > 3) "…" else "",
+                    )
+                    ProfileInfoRow(
+                        "Техника",
+                        when {
+                            profile.appliances.isEmpty() -> "без техники"
+                            profile.appliances.size == ru.moemenyu.app.data.Appliances.options.size -> "вся техника (${profile.appliances.size} из ${ru.moemenyu.app.data.Appliances.options.size})"
+                            else -> profile.appliances.joinToString(", ") { ru.moemenyu.app.data.Appliances.title(it).lowercase() }
+                        },
+                    )
+                }
+            }
+
+            // ---------------------------- Supplies ---------------------------
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)) {
+                    Text(
+                        "Запасы",
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(start = 2.dp, top = 10.dp, bottom = 4.dp),
+                    )
+                    SuppliesRow(
+                        emoji = "🥫",
+                        title = "Продукты дома",
+                        subtitle = if (profile.pantry.isEmpty()) "Ничего не отмечено — отметьте, что уже есть" else "Отмечено ${profile.pantry.size} ${productWord(profile.pantry.size)}",
+                        onClick = { vm.editProfile(4) },
+                    )
+                    HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.55f))
+                    SuppliesRow(
+                        emoji = "🍯",
+                        title = "Домашние заготовки",
+                        subtitle = if (stockCount == 0) "Пока не указаны — добавьте варенье, соленья, бульон" else "Указано ${stockCount} ${productWord(stockCount)}: вычитаем из покупок",
+                        onClick = { vm.openStock() },
+                    )
+                }
+            }
+
+            // ----------------------------- Menu ------------------------------
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                    Text("Меню", style = MaterialTheme.typography.titleLarge)
+                    Spacer(Modifier.height(6.dp))
+                    SuppliesRow(
+                        emoji = "❤️",
+                        title = "Избранное",
+                        subtitle = if (favoriteCount == 0) "Пока пусто — отмечайте любимые блюда" else "$favoriteCount ${productWord(favoriteCount)} · генератор чаще выбирает их",
+                        onClick = { vm.switchTab(Tabs.FAVORITES) },
+                        horizontalPadding = 0.dp,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(colors.primary)
+                                .clickable(onClick = vm::regenerate)
+                                .padding(vertical = 14.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(painterResource(R.drawable.ic_refresh), null, tint = colors.onPrimary, modifier = Modifier.size(20.dp))
+                                Spacer(Modifier.width(8.dp))
+                                Text("Пересобрать меню", style = MaterialTheme.typography.titleSmall, color = colors.onPrimary)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Сбросить все данные",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = colors.error,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { vm.showResetDialog = true }
+                            .padding(vertical = 10.dp),
+                    )
+                }
+            }
+
+            // ----------------------------- About -----------------------------
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth(), color = colors.surfaceContainerLow) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        GradientSurface(modifier = Modifier.size(40.dp), shape = RoundedCornerShape(12.dp)) {
+                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                Text("М", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Column {
+                            Text("МоеМеню", style = MaterialTheme.typography.titleMedium)
+                            Text("Версия ${vm.currentVersionName} · данные на устройстве", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        "Неофициальное приложение-помощник для планирования покупок в сети «Магнит». Цены, акции и состав товаров ориентировочные — уточняйте в магазине. Меню, покупки и настройки хранятся только на вашем устройстве.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "В каталоге: ${catalog.recipes.size} ${recipeWord(catalog.recipes.size)}, ${catalog.products.size} ${productWord(catalog.products.size)}, ${catalog.departments.size} отделов «Магнита».",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                    HorizontalDivider(Modifier.padding(vertical = 12.dp), color = colors.outlineVariant.copy(alpha = 0.6f))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Обновления", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = updateStatusText(vm, profile.checkUpdates),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (vm.lastUpdateCheck?.startsWith("Доступна") == true) colors.primary else colors.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = profile.checkUpdates,
+                            onCheckedChange = vm::setCheckUpdates,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = colors.onPrimary,
+                                checkedTrackColor = colors.primary,
+                            ),
+                        )
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SettingsAction(
+                            text = if (vm.updateChecking) "Проверяем…" else "Проверить обновления",
+                            onClick = { vm.checkForUpdatesManually() },
+                        )
+                        Spacer(Modifier.weight(1f))
+                        SettingsAction(
+                            text = "Релизы GitHub ↗",
+                            onClick = {
+                                if (!openExternalUrl(context, vm.releasePageUrl())) vm.message = "Не удалось открыть ссылку"
+                            },
+                        )
+                    }
+                }
+            }
+            item {
+                Text(
+                    "Приятных домашних ужинов ❤️",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                )
+            }
+        }
+
+        if (vm.showResetDialog) {
+            AlertDialog(
+                onDismissRequest = { vm.showResetDialog = false },
+                containerColor = colors.surfaceContainerLowest,
+                shape = RoundedCornerShape(28.dp),
+                title = { Text("Сбросить всё?") },
+                text = {
+                    Text(
+                        "Меню, избранное, настройки, заготовки и отметки в списке покупок будут удалены. Это действие нельзя отменить.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant,
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = { vm.resetAll() }) {
+                        Text("Сбросить", color = colors.error, fontWeight = FontWeight.SemiBold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { vm.showResetDialog = false }) {
+                        Text("Отмена")
+                    }
+                },
+            )
+        }
+    }
+}
+
+private fun updateStatusText(vm: AppViewModel, checkUpdates: Boolean): String = when {
+    vm.updateChecking -> "Проверяем GitHub Releases…"
+    vm.lastUpdateCheck != null -> vm.lastUpdateCheck!!
+    checkUpdates -> "Проверять при запуске и писать о новых версиях"
+    else -> "Проверка при запуске выключена"
+}
+
+private fun recipeWord(n: Int): String = when {
+    n % 10 == 1 && n % 100 != 11 -> "рецепт"
+    n % 10 in 2..4 && n % 100 !in 12..14 -> "рецепта"
+    else -> "рецептов"
+}
+
+@Composable
+private fun SettingsAction(text: String, onClick: () -> Unit) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+    )
+}
+
+@Composable
+private fun ProfileInfoRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.width(140.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun SuppliesRow(
+    emoji: String,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    horizontalPadding: androidx.compose.ui.unit.Dp = 0.dp,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = horizontalPadding, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        EmojiTile(emoji = emoji, size = 42.dp, emojiSize = 21, background = colors.surfaceContainer)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+        Icon(
+            painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = colors.onSurfaceVariant,
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}

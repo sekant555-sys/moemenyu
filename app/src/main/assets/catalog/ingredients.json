@@ -1,0 +1,995 @@
+[
+ {
+  "id": "milk",
+  "name": "Молоко 3,2%",
+  "emoji": "🥛",
+  "unit": "ml",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "kefir",
+  "name": "Кефир 2,5%",
+  "emoji": "🥛",
+  "unit": "ml",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "sour_cream",
+  "name": "Сметана 15%",
+  "emoji": "🥣",
+  "unit": "ml",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "cottage_cheese",
+  "name": "Творог 5%",
+  "emoji": "🧀",
+  "unit": "g",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "cheese",
+  "name": "Сыр «Российский»",
+  "emoji": "🧀",
+  "unit": "g",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "butter",
+  "name": "Масло сливочное 82,5%",
+  "emoji": "🧈",
+  "unit": "g",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "yogurt",
+  "name": "Йогурт натуральный",
+  "emoji": "🥣",
+  "unit": "g",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "eggs",
+  "name": "Яйца куриные С1",
+  "emoji": "🥚",
+  "unit": "pcs",
+  "department": "dairy",
+  "tags": [
+   "eggs"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "chicken_fillet",
+  "name": "Куриное филе",
+  "emoji": "🍗",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "chicken",
+   "meat"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "chicken_thigh",
+  "name": "Куриные бёдра",
+  "emoji": "🍗",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "chicken",
+   "meat"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "chicken_mince",
+  "name": "Фарш куриный",
+  "emoji": "🍗",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "chicken",
+   "meat"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "minced_meat",
+  "name": "Фарш «Домашний»",
+  "emoji": "🥩",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "meat",
+   "pork",
+   "beef"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "pork_neck",
+  "name": "Свиная шея",
+  "emoji": "🥩",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "pork",
+   "meat"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "beef_pulp",
+  "name": "Говядина (лопатка)",
+  "emoji": "🥩",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "beef",
+   "meat"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "turkey_fillet",
+  "name": "Филе индейки",
+  "emoji": "🦃",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "turkey",
+   "meat"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "sausages",
+  "name": "Сосиски молочные",
+  "emoji": "🌭",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "meat",
+   "pork"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "ham",
+  "name": "Ветчина из индейки",
+  "emoji": "🥓",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "meat",
+   "turkey"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "broth_homemade",
+  "name": "Бульон куриный (домашний)",
+  "emoji": "🍲",
+  "unit": "ml",
+  "department": "meat",
+  "tags": [
+   "chicken",
+   "meat"
+  ],
+  "homemade": true,
+  "stockStep": 1000,
+  "stockLabel": "1 л",
+  "staple": false
+ },
+ {
+  "id": "cutlets_homemade",
+  "name": "Котлеты домашние",
+  "emoji": "🍖",
+  "unit": "g",
+  "department": "meat",
+  "tags": [
+   "meat",
+   "pork",
+   "beef",
+   "gluten",
+   "eggs"
+  ],
+  "homemade": true,
+  "stockStep": 500,
+  "stockLabel": "500 г (4 шт)",
+  "staple": false
+ },
+ {
+  "id": "pollock",
+  "name": "Филе минтая",
+  "emoji": "🐟",
+  "unit": "g",
+  "department": "fish",
+  "tags": [
+   "fish"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "cod",
+  "name": "Филе трески",
+  "emoji": "🐟",
+  "unit": "g",
+  "department": "fish",
+  "tags": [
+   "fish"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "pink_salmon",
+  "name": "Филе горбуши",
+  "emoji": "🐟",
+  "unit": "g",
+  "department": "fish",
+  "tags": [
+   "fish",
+   "salmon"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "canned_tuna",
+  "name": "Тунец консервированный",
+  "emoji": "🐟",
+  "unit": "g",
+  "department": "fish",
+  "tags": [
+   "fish"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "shrimp",
+  "name": "Креветки очищенные",
+  "emoji": "🍤",
+  "unit": "g",
+  "department": "fish",
+  "tags": [
+   "seafood"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "potato",
+  "name": "Картофель",
+  "emoji": "🥔",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "onion",
+  "name": "Лук репчатый",
+  "emoji": "🧅",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "onion"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "carrot",
+  "name": "Морковь",
+  "emoji": "🥕",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "cabbage",
+  "name": "Капуста белокочанная",
+  "emoji": "🥬",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "cabbage"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "beetroot",
+  "name": "Свёкла",
+  "emoji": "🟣",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "tomato",
+  "name": "Помидоры",
+  "emoji": "🍅",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "tomatoes"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "cucumber",
+  "name": "Огурцы свежие",
+  "emoji": "🥒",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "bell_pepper",
+  "name": "Перец болгарский",
+  "emoji": "🫑",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "bell_pepper"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "zucchini",
+  "name": "Кабачки",
+  "emoji": "🥒",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "zucchini"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "eggplant",
+  "name": "Баклажаны",
+  "emoji": "🍆",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "eggplant"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "broccoli",
+  "name": "Капуста брокколи",
+  "emoji": "🥦",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "broccoli"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "pumpkin",
+  "name": "Тыква",
+  "emoji": "🎃",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "pumpkin"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "mushrooms",
+  "name": "Шампиньоны",
+  "emoji": "🍄",
+  "unit": "g",
+  "department": "produce",
+  "tags": [
+   "mushrooms"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "garlic",
+  "name": "Чеснок",
+  "emoji": "🧄",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "greens",
+  "name": "Зелень свежая (укроп, петрушка)",
+  "emoji": "🌿",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "avocado",
+  "name": "Авокадо",
+  "emoji": "🥑",
+  "unit": "pcs",
+  "department": "produce",
+  "tags": [
+   "avocado"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "banana",
+  "name": "Бананы",
+  "emoji": "🍌",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "apple",
+  "name": "Яблоки",
+  "emoji": "🍎",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "rice",
+  "name": "Рис круглозёрный",
+  "emoji": "🍚",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "buckwheat",
+  "name": "Гречка ядрица",
+  "emoji": "🌾",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "oatmeal",
+  "name": "Овсяные хлопья",
+  "emoji": "🥣",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "pearl_barley",
+  "name": "Перловка",
+  "emoji": "🌾",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "pearl_barley"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "pasta",
+  "name": "Макароны «Рожки»",
+  "emoji": "🍝",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "flour",
+  "name": "Мука пшеничная",
+  "emoji": "🌾",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "sugar",
+  "name": "Сахар-песок",
+  "emoji": "🍬",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "salt",
+  "name": "Соль поваренная",
+  "emoji": "🧂",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "black_pepper",
+  "name": "Перец чёрный молотый",
+  "emoji": "🧂",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "veg_oil",
+  "name": "Масло растительное",
+  "emoji": "🌻",
+  "unit": "ml",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "tomato_paste",
+  "name": "Томатная паста",
+  "emoji": "🥫",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "canned_tomatoes",
+  "name": "Томаты резаные консервированные",
+  "emoji": "🥫",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "tomatoes"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "soy_sauce",
+  "name": "Соевый соус",
+  "emoji": "🍶",
+  "unit": "ml",
+  "department": "grocery",
+  "tags": [
+   "soy",
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "mayonnaise",
+  "name": "Майонез «Провансаль»",
+  "emoji": "🥣",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "eggs"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "honey",
+  "name": "Мёд цветочный",
+  "emoji": "🍯",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "honey"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "walnuts",
+  "name": "Орехи грецкие",
+  "emoji": "🌰",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "nuts"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "olives",
+  "name": "Оливки без косточки",
+  "emoji": "🫒",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "olives"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "corn_canned",
+  "name": "Кукуруза сахарная консервированная",
+  "emoji": "🌽",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "corn"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "beans_canned",
+  "name": "Фасоль красная консервированная",
+  "emoji": "🫘",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "lentils",
+  "name": "Чечевица зелёная",
+  "emoji": "🫘",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "chickpeas",
+  "name": "Нут",
+  "emoji": "🫘",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "jam_homemade",
+  "name": "Варенье домашнее",
+  "emoji": "🍯",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": true,
+  "stockStep": 500,
+  "stockLabel": "банка 0,5 л",
+  "staple": false
+ },
+ {
+  "id": "pickles_homemade",
+  "name": "Огурцы солёные (домашние)",
+  "emoji": "🥒",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "pickles"
+  ],
+  "homemade": true,
+  "stockStep": 1000,
+  "stockLabel": "банка 1 л",
+  "staple": false
+ },
+ {
+  "id": "sauerkraut_homemade",
+  "name": "Капуста квашеная (домашняя)",
+  "emoji": "🥬",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "cabbage"
+  ],
+  "homemade": true,
+  "stockStep": 500,
+  "stockLabel": "банка 0,5 л",
+  "staple": false
+ },
+ {
+  "id": "tomato_sauce_homemade",
+  "name": "Соус томатный домашний",
+  "emoji": "🥫",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "tomatoes"
+  ],
+  "homemade": true,
+  "stockStep": 500,
+  "stockLabel": "банка 0,5 л",
+  "staple": false
+ },
+ {
+  "id": "water",
+  "name": "Вода питьевая",
+  "emoji": "💧",
+  "unit": "ml",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": true
+ },
+ {
+  "id": "bread_sliced",
+  "name": "Хлеб белый нарезной",
+  "emoji": "🍞",
+  "unit": "g",
+  "department": "bakery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "bread_borodinsky",
+  "name": "Хлеб «Бородинский»",
+  "emoji": "🍞",
+  "unit": "g",
+  "department": "bakery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "lavash",
+  "name": "Лаваш тонкий",
+  "emoji": "🫓",
+  "unit": "g",
+  "department": "bakery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "frozen_veg",
+  "name": "Овощная смесь «Мексика» (заморозка)",
+  "emoji": "🧊",
+  "unit": "g",
+  "department": "frozen",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "frozen_berries",
+  "name": "Ягоды замороженные",
+  "emoji": "🫐",
+  "unit": "g",
+  "department": "frozen",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ }
+]
