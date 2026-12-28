@@ -2,6 +2,9 @@ package ru.moemenyu.app.ui
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -9,11 +12,15 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.core.content.FileProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import ru.moemenyu.app.BuildConfig
 import ru.moemenyu.app.MoeMenuApp
 import ru.moemenyu.app.data.Allergens
@@ -30,15 +37,19 @@ import ru.moemenyu.app.data.MagnetRulesLoader
 import ru.moemenyu.app.data.MagnitClient
 import ru.moemenyu.app.data.MagnitItem
 import ru.moemenyu.app.data.MagnitPriceStore
+import ru.moemenyu.app.data.MealTypes
 import ru.moemenyu.app.data.MoeAnalytics
 import ru.moemenyu.app.data.Pantry
 import ru.moemenyu.app.data.PersistedState
 import ru.moemenyu.app.data.PickedProduct
+import ru.moemenyu.app.data.PinnedMeals
+import ru.moemenyu.app.data.PlannedSlot
 import ru.moemenyu.app.data.Product
 import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.Recipe
 import ru.moemenyu.app.data.RuleMatcher
 import ru.moemenyu.app.data.UpdateChecker
+import ru.moemenyu.app.data.UpdateDownloader
 import ru.moemenyu.app.data.UpdateInfo
 import ru.moemenyu.app.data.UpdateRepository
 import ru.moemenyu.app.data.UserStore
@@ -51,6 +62,8 @@ sealed interface Screen {
     data object Onboarding : Screen
     data class Main(val tab: Int = 0) : Screen
     data class Recipe(val recipeId: String, val day: Int? = null, val mealType: String? = null) : Screen
+    data class Cooking(val recipeId: String) : Screen
+    data class RecipePicker(val day: Int, val mealType: String) : Screen
     data object Budget : Screen
     data object Stock : Screen
 }
@@ -91,6 +104,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var productChoices by mutableStateOf<Map<String, String>>(emptyMap())
         private set
 
+    /** Cooking mode progress: recipeId -> completed step indices. */
+    var cookingProgress by mutableStateOf<Map<String, Set<Int>>>(emptyMap())
+        private set
+
+    /** Pinned dishes per slot: "day:mealType" -> recipeId. */
+    var pinnedMeals by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+
     var screen by mutableStateOf<Screen>(Screen.Welcome)
         private set
     private val backStack = mutableStateListOf<Screen>()
@@ -123,6 +144,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     val currentVersionName: String get() = BuildConfig.VERSION_NAME
 
+    // In-app APK download & install state
+    var updateDownloading by mutableStateOf(false)
+        private set
+    /** 0..1 when total size is known, -1f when indeterminate. */
+    var updateDownloadProgress by mutableStateOf(0f)
+        private set
+    var updateDownloadError by mutableStateOf<String?>(null)
+        private set
+    var updateDownloadedVersion by mutableStateOf<String?>(null)
+        private set
+    private var updateDownloadedPath: String? = null
+    private var updateDownloadJob: Job? = null
+
     // Live prices & promos from magnit.ru (webgate API)
     var magnitMeta by mutableStateOf<MagnetMeta?>(baseCatalog.meta)
         private set
@@ -146,6 +180,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val persisted = store.load()
         analytics.setEnabled(persisted.profile?.analyticsEnabled ?: true)
         productChoices = persisted.productChoices.filterKeys { it in baseCatalog.ingredientById }
+        cookingProgress = persisted.cookingProgress.filterKeys { it in baseCatalog.recipeById }
+        pinnedMeals = persisted.pinnedMeals.filter { (key, recipeId) ->
+            PinnedMeals.parse(key) != null && recipeId in baseCatalog.recipeById
+        }
         skippedUpdateVersion = persisted.skippedUpdateVersion
         applyInitialCatalog()
         restore(persisted)
@@ -273,6 +311,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         Screen.Budget -> "budget"
         Screen.Stock -> "stock"
         is Screen.Recipe -> "recipe"
+        is Screen.Cooking -> "cooking"
+        is Screen.RecipePicker -> "recipe_picker"
         is Screen.Main -> when (current.tab) {
             Tabs.MENU -> "menu"
             Tabs.CART -> "cart"
@@ -520,6 +560,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 checked = checked,
                 skippedUpdateVersion = skippedUpdateVersion,
                 productChoices = productChoices,
+                cookingProgress = cookingProgress,
+                pinnedMeals = pinnedMeals,
             )
         )
     }
@@ -549,6 +591,94 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun openRecipe(recipeId: String, day: Int? = null, mealType: String? = null) {
         if (recipeId !in catalog.recipeById) return
         navigate(Screen.Recipe(recipeId, day, mealType))
+    }
+
+    fun openCooking(recipeId: String) {
+        if (recipeId !in catalog.recipeById) return
+        navigate(Screen.Cooking(recipeId))
+    }
+
+    // ------------------------------ Cooking mode ----------------------------
+
+    fun toggleCookingStep(recipeId: String, stepIndex: Int) {
+        val recipe = catalog.recipeById[recipeId] ?: return
+        if (stepIndex !in recipe.steps.indices) return
+        val current = cookingProgress[recipeId].orEmpty()
+        val updated = if (stepIndex in current) current - stepIndex else current + stepIndex
+        val next = cookingProgress.toMutableMap()
+        if (updated.isEmpty()) next.remove(recipeId) else next[recipeId] = updated
+        cookingProgress = next
+        persist()
+    }
+
+    fun resetCookingProgress(recipeId: String) {
+        if (recipeId !in cookingProgress) return
+        cookingProgress = cookingProgress - recipeId
+        persist()
+    }
+
+    // ----------------------------- Pinned dishes ----------------------------
+
+    fun openRecipePicker(day: Int, mealType: String) {
+        if (day !in 0..6 || mealType !in MealTypes.all) return
+        navigate(Screen.RecipePicker(day, mealType))
+    }
+
+    fun eligibleRecipesFor(mealType: String): List<Recipe> {
+        val p = profile ?: return emptyList()
+        if (mealType !in MealTypes.all) return emptyList()
+        return generator.eligibleRecipes(p, mealType)
+    }
+
+    fun showMenuDay(day: Int) {
+        selectedDay = day.coerceIn(0, 6)
+        backStack.clear()
+        screen = Screen.Main(Tabs.MENU)
+    }
+
+    /** Pins [recipeId] to the given slot and updates the current plan/cart immediately. */
+    fun pinMeal(day: Int, mealType: String, recipeId: String): Boolean {
+        val p = profile ?: return false
+        val currentPlan = plan ?: return false
+        if (day !in 0..6 || mealType !in MealTypes.all) return false
+        val recipe = catalog.recipeById[recipeId] ?: return false
+        if (!generator.isEligible(p, recipe, mealType)) {
+            message = "Это блюдо не подходит для «${MealTypes.label(mealType)}»"
+            return false
+        }
+        val key = PinnedMeals.key(day, mealType)
+        pinnedMeals = pinnedMeals + (key to recipeId)
+        val newSlots = currentPlan.slots.map { s ->
+            when {
+                // the old dish was cooked in advance for this slot: keep that dish on the next
+                // day as a normal meal instead of leaving an empty hole in the plan
+                s.day == day + 1 && s.mealType == mealType && s.leftoverOfDay == day ->
+                    s.copy(leftoverOfDay = -1, portions = p.portionsPerMeal)
+                s.day == day && s.mealType == mealType ->
+                    s.copy(recipeId = recipeId, leftoverOfDay = -1, portions = p.portionsPerMeal)
+                else -> s
+            }
+        }.let { slots ->
+            if (slots.any { it.day == day && it.mealType == mealType }) slots
+            else slots + PlannedSlot(day, mealType, recipeId, p.portionsPerMeal)
+        }
+        val updated = currentPlan.copy(slots = newSlots)
+        val newCart = generator.buildCart(p, updated)
+        plan = updated.copy(withinBudget = newCart.withinBudget)
+        cart = newCart
+        checked = checked.filter { id -> newCart.lines.any { it.ingredientId == id } }.toSet()
+        selectedDay = day
+        persist()
+        message = "Блюдо закреплено: «${recipe.title}»"
+        return true
+    }
+
+    fun unpinMeal(day: Int, mealType: String) {
+        val key = PinnedMeals.key(day, mealType)
+        if (key !in pinnedMeals) return
+        pinnedMeals = pinnedMeals - key
+        persist()
+        message = "Блюдо откреплено — при следующем «Другом меню» оно может измениться"
     }
 
     fun openBudget() = navigate(Screen.Budget)
@@ -612,12 +742,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun submitOnboarding() {
         val newProfile = normalize(draft)
-        val result = generator.generate(newProfile, newSeed(), favorites)
+        val validPins = generator.validPinned(newProfile, pinnedMeals)
+        val result = generator.generate(newProfile, newSeed(), favorites, pinned = validPins)
         if (result.error != null || result.plan == null || result.cart == null) {
             onboardingError = result.error ?: "Не получилось собрать меню. Измените настройки и попробуйте ещё раз."
             return
         }
         val wasEditing = editing && backStack.any { it is Screen.Main }
+        pinnedMeals = validPins
         profile = newProfile
         plan = result.plan
         cart = result.cart
@@ -654,16 +786,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun regenerate() {
         val p = profile ?: return
         val previous = plan
-        var result = generator.generate(p, newSeed(), favorites)
+        val validPins = generator.validPinned(p, pinnedMeals)
+        var result = generator.generate(p, newSeed(), favorites, pinned = validPins)
         var tries = 0
         while (result.error == null && previous != null && result.plan?.slots == previous.slots && tries < 5) {
-            result = generator.generate(p, newSeed(), favorites)
+            result = generator.generate(p, newSeed(), favorites, pinned = validPins)
             tries++
         }
         if (result.error != null || result.plan == null || result.cart == null) {
             message = result.error ?: "Не получилось собрать меню"
             return
         }
+        pinnedMeals = validPins
         plan = result.plan
         cart = result.cart
         checked = emptySet()
@@ -691,6 +825,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         val newCart = generator.buildCart(p, updated)
         val finalPlan = updated.copy(withinBudget = newCart.withinBudget)
+        pinnedMeals = pinnedMeals - PinnedMeals.key(day, mealType)
         plan = finalPlan
         cart = newCart
         checked = checked.filter { id -> newCart.lines.any { it.ingredientId == id } }.toSet()
@@ -739,7 +874,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val available = UpdateChecker.isNewer(info.version, currentVersionName)
                 if (available) {
                     lastUpdateCheck = "Доступна версия ${info.version}"
-                    if (info.version != skippedUpdateVersion) updateInfo = info
+                    if (info.version != skippedUpdateVersion) {
+                        clearUpdateDownloadState()
+                        updateInfo = info
+                    }
                 } else {
                     lastUpdateCheck = "Установлена последняя версия $currentVersionName"
                 }
@@ -762,6 +900,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val available = UpdateChecker.isNewer(info.version, currentVersionName)
                 if (available) {
                     lastUpdateCheck = "Доступна версия ${info.version}"
+                    clearUpdateDownloadState()
                     updateInfo = info
                 } else {
                     lastUpdateCheck = "Установлена последняя версия $currentVersionName"
@@ -776,10 +915,121 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Starts downloading the release APK from GitHub into cacheDir/updates with progress. */
+    fun startUpdateDownload() {
+        val info = updateInfo ?: return
+        if (updateDownloading) return
+        val url = info.apkUrl
+        if (url.isNullOrBlank()) {
+            updateDownloadError = "В этом релизе нет APK — откройте страницу релиза в браузере"
+            return
+        }
+        val ctx = getApplication<Application>()
+        val dest = File(ctx.cacheDir, "updates/MoeMenu-${info.version}.apk")
+        updateDownloading = true
+        updateDownloadProgress = 0f
+        updateDownloadError = null
+        updateDownloadedVersion = null
+        updateDownloadedPath = null
+        updateDownloadJob?.cancel()
+        updateDownloadJob = viewModelScope.launch {
+            val outcome = runCatching {
+                withContext(Dispatchers.IO) {
+                    var lastReportedAt = 0L
+                    UpdateDownloader().download(
+                        url = url,
+                        dest = dest,
+                        expectedSize = info.apkSize,
+                        expectedSha256 = info.apkSha256,
+                        onProgress = { bytes, total ->
+                            val now = System.currentTimeMillis()
+                            val finished = total != null && total > 0L && bytes >= total
+                            if (now - lastReportedAt >= 80L || finished) {
+                                lastReportedAt = now
+                                val fraction = if (total != null && total > 0L) {
+                                    (bytes.toFloat() / total.toFloat()).coerceIn(0f, 1f)
+                                } else {
+                                    -1f
+                                }
+                                viewModelScope.launch { updateDownloadProgress = fraction }
+                            }
+                        },
+                    )
+                }
+            }
+            if (!isActive) return@launch
+            updateDownloading = false
+            outcome.onSuccess {
+                updateDownloadedPath = dest.absolutePath
+                updateDownloadedVersion = info.version
+                updateDownloadProgress = 1f
+                message = "Обновление скачано — нажмите «Установить»"
+            }.onFailure { e ->
+                updateDownloadedPath = null
+                updateDownloadedVersion = null
+                updateDownloadProgress = 0f
+                updateDownloadError = "Не удалось скачать обновление: ${e.message ?: "проверьте интернет"}"
+            }
+        }
+    }
+
+    fun cancelUpdateDownload() {
+        updateDownloadJob?.cancel()
+        updateDownloadJob = null
+        updateDownloading = false
+        updateDownloadProgress = 0f
+    }
+
+    /** Opens the system package installer for the already downloaded APK. */
+    fun installDownloadedUpdate() {
+        val info = updateInfo ?: return
+        val path = updateDownloadedPath
+        val ctx = getApplication<Application>()
+        val file = path?.let { File(it) }
+        if (file == null || !file.isFile || updateDownloadedVersion != info.version) {
+            updateDownloadError = "Файл обновления не найден — скачайте заново"
+            updateDownloadedVersion = null
+            updateDownloadedPath = null
+            return
+        }
+        if (!ctx.packageManager.canRequestPackageInstalls()) {
+            runCatching {
+                val settings = Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:${ctx.packageName}"),
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                ctx.startActivity(settings)
+            }.onFailure {
+                updateDownloadError = "Не удалось открыть настройки установки"
+            }
+            message = "Разрешите установку из этого источника и нажмите «Установить» ещё раз"
+            return
+        }
+        runCatching {
+            val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            ctx.startActivity(intent)
+            updateDownloadError = null
+        }.onFailure { e ->
+            updateDownloadError = "Не удалось запустить установку: ${e.message ?: "ошибка"}"
+        }
+    }
+
+    private fun clearUpdateDownloadState() {
+        cancelUpdateDownload()
+        updateDownloadError = null
+        updateDownloadedVersion = null
+        updateDownloadedPath = null
+    }
+
     /** User tapped "Позже" or opened the download link: don't offer this version again. */
     fun dismissUpdate() {
         val info = updateInfo ?: return
         skippedUpdateVersion = info.version
+        clearUpdateDownloadState()
         updateInfo = null
         persist()
     }
@@ -850,11 +1100,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         store.clear()
         analytics.setEnabled(true)
         lastTrackedScreen = null
+        clearUpdateDownloadState()
         updateInfo = null
         updateChecking = false
         lastUpdateCheck = null
         skippedUpdateVersion = null
         productChoices = emptyMap()
+        cookingProgress = emptyMap()
+        pinnedMeals = emptyMap()
         // keep the price snapshot, but return every ingredient to its default product
         catalog = buildCatalog(baseCatalog, magnitMeta ?: baseCatalog.meta, catalog.alternatives, emptyMap())
         generator = MenuGenerator(catalog)

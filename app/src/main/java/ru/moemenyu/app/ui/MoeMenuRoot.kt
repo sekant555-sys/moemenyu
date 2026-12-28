@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
@@ -34,10 +36,13 @@ import ru.moemenyu.app.data.UpdateInfo
 import ru.moemenyu.app.ui.components.EmojiTile
 import ru.moemenyu.app.ui.components.openExternalUrl
 import ru.moemenyu.app.ui.screens.BudgetScreen
+import ru.moemenyu.app.ui.screens.CookingScreen
 import ru.moemenyu.app.ui.screens.OnboardingScreen
+import ru.moemenyu.app.ui.screens.RecipePickerScreen
 import ru.moemenyu.app.ui.screens.RecipeScreen
 import ru.moemenyu.app.ui.screens.StockScreen
 import ru.moemenyu.app.ui.screens.WelcomeScreen
+import kotlin.math.roundToInt
 
 @Composable
 fun MoeMenuRoot(vm: AppViewModel) {
@@ -69,6 +74,8 @@ fun MoeMenuRoot(vm: AppViewModel) {
             Screen.Onboarding -> OnboardingScreen(vm)
             is Screen.Main -> MainScaffold(vm)
             is Screen.Recipe -> RecipeScreen(vm, current.recipeId, current.day, current.mealType)
+            is Screen.Cooking -> CookingScreen(vm, current.recipeId)
+            is Screen.RecipePicker -> RecipePickerScreen(vm, current.day, current.mealType)
             Screen.Budget -> BudgetScreen(vm)
             Screen.Stock -> StockScreen(vm)
         }
@@ -95,10 +102,19 @@ fun MoeMenuRoot(vm: AppViewModel) {
         }
 
         vm.updateInfo?.let { info ->
+            val downloaded = vm.updateDownloadedVersion == info.version && !vm.updateDownloading
             UpdateAvailableDialog(
                 info = info,
                 currentVersion = vm.currentVersionName,
-                onDownload = {
+                downloading = vm.updateDownloading,
+                progress = vm.updateDownloadProgress,
+                downloadError = vm.updateDownloadError,
+                downloaded = downloaded,
+                canDownloadInApp = !info.apkUrl.isNullOrBlank(),
+                onDownload = { vm.startUpdateDownload() },
+                onCancelDownload = { vm.cancelUpdateDownload() },
+                onInstall = { vm.installDownloadedUpdate() },
+                onOpenInBrowser = {
                     val opened = openExternalUrl(context, info.downloadUrl)
                     if (!opened) vm.message = "Не удалось открыть ссылку — скачайте релиз на GitHub вручную"
                     vm.dismissUpdate()
@@ -113,12 +129,20 @@ fun MoeMenuRoot(vm: AppViewModel) {
 private fun UpdateAvailableDialog(
     info: UpdateInfo,
     currentVersion: String,
+    downloading: Boolean,
+    progress: Float,
+    downloadError: String?,
+    downloaded: Boolean,
+    canDownloadInApp: Boolean,
     onDownload: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onInstall: () -> Unit,
+    onOpenInBrowser: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (!downloading) onDismiss() },
         containerColor = colors.surfaceContainerLowest,
         shape = RoundedCornerShape(28.dp),
         title = {
@@ -131,10 +155,41 @@ private fun UpdateAvailableDialog(
         text = {
             Column {
                 Text(
-                    "У вас установлена версия $currentVersion. Скачайте новую со страницы релиза — она установится поверх текущей, меню и настройки сохранятся.",
+                    when {
+                        downloaded -> "Обновление скачано. Нажмите «Установить» — Android может попросить разрешить установку из этого источника."
+                        downloading -> "Скачиваем обновление с GitHub в приложение…"
+                        else -> "У вас установлена версия $currentVersion. Скачайте новую прямо в приложении — она установится поверх текущей, меню и настройки сохранятся."
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )
+                if (downloading) {
+                    Spacer(Modifier.height(12.dp))
+                    if (progress in 0f..1f) {
+                        LinearProgressIndicator(
+                            progress = { progress },
+                            modifier = Modifier.fillMaxWidth().height(8.dp),
+                            color = colors.primary,
+                            trackColor = colors.surfaceVariant,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "Скачано ${(progress * 100).roundToInt()}%",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                        )
+                    } else {
+                        LinearProgressIndicator(
+                            modifier = Modifier.fillMaxWidth().height(8.dp),
+                            color = colors.primary,
+                            trackColor = colors.surfaceVariant,
+                        )
+                    }
+                }
+                if (!downloading && downloadError != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(downloadError, style = MaterialTheme.typography.bodySmall, color = colors.error)
+                }
                 val notes = UpdateChecker.plainNotes(info.notes)
                 if (notes.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
@@ -151,13 +206,26 @@ private fun UpdateAvailableDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDownload) {
-                Text("Скачать", fontWeight = FontWeight.SemiBold)
+            when {
+                downloading -> TextButton(onClick = onCancelDownload) {
+                    Text("Отменить загрузку")
+                }
+                downloaded -> TextButton(onClick = onInstall) {
+                    Text("Установить", fontWeight = FontWeight.SemiBold)
+                }
+                !canDownloadInApp -> TextButton(onClick = onOpenInBrowser) {
+                    Text("Открыть в браузере", fontWeight = FontWeight.SemiBold)
+                }
+                else -> TextButton(onClick = onDownload) {
+                    Text(if (downloadError != null) "Повторить" else "Скачать", fontWeight = FontWeight.SemiBold)
+                }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Позже")
+            if (!downloading) {
+                TextButton(onClick = onDismiss) {
+                    Text("Позже")
+                }
             }
         },
     )

@@ -40,6 +40,7 @@ import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Ingredient
 import ru.moemenyu.app.data.MealTypes
+import ru.moemenyu.app.data.PinnedMeals
 import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.Recipe
 import ru.moemenyu.app.data.Tags
@@ -51,6 +52,7 @@ import ru.moemenyu.app.ui.components.EmojiTile
 import ru.moemenyu.app.ui.components.Pill
 import ru.moemenyu.app.ui.components.PrimaryButton
 import ru.moemenyu.app.ui.components.ScreenHeader
+import ru.moemenyu.app.ui.components.SecondaryButton
 import ru.moemenyu.app.ui.components.SectionTitle
 import ru.moemenyu.app.ui.components.SoftCard
 
@@ -68,6 +70,7 @@ fun RecipeScreen(vm: AppViewModel, recipeId: String, day: Int?, mealType: String
     val profile = vm.profile
     val plan = vm.plan
     val slot = if (day != null && mealType != null) plan?.slot(day, mealType) else null
+    val pinnedHere = day != null && mealType != null && PinnedMeals.key(day, mealType) in vm.pinnedMeals
     val displayServings = slot?.portions ?: recipe.servings.toDouble()
     val scale = displayServings / recipe.servings
     val favorite = recipe.id in vm.favorites
@@ -130,7 +133,8 @@ fun RecipeScreen(vm: AppViewModel, recipeId: String, day: Int?, mealType: String
                             text = if (slot.isLeftover) {
                                 "В меню: ${DAY_FULL[slot.day].lowercase()}, ${MealTypes.label(slot.mealType).lowercase()} · приготовлено впрок ${DAY_WHEN[slot.leftoverOfDay]}"
                             } else {
-                                "В меню: ${DAY_FULL[slot.day]}, ${MealTypes.label(slot.mealType).lowercase()} · ${Fmt.portions(slot.portions)}"
+                                "В меню: ${DAY_FULL[slot.day]}, ${MealTypes.label(slot.mealType).lowercase()} · ${Fmt.portions(slot.portions)}" +
+                                    if (pinnedHere) " · 📌 закреплено" else ""
                             },
                             style = MaterialTheme.typography.titleSmall,
                             color = colors.onPrimaryContainer,
@@ -209,9 +213,16 @@ fun RecipeScreen(vm: AppViewModel, recipeId: String, day: Int?, mealType: String
             }
         }
 
-        if (slot != null) {
-            Surface(color = colors.background) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 6.dp, bottom = 10.dp)) {
+        Surface(color = colors.background) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 6.dp, bottom = 10.dp)) {
+                PrimaryButton(
+                    text = "Готовить по шагам",
+                    onClick = { vm.openCooking(recipeId) },
+                    modifier = Modifier.fillMaxWidth(),
+                    height = 52.dp,
+                )
+                if (slot != null) {
+                    Spacer(Modifier.height(8.dp))
                     if (slot.isLeftover) {
                         Text(
                             "Это блюдо готовится впрок: ${DAY_WHEN[slot.leftoverOfDay]} вы приготовите его сразу на два дня.",
@@ -220,12 +231,25 @@ fun RecipeScreen(vm: AppViewModel, recipeId: String, day: Int?, mealType: String
                             modifier = Modifier.padding(bottom = 4.dp),
                         )
                     } else {
-                        PrimaryButton(
-                            text = "Заменить блюдо",
-                            onClick = { vm.swapFromRecipeScreen(day, mealType) },
-                            modifier = Modifier.fillMaxWidth(),
-                            iconRes = R.drawable.ic_swap,
-                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            SecondaryButton(
+                                text = if (pinnedHere) "Открепить" else "Закрепить",
+                                onClick = {
+                                    if (pinnedHere) vm.unpinMeal(slot.day, slot.mealType)
+                                    else vm.pinMeal(slot.day, slot.mealType, recipeId)
+                                },
+                                modifier = Modifier.weight(1f),
+                                iconRes = R.drawable.ic_pin,
+                                height = 48.dp,
+                            )
+                            SecondaryButton(
+                                text = "Заменить",
+                                onClick = { vm.swapFromRecipeScreen(slot.day, slot.mealType) },
+                                modifier = Modifier.weight(1f),
+                                iconRes = R.drawable.ic_swap,
+                                height = 48.dp,
+                            )
+                        }
                     }
                 }
             }

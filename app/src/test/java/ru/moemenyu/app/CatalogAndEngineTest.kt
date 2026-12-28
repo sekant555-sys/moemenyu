@@ -448,6 +448,8 @@ class CatalogAndEngineTest {
             profile, plan, setOf("a", "b"), setOf("eggs"),
             skippedUpdateVersion = "1.2",
             productChoices = mapOf("milk" to "1000117012", "cheese" to "1000550859"),
+            cookingProgress = mapOf("blini" to setOf(0, 2), "oatmeal_jam" to setOf(1)),
+            pinnedMeals = mapOf("0:breakfast" to "oatmeal_jam", "6:dinner" to "chicken_buckwheat"),
         )
         val json = UserStateCodec.encode(state)
         val restored = UserStateCodec.decode(json)!!
@@ -457,6 +459,8 @@ class CatalogAndEngineTest {
         assertEquals(state.checked, restored.checked)
         assertEquals("1.2", restored.skippedUpdateVersion)
         assertEquals(mapOf("milk" to "1000117012", "cheese" to "1000550859"), restored.productChoices)
+        assertEquals(mapOf("blini" to setOf(0, 2), "oatmeal_jam" to setOf(1)), restored.cookingProgress)
+        assertEquals(mapOf("0:breakfast" to "oatmeal_jam", "6:dinner" to "chicken_buckwheat"), restored.pinnedMeals)
         assertTrue(restored.onboarded)
         // defaults for states saved by older versions / without optional fields
         val legacy = UserStateCodec.decode("""{"profile":{"adults":1,"kids":0,"mealsPerDay":2,"budget":5000,"appliances":["stove"],"diet":"any","allergens":[],"dislikes":[],"pantry":[],"stock":{},"favorFavorites":true},"favorites":[],"checked":[]}""")!!
@@ -465,6 +469,8 @@ class CatalogAndEngineTest {
         assertEquals("analytics is on by default for existing users", true, legacy.profile!!.analyticsEnabled)
         assertNull(legacy.skippedUpdateVersion)
         assertTrue("legacy state has no product choices", legacy.productChoices.isEmpty())
+        assertTrue("legacy state has no cooking progress", legacy.cookingProgress.isEmpty())
+        assertTrue("legacy state has no pinned meals", legacy.pinnedMeals.isEmpty())
 
         val empty = UserStateCodec.decode(UserStateCodec.encode(PersistedState()))!!
         assertEquals(PersistedState(), empty)

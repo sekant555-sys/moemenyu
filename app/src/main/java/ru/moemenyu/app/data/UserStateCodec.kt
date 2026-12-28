@@ -54,6 +54,18 @@ object UserStateCodec {
             state.productChoices.forEach { (ingredientId, productId) -> choices.put(ingredientId, productId) }
             root.put("productChoices", choices)
         }
+        if (state.cookingProgress.isNotEmpty()) {
+            val cooking = JSONObject()
+            state.cookingProgress.forEach { (recipeId, steps) ->
+                cooking.put(recipeId, JSONArray(steps.sorted()))
+            }
+            root.put("cookingProgress", cooking)
+        }
+        if (state.pinnedMeals.isNotEmpty()) {
+            val pinned = JSONObject()
+            state.pinnedMeals.forEach { (slot, recipeId) -> pinned.put(slot, recipeId) }
+            root.put("pinnedMeals", pinned)
+        }
         return root.toString()
     }
 
@@ -108,6 +120,25 @@ object UserStateCodec {
                     root.optString("skippedUpdate", "").takeIf { it.isNotBlank() }
                 } else null,
                 productChoices = root.optJSONObject("productChoices")?.let { obj ->
+                    val map = LinkedHashMap<String, String>()
+                    for (key in obj.keys()) {
+                        val value = obj.optString(key, "")
+                        if (value.isNotBlank()) map[key] = value
+                    }
+                    map
+                } ?: emptyMap(),
+                cookingProgress = root.optJSONObject("cookingProgress")?.let { obj ->
+                    val map = LinkedHashMap<String, Set<Int>>()
+                    for (key in obj.keys()) {
+                        val arr = obj.optJSONArray(key) ?: continue
+                        val steps = (0 until arr.length()).mapNotNull { i ->
+                            arr.optInt(i, -1).takeIf { it >= 0 }
+                        }.toSet()
+                        if (steps.isNotEmpty()) map[key] = steps
+                    }
+                    map
+                } ?: emptyMap(),
+                pinnedMeals = root.optJSONObject("pinnedMeals")?.let { obj ->
                     val map = LinkedHashMap<String, String>()
                     for (key in obj.keys()) {
                         val value = obj.optString(key, "")

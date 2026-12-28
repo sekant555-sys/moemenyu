@@ -43,6 +43,7 @@ import ru.moemenyu.app.R
 import ru.moemenyu.app.data.Cart
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.MealTypes
+import ru.moemenyu.app.data.PinnedMeals
 import ru.moemenyu.app.data.PlannedSlot
 import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.Recipe
@@ -194,8 +195,10 @@ fun MenuScreen(vm: AppViewModel) {
                 slot = slot,
                 profile = profile,
                 favorite = recipe.id in vm.favorites,
+                pinned = PinnedMeals.key(slot.day, slot.mealType) in vm.pinnedMeals,
                 onOpen = { vm.openRecipe(recipe.id, slot.day, slot.mealType) },
                 onToggleFavorite = { vm.toggleFavorite(recipe.id) },
+                onPin = if (slot.isLeftover) null else ({ vm.openRecipePicker(slot.day, slot.mealType) }),
             )
         }
         item {
@@ -303,8 +306,10 @@ private fun MealCard(
     slot: PlannedSlot,
     profile: Profile,
     favorite: Boolean,
+    pinned: Boolean,
     onOpen: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onPin: (() -> Unit)?,
 ) {
     val colors = MaterialTheme.colorScheme
     val heading = if (slot.isLeftover) {
@@ -345,12 +350,33 @@ private fun MealCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (stockAvailable) {
+                if (stockAvailable || pinned) {
                     Spacer(Modifier.height(6.dp))
-                    Pill(
-                        text = "🏠 есть заготовка",
-                        container = colors.tertiaryContainer.copy(alpha = 0.7f),
-                        content = colors.onTertiaryContainer,
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (pinned) {
+                            Pill(
+                                text = "📌 закреплено",
+                                container = colors.primaryContainer.copy(alpha = 0.7f),
+                                content = colors.onPrimaryContainer,
+                            )
+                        }
+                        if (stockAvailable) {
+                            Pill(
+                                text = "🏠 есть заготовка",
+                                container = colors.tertiaryContainer.copy(alpha = 0.7f),
+                                content = colors.onTertiaryContainer,
+                            )
+                        }
+                    }
+                }
+            }
+            if (onPin != null) {
+                IconButton(onClick = onPin, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_pin),
+                        contentDescription = if (pinned) "Изменить закреплённое блюдо" else "Закрепить блюдо",
+                        tint = if (pinned) colors.primary else colors.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp),
                     )
                 }
             }

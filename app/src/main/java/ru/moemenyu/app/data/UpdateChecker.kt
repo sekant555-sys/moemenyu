@@ -11,6 +11,12 @@ data class UpdateInfo(
     val releaseUrl: String,
     /** Direct APK asset URL when the release has one, otherwise the release page. */
     val downloadUrl: String,
+    /** Direct APK asset URL (null when the release has no APK asset). */
+    val apkUrl: String? = null,
+    /** APK asset size in bytes when provided by GitHub. */
+    val apkSize: Long? = null,
+    /** SHA-256 of the APK asset (lowercase hex) when provided by GitHub digest. */
+    val apkSha256: String? = null,
 )
 
 /**
@@ -70,6 +76,8 @@ object UpdateChecker {
         } else {
             val htmlUrl = root.optString("html_url", "").ifBlank { RELEASES_PAGE_URL }
             var apkUrl: String? = null
+            var apkSize: Long? = null
+            var apkSha256: String? = null
             val assets = root.optJSONArray("assets")
             if (assets != null) {
                 for (i in 0 until assets.length()) {
@@ -78,6 +86,12 @@ object UpdateChecker {
                     val url = asset.optString("browser_download_url", "")
                     if (name.endsWith(".apk", ignoreCase = true) && url.startsWith("https://")) {
                         apkUrl = url
+                        if (asset.has("size") && !asset.isNull("size")) {
+                            val size = asset.optLong("size", 0L)
+                            if (size > 0L) apkSize = size
+                        }
+                        val digest = asset.optString("digest", "").trim().lowercase().removePrefix("sha256:")
+                        if (digest.matches(Regex("[0-9a-f]{64}"))) apkSha256 = digest
                         break
                     }
                 }
@@ -89,6 +103,9 @@ object UpdateChecker {
                 notes = root.optString("body", "").trim(),
                 releaseUrl = htmlUrl,
                 downloadUrl = apkUrl ?: htmlUrl,
+                apkUrl = apkUrl,
+                apkSize = apkSize,
+                apkSha256 = apkSha256,
             )
         }
     }.getOrNull()

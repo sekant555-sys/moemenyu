@@ -293,6 +293,10 @@ data class PersistedState(
     val skippedUpdateVersion: String? = null,
     /** User's product choices in the shopping list: ingredientId -> productId. */
     val productChoices: Map<String, String> = emptyMap(),
+    /** Cooking mode progress: recipeId -> indices of completed steps. */
+    val cookingProgress: Map<String, Set<Int>> = emptyMap(),
+    /** User-pinned dishes: "day:mealType" -> recipeId. */
+    val pinnedMeals: Map<String, String> = emptyMap(),
 ) {
     val onboarded: Boolean get() = profile != null
 }

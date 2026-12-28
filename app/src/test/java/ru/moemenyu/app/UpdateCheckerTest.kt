@@ -47,7 +47,7 @@ class UpdateCheckerTest {
               "prerelease": false,
               "assets": [
                 {"name": "checksums.txt", "browser_download_url": "https://github.com/sekant555-sys/moemenyu/releases/download/v1.1/checksums.txt"},
-                {"name": "MoeMenu-1.1.apk", "browser_download_url": "https://github.com/sekant555-sys/moemenyu/releases/download/v1.1/MoeMenu-1.1.apk"}
+                {"name": "MoeMenu-1.1.apk", "size": 123456, "digest": "sha256:0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF", "browser_download_url": "https://github.com/sekant555-sys/moemenyu/releases/download/v1.1/MoeMenu-1.1.apk"}
               ]
             }
             """.trimIndent()
@@ -58,6 +58,9 @@ class UpdateCheckerTest {
         assertEquals("v1.1", info.tagName)
         assertEquals("МоеМеню 1.1", info.title)
         assertEquals("https://github.com/sekant555-sys/moemenyu/releases/download/v1.1/MoeMenu-1.1.apk", info.downloadUrl)
+        assertEquals("https://github.com/sekant555-sys/moemenyu/releases/download/v1.1/MoeMenu-1.1.apk", info.apkUrl)
+        assertEquals(123456L, info.apkSize)
+        assertEquals("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", info.apkSha256)
         assertEquals("https://github.com/sekant555-sys/moemenyu/releases/tag/v1.1", info.releaseUrl)
         assertTrue(info.notes.contains("Проверка обновлений"))
         assertTrue(UpdateChecker.isNewer(info.version, "1.0"))
@@ -77,6 +80,9 @@ class UpdateCheckerTest {
         assertNotNull(info)
         assertEquals("1.2", info!!.version)
         assertEquals("https://github.com/sekant555-sys/moemenyu/releases/tag/1.2", info.downloadUrl)
+        assertNull(info.apkUrl)
+        assertNull(info.apkSize)
+        assertNull(info.apkSha256)
         assertEquals("МоеМеню 1.2", info.title)
         assertEquals("", info.notes)
     }

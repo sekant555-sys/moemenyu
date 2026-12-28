@@ -6,6 +6,7 @@ import ru.moemenyu.app.data.CartSection
 import ru.moemenyu.app.data.Catalog
 import ru.moemenyu.app.data.Ingredient
 import ru.moemenyu.app.data.MealTypes
+import ru.moemenyu.app.data.PinnedMeals
 import ru.moemenyu.app.data.PlannedSlot
 import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.Recipe
@@ -68,6 +69,7 @@ class MenuGenerator(private val catalog: Catalog) {
         seed: Long,
         favorites: Set<String> = emptySet(),
         maxAttempts: Int = 72,
+        pinned: Map<String, String> = emptyMap(),
     ): GenerationResult {
         val mealTypes = MealTypes.forMealsPerDay(profile.mealsPerDay)
         val candidates = mealTypes.associateWith { eligibleRecipes(profile, it) }
@@ -81,10 +83,11 @@ class MenuGenerator(private val catalog: Catalog) {
                 )
             }
         }
+        val validPins = validPinned(profile, mealTypes, pinned)
         val targetCost = (profile.budget / (7.0 * mealTypes.size * profile.portionsPerMeal)).coerceAtLeast(1.0)
 
         // Attempt 0 — natural variety without price pressure.
-        val natural = buildPlan(profile, seed, 0.0, favorites, mealTypes, candidates, targetCost)
+        val natural = buildPlan(profile, seed, 0.0, favorites, mealTypes, candidates, targetCost, validPins)
         val naturalCart = buildCart(profile, natural)
         if (naturalCart.withinBudget) {
             return GenerationResult(natural.copy(withinBudget = true), naturalCart)
@@ -96,7 +99,7 @@ class MenuGenerator(private val catalog: Catalog) {
         for (attempt in 1..maxAttempts) {
             val penalty = penalties[(attempt - 1) % penalties.size] * (1.0 + 0.25 * ((attempt - 1) / penalties.size))
             val attemptSeed = seed + attempt * 7919L + 104729L
-            val plan = buildPlan(profile, attemptSeed, penalty, favorites, mealTypes, candidates, targetCost)
+            val plan = buildPlan(profile, attemptSeed, penalty, favorites, mealTypes, candidates, targetCost, validPins)
             val cart = buildCart(profile, plan)
             if (cart.total < bestCart.total) {
                 bestPlan = plan
@@ -107,12 +110,36 @@ class MenuGenerator(private val catalog: Catalog) {
             }
         }
 
-        // Still over budget: squeeze the cheapest found plan with local swaps.
-        val (improvedPlan, improvedCart) = localImprove(bestPlan, bestCart, profile, mealTypes, candidates)
+        // Still over budget: squeeze the cheapest found plan with local swaps (pinned slots stay fixed).
+        val (improvedPlan, improvedCart) = localImprove(
+            bestPlan, bestCart, profile, mealTypes, candidates, validPins.keys,
+        )
         return GenerationResult(
             plan = improvedPlan.copy(withinBudget = improvedCart.withinBudget),
             cart = improvedCart,
         )
+    }
+
+    /** Keeps only pins that refer to a valid day/meal slot and a recipe eligible for this profile. */
+    fun validPinned(profile: Profile, pinned: Map<String, String>): Map<String, String> {
+        val mealTypes = MealTypes.forMealsPerDay(profile.mealsPerDay)
+        return validPinned(profile, mealTypes, pinned)
+    }
+
+    private fun validPinned(
+        profile: Profile,
+        mealTypes: List<String>,
+        pinned: Map<String, String>,
+    ): Map<String, String> {
+        val result = LinkedHashMap<String, String>()
+        for ((key, recipeId) in pinned) {
+            val (day, mealType) = PinnedMeals.parse(key) ?: continue
+            if (mealType !in mealTypes) continue
+            val recipe = catalog.recipeById[recipeId] ?: continue
+            if (!isEligible(profile, recipe, mealType)) continue
+            result[PinnedMeals.key(day, mealType)] = recipeId
+        }
+        return result
     }
 
     private fun buildPlan(
@@ -123,6 +150,7 @@ class MenuGenerator(private val catalog: Catalog) {
         mealTypes: List<String>,
         candidates: Map<String, List<Recipe>>,
         targetCost: Double,
+        pinned: Map<String, String>,
     ): WeekPlan {
         val rng = Random(seed)
         val portions = profile.portionsPerMeal
@@ -132,6 +160,17 @@ class MenuGenerator(private val catalog: Catalog) {
         val weekIngredients = HashSet<String>()
         val maxLeftovers = 3
         var leftovers = 0
+
+        // Pinned dishes are placed first as fixed normal slots (no automatic meal-prep pair).
+        for ((key, recipeId) in pinned) {
+            val (day, mealType) = PinnedMeals.parse(key) ?: continue
+            val mi = mealTypes.indexOf(mealType)
+            if (mi < 0) continue
+            val recipe = catalog.recipeById[recipeId] ?: continue
+            grid[day][mi] = PlannedSlot(day, mealType, recipe.id, portions)
+            usage[recipe.id] = (usage[recipe.id] ?: 0) + 1
+            weekIngredients.addAll(recipeIngredientIds(recipe))
+        }
 
         for (day in 0 until days) {
             for (mi in mealTypes.indices) {
@@ -198,6 +237,7 @@ class MenuGenerator(private val catalog: Catalog) {
         profile: Profile,
         mealTypes: List<String>,
         candidates: Map<String, List<Recipe>>,
+        pinnedKeys: Set<String>,
     ): Pair<WeekPlan, Cart> {
         var slots = plan.slots
         var bestCart = cart
@@ -209,6 +249,7 @@ class MenuGenerator(private val catalog: Catalog) {
             for (i in slots.indices) {
                 val slot = slots[i]
                 if (slot.isLeftover) continue
+                if (PinnedMeals.key(slot.day, slot.mealType) in pinnedKeys) continue
                 val hasLeftoverChild = slots.any {
                     it.day == slot.day + 1 && it.mealType == slot.mealType && it.leftoverOfDay == slot.day
                 }

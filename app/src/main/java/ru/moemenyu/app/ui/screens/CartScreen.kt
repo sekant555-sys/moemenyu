@@ -2,6 +2,7 @@
 
 package ru.moemenyu.app.ui.screens
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -58,6 +59,7 @@ import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Pantry
 import ru.moemenyu.app.data.Product
 import ru.moemenyu.app.data.StockUse
+import ru.moemenyu.app.domain.ShoppingListShare
 import ru.moemenyu.app.ui.AppViewModel
 import ru.moemenyu.app.ui.Tabs
 import ru.moemenyu.app.ui.components.BudgetBar
@@ -107,9 +109,43 @@ fun CartScreen(vm: AppViewModel) {
             )
         }
         item { CartSummaryCard(cart = cart, checked = checked) }
-        if (checked.isNotEmpty()) {
-            item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable {
+                            val markdown = ShoppingListShare.toMarkdown(cart, checked, profile)
+                            val send = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_SUBJECT, "Список покупок на неделю")
+                                putExtra(Intent.EXTRA_TEXT, markdown)
+                            }
+                            val chooser = Intent.createChooser(send, "Поделиться списком")
+                            runCatching { context.startActivity(chooser) }
+                                .onFailure { vm.message = "Не удалось поделиться списком" }
+                        }
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_share),
+                        contentDescription = null,
+                        tint = colors.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        "Поделиться списком",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = colors.primary,
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                if (checked.isNotEmpty()) {
                     Text(
                         "Сбросить отметки",
                         style = MaterialTheme.typography.labelLarge,
