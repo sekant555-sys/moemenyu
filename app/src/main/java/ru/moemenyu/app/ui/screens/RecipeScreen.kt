@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.moemenyu.app.R
 import ru.moemenyu.app.data.Appliances
+import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Ingredient
@@ -275,6 +276,19 @@ private fun RecipeChips(recipe: Recipe, profile: Profile?) {
     val colors = MaterialTheme.colorScheme
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         InfoChip("⏱ ${recipe.timeMin} мин")
+        recipe.cuisines.forEach { cuisine ->
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = colors.primaryContainer.copy(alpha = 0.55f),
+                contentColor = colors.onPrimaryContainer,
+            ) {
+                Text(
+                    "${Cuisines.emoji(cuisine)} ${Cuisines.title(cuisine)}",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+        }
         if (recipe.appliances.isEmpty()) {
             InfoChip("🥗 без готовки")
         } else {

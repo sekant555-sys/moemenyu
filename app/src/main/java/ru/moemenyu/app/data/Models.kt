@@ -72,6 +72,8 @@ data class Recipe(
     /** Indicative cost of one serving in rubles (recomputed from current product prices). */
     val costPerServing: Double,
     val description: String,
+    /** Cuisine tags (see [Cuisines]); legacy recipes without tags have an empty list. */
+    val cuisines: List<String> = emptyList(),
 ) {
     val isMealPrep: Boolean get() = "mealPrep" in tags
     val isQuick: Boolean get() = "quick" in tags
@@ -167,6 +169,10 @@ data class Profile(
     val autoRefreshPrices: Boolean = true,
     /** Anonymous Firebase Analytics events; on by default for everyone, can be turned off in Profile. */
     val analyticsEnabled: Boolean = true,
+    /** Favorite world cuisines; empty means "any cuisine". */
+    val preferredCuisines: Set<String> = emptySet(),
+    /** When true and [preferredCuisines] is non-empty, only those cuisines are allowed in the menu. */
+    val strictCuisines: Boolean = false,
 ) {
     /** One adult eats one portion, a child — half a portion. */
     val portionsPerMeal: Double get() = adults + 0.5 * kids
@@ -425,6 +431,27 @@ object Diet {
     private val byId = options.associateBy { it.id }
     fun title(id: String): String = byId[id]?.title ?: "Без ограничений"
     fun emoji(id: String): String = byId[id]?.emoji ?: "🍽️"
+}
+
+object Cuisines {
+    data class Option(val id: String, val title: String, val emoji: String)
+
+    val options: List<Option> = listOf(
+        Option("russian", "Русская", "🥟"),
+        Option("homemade", "Домашняя", "🏠"),
+        Option("italian", "Итальянская", "🍝"),
+        Option("mediterranean", "Средиземноморская", "🫒"),
+        Option("asian", "Азиатская", "🥢"),
+        Option("georgian", "Грузинская", "🫓"),
+        Option("middle_east", "Ближневосточная", "🧆"),
+        Option("mexican", "Мексиканская", "🌮"),
+    )
+    val ids: List<String> = options.map { it.id }
+    private val byId = options.associateBy { it.id }
+
+    fun title(id: String): String = byId[id]?.title ?: id
+    fun emoji(id: String): String = byId[id]?.emoji ?: "🍽"
+    fun label(id: String): String = "${emoji(id)} ${title(id)}"
 }
 
 object Allergens {

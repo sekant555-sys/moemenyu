@@ -53,6 +53,9 @@ class MenuGenerator(private val catalog: Catalog) {
         if (profile.diet != "any" && profile.diet != "homemade" && profile.diet !in recipe.diet) return false
         if (profile.allergens.any { it in recipe.allergens }) return false
         if (profile.dislikes.any { it in recipe.dislikes }) return false
+        if (profile.strictCuisines && profile.preferredCuisines.isNotEmpty() &&
+            recipe.cuisines.none { it in profile.preferredCuisines }
+        ) return false
         return true
     }
 
@@ -79,7 +82,7 @@ class MenuGenerator(private val catalog: Catalog) {
                     plan = null,
                     cart = null,
                     error = "Не нашлось рецептов для раздела «${MealTypes.label(mt)}». " +
-                        "Добавьте технику на шаге «Кухня» или уберите часть ограничений.",
+                        "Добавьте технику на шаге «Кухня», выберите больше кухонь или уберите часть ограничений.",
                 )
             }
         }
@@ -191,6 +194,9 @@ class MenuGenerator(private val catalog: Catalog) {
                     val used = usage[recipe.id] ?: 0
                     if (used > 0) score -= 5.0 * used
                     if (profile.favorFavorites && recipe.id in favorites) score += 1.2
+                    if (profile.preferredCuisines.isNotEmpty() && recipe.cuisines.any { it in profile.preferredCuisines }) {
+                        score += 1.0
+                    }
                     val canPair = recipe.isMealPrep && day < days - 1 && leftovers < maxLeftovers && grid[day + 1][mi] == null
                     if (canPair) score += 0.25
                     if (recipe.usesHomemade && recipe.ingredients.any { (profile.stock[it.ingredientId] ?: 0.0) > 0.0 }) score += 0.8
@@ -313,6 +319,9 @@ class MenuGenerator(private val catalog: Catalog) {
         for (candidate in options) {
             var score = rng.nextDouble() * 1.2
             if (profile.favorFavorites && candidate.id in favorites) score += 0.6
+            if (profile.preferredCuisines.isNotEmpty() && candidate.cuisines.any { it in profile.preferredCuisines }) {
+                score += 0.5
+            }
             if (profile.kids > 0 && candidate.isKidFriendly) score += 0.2
             if (candidate.usesHomemade && candidate.ingredients.any { (profile.stock[it.ingredientId] ?: 0.0) > 0.0 }) score += 0.4
             if (score > bestScore) {

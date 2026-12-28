@@ -438,6 +438,7 @@ class CatalogAndEngineTest {
             allergens = setOf("nuts"), dislikes = setOf("onion", "spicy"),
             pantry = setOf("salt", "eggs"), stock = mapOf("broth_homemade" to 2000.0, "jam_homemade" to 500.0),
             favorFavorites = false, checkUpdates = false, autoRefreshPrices = false, analyticsEnabled = false,
+            preferredCuisines = setOf("italian", "russian"), strictCuisines = true,
         )
         val plan = WeekPlan(seed = 1234567890123L, withinBudget = false, slots = listOf(
             PlannedSlot(0, MealTypes.BREAKFAST, "oatmeal_banana", 4.0),
@@ -467,6 +468,8 @@ class CatalogAndEngineTest {
         assertEquals(true, legacy.profile!!.checkUpdates)
         assertEquals(true, legacy.profile!!.autoRefreshPrices)
         assertEquals("analytics is on by default for existing users", true, legacy.profile!!.analyticsEnabled)
+        assertTrue("legacy profile has no cuisine filter", legacy.profile!!.preferredCuisines.isEmpty())
+        assertFalse("strict cuisine filter is off by default", legacy.profile!!.strictCuisines)
         assertNull(legacy.skippedUpdateVersion)
         assertTrue("legacy state has no product choices", legacy.productChoices.isEmpty())
         assertTrue("legacy state has no cooking progress", legacy.cookingProgress.isEmpty())

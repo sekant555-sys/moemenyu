@@ -75,7 +75,84 @@
    "carbs": 98.5
   },
   "costPerServing": 50,
-  "description": "В основе — мука пшеничная, молоко 3,2%, яйца куриные С1."
+  "description": "В основе — мука пшеничная, молоко 3,2%, яйца куриные С1.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_bruschetta_egg",
+  "title": "Брускетта с яйцом и томатами",
+  "emoji": "🥖",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "toaster",
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bread_sliced",
+    "amount": 140
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 120
+   },
+   {
+    "ingredientId": "butter",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Подсушите ломтики хлеба в тостере.",
+   "Сварите яйца всмятку или пожарьте глазунью 3 минуты.",
+   "На хлеб положите томаты, яйцо и зелень."
+  ],
+  "kbju": {
+   "kcal": 297,
+   "protein": 13.5,
+   "fat": 12.1,
+   "carbs": 36.6
+  },
+  "costPerServing": 52,
+  "description": "В основе — хлеб белый нарезной, яйца куриные С1, помидоры.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "cheese_sandwich",
@@ -135,7 +212,10 @@
    "carbs": 36.1
   },
   "costPerServing": 102,
-  "description": "В основе — хлеб белый нарезной, сыр «Российский», помидоры."
+  "description": "В основе — хлеб белый нарезной, сыр «Российский», помидоры.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "hot_sandwich",
@@ -207,7 +287,10 @@
    "carbs": 37.2
   },
   "costPerServing": 111,
-  "description": "В основе — хлеб белый нарезной, сыр «Российский», помидоры."
+  "description": "В основе — хлеб белый нарезной, сыр «Российский», помидоры.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "buckwheat_milk",
@@ -268,7 +351,11 @@
    "carbs": 56.7
   },
   "costPerServing": 37,
-  "description": "В основе — гречка ядрица, молоко 3,2%, масло сливочное 82,5%."
+  "description": "В основе — гречка ядрица, молоко 3,2%, масло сливочное 82,5%.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "buckwheat_apple_porridge",
@@ -336,7 +423,222 @@
    "carbs": 64.8
   },
   "costPerServing": 58,
-  "description": "В основе — гречка ядрица, яблоки, орехи грецкие."
+  "description": "В основе — гречка ядрица, яблоки, орехи грецкие.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_breakfast_burrito",
+  "title": "Завтрак-буррито с яйцом и фасолью",
+  "emoji": "🌯",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "corn",
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 15,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "tortilla",
+    "amount": 100
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 3
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 120
+   },
+   {
+    "ingredientId": "corn_canned",
+    "amount": 60
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 50
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Обжарьте фасоль с кукурузой и томатами 3 минуты.",
+   "Взбейте яйца и приготовьте скрэмбл.",
+   "Заверните начинку с сыром в тортилью и подрумяньте."
+  ],
+  "kbju": {
+   "kcal": 483,
+   "protein": 26.6,
+   "fat": 25.3,
+   "carbs": 38.7
+  },
+  "costPerServing": 108,
+  "description": "В основе — тортилья пшеничная, яйца куриные С1, фасоль красная консервированная.",
+  "cuisines": [
+   "mexican"
+  ]
+ },
+ {
+  "id": "georgian_yogurt_walnut_bowl",
+  "title": "Йогурт с орехами и мёдом по-грузински",
+  "emoji": "🍯",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk",
+   "nuts"
+  ],
+  "dislikes": [
+   "honey"
+  ],
+  "timeMin": 5,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "yogurt",
+    "amount": 180
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 20
+   },
+   {
+    "ingredientId": "honey",
+    "amount": 10
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Выложите йогурт в миску.",
+   "Посыпьте рублеными орехами и кунжутом.",
+   "Полейте мёдом."
+  ],
+  "kbju": {
+   "kcal": 309,
+   "protein": 11.1,
+   "fat": 20.8,
+   "carbs": 20.4
+  },
+  "costPerServing": 117,
+  "description": "В основе — йогурт натуральный, орехи грецкие, мёд цветочный.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "me_lavash_feta_egg",
+  "title": "Лаваш с фетой и яйцом",
+  "emoji": "🫓",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 120
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 80
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "butter",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Разомните фету с зеленью, нарежьте томат.",
+   "Обжарьте яйца на масле 3 минуты.",
+   "Заверните яйца, фету и томат в лаваш и подрумяньте на сухой сковороде."
+  ],
+  "kbju": {
+   "kcal": 380,
+   "protein": 18.6,
+   "fat": 18.4,
+   "carbs": 34.3
+  },
+  "costPerServing": 100,
+  "description": "В основе — лаваш тонкий, сыр Фета, яйца куриные С1.",
+  "cuisines": [
+   "middle_east"
+  ]
  },
  {
   "id": "overnight_water_banana",
@@ -397,7 +699,10 @@
    "carbs": 56.9
   },
   "costPerServing": 45,
-  "description": "В основе — овсяные хлопья, бананы, орехи грецкие."
+  "description": "В основе — овсяные хлопья, бананы, орехи грецкие.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "overnight_oats",
@@ -463,7 +768,10 @@
    "carbs": 57.4
   },
   "costPerServing": 86,
-  "description": "В основе — овсяные хлопья, йогурт натуральный, молоко 3,2%."
+  "description": "В основе — овсяные хлопья, йогурт натуральный, молоко 3,2%.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "muesli_yogurt",
@@ -518,7 +826,74 @@
    "carbs": 44.7
   },
   "costPerServing": 85,
-  "description": "В основе — овсяные хлопья, йогурт натуральный, ягоды замороженные."
+  "description": "В основе — овсяные хлопья, йогурт натуральный, ягоды замороженные.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_banana_coconut_oats",
+  "title": "Овсянка на кокосовом молоке с бананом",
+  "emoji": "🥥",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "honey"
+  ],
+  "timeMin": 12,
+  "servings": 1,
+  "tags": [
+   "kidFriendly",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "oatmeal",
+    "amount": 60
+   },
+   {
+    "ingredientId": "coconut_milk",
+    "amount": 200
+   },
+   {
+    "ingredientId": "banana",
+    "amount": 100
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 5
+   },
+   {
+    "ingredientId": "honey",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Доведите кокосовое молоко до кипения.",
+   "Всыпьте овсянку и варите 5–7 минут, помешивая.",
+   "Добавьте банан, мёд и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 829,
+   "protein": 13.8,
+   "fat": 54.4,
+   "carbs": 71.9
+  },
+  "costPerServing": 124,
+  "description": "В основе — овсяные хлопья, молоко кокосовое, бананы.",
+  "cuisines": [
+   "asian",
+   "homemade"
+  ]
  },
  {
   "id": "oatmeal_banana",
@@ -587,7 +962,10 @@
    "carbs": 75.8
   },
   "costPerServing": 83,
-  "description": "В основе — овсяные хлопья, молоко 3,2%, бананы."
+  "description": "В основе — овсяные хлопья, молоко 3,2%, бананы.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "oatmeal_jam",
@@ -649,7 +1027,141 @@
    "carbs": 69.9
   },
   "costPerServing": 45,
-  "description": "В основе — овсяные хлопья, молоко 3,2%, варенье домашнее."
+  "description": "В основе — овсяные хлопья, молоко 3,2%, варенье домашнее.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_yogurt_cucumber_oats",
+  "title": "Овсянка с йогуртом и огурцом",
+  "emoji": "🥣",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 8,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "oatmeal",
+    "amount": 50
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 150
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Залейте овсянку йогуртом на 5 минут.",
+   "Добавьте нарезанный огурец и зелень.",
+   "Посолите и сбрызните маслом."
+  ],
+  "kbju": {
+   "kcal": 337,
+   "protein": 13.3,
+   "fat": 12.7,
+   "carbs": 40.7
+  },
+  "costPerServing": 88,
+  "description": "В основе — овсяные хлопья, йогурт натуральный, огурцы свежие.",
+  "cuisines": [
+   "middle_east",
+   "homemade"
+  ]
+ },
+ {
+  "id": "home_oatmeal_cottage_apple",
+  "title": "Овсянка с творогом и яблоком",
+  "emoji": "🍏",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "honey"
+  ],
+  "timeMin": 10,
+  "servings": 1,
+  "tags": [
+   "kidFriendly",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "oatmeal",
+    "amount": 50
+   },
+   {
+    "ingredientId": "milk",
+    "amount": 150
+   },
+   {
+    "ingredientId": "cottage_cheese",
+    "amount": 100
+   },
+   {
+    "ingredientId": "apple",
+    "amount": 100
+   },
+   {
+    "ingredientId": "honey",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Сварите овсянку на молоке 5–6 минут.",
+   "Добавьте творог и нарезанное яблоко.",
+   "Прогрейте минуту и полейте мёдом."
+  ],
+  "kbju": {
+   "kcal": 460,
+   "protein": 28.1,
+   "fat": 13.3,
+   "carbs": 56.0
+  },
+  "costPerServing": 85,
+  "description": "В основе — овсяные хлопья, молоко 3,2%, творог 5%.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "oatmeal_apple",
@@ -716,7 +1228,10 @@
    "carbs": 58.6
   },
   "costPerServing": 48,
-  "description": "В основе — овсяные хлопья, яблоки, орехи грецкие."
+  "description": "В основе — овсяные хлопья, яблоки, орехи грецкие.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "oat_omelet_cheese",
@@ -787,7 +1302,160 @@
    "carbs": 20.7
   },
   "costPerServing": 89,
-  "description": "В основе — яйца куриные С1, овсяные хлопья, молоко 3,2%."
+  "description": "В основе — яйца куриные С1, овсяные хлопья, молоко 3,2%.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "ru_cottage_berry_olady",
+  "title": "Оладьи творожные с ягодами",
+  "emoji": "🥞",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "kidFriendly",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cottage_cheese",
+    "amount": 200
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "flour",
+    "amount": 60
+   },
+   {
+    "ingredientId": "sugar",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "frozen_berries",
+    "amount": 100
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 60
+   }
+  ],
+  "steps": [
+   "Разомните творог с яйцами, сахаром и мукой.",
+   "Обжарьте оладьи по 3 минуты с каждой стороны.",
+   "Подавайте с йогуртом и размороженными ягодами."
+  ],
+  "kbju": {
+   "kcal": 422,
+   "protein": 28.9,
+   "fat": 17.5,
+   "carbs": 38.0
+  },
+  "costPerServing": 96,
+  "description": "В основе — творог 5%, яйца куриные С1, мука пшеничная.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "georgian_egg_feta_omelette",
+  "title": "Омлет по-грузински с фетой и зеленью",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein",
+   "keto"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 12,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 70
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "butter",
+    "amount": 10
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Взбейте яйца, добавьте нарезанные томаты и зелень.",
+   "Растопите масло на сковороде и вылейте яйца.",
+   "Посыпьте фетой, готовьте под крышкой 4 минуты."
+  ],
+  "kbju": {
+   "kcal": 301,
+   "protein": 20.0,
+   "fat": 23.7,
+   "carbs": 5.0
+  },
+  "costPerServing": 92,
+  "description": "В основе — яйца куриные С1, сыр Фета, помидоры.",
+  "cuisines": [
+   "georgian"
+  ]
  },
  {
   "id": "omelette_mushrooms",
@@ -857,7 +1525,82 @@
    "carbs": 3.5
   },
   "costPerServing": 67,
-  "description": "В основе — яйца куриные С1, молоко 3,2%, шампиньоны."
+  "description": "В основе — яйца куриные С1, молоко 3,2%, шампиньоны.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_omelette_mozzarella",
+  "title": "Омлет с моцареллой и томатами",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein",
+   "keto"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 3
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 60
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "butter",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Взбейте яйца с солью, нарежьте томат.",
+   "Растопите масло на сковороде, залейте яйца и готовьте 3 минуты.",
+   "Добавьте моцареллу, томаты и зелень, сложите омлет пополам."
+  ],
+  "kbju": {
+   "kcal": 459,
+   "protein": 35.7,
+   "fat": 35.7,
+   "carbs": 6.2
+  },
+  "costPerServing": 148,
+  "description": "В основе — яйца куриные С1, сыр Моцарелла, помидоры.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "omelette_tomato_cheese",
@@ -931,7 +1674,83 @@
    "carbs": 6.3
   },
   "costPerServing": 108,
-  "description": "В основе — яйца куриные С1, молоко 3,2%, помидоры."
+  "description": "В основе — яйца куриные С1, молоко 3,2%, помидоры.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_feta_omelette",
+  "title": "Омлет с фетой и томатами",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 60
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Взбейте яйца с солью, раскрошите фету.",
+   "На разогретой сковороде обжарьте томаты минуту, залейте яйцами.",
+   "Посыпьте фетой и зеленью, готовьте под крышкой 5 минут."
+  ],
+  "kbju": {
+   "kcal": 293,
+   "protein": 19.2,
+   "fat": 23.5,
+   "carbs": 4.5
+  },
+  "costPerServing": 80,
+  "description": "В основе — яйца куриные С1, сыр Фета, помидоры.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "banana_pancakes",
@@ -1004,7 +1823,161 @@
    "carbs": 55.3
   },
   "costPerServing": 37,
-  "description": "В основе — бананы, яйца куриные С1, овсяные хлопья."
+  "description": "В основе — бананы, яйца куриные С1, овсяные хлопья.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_rice_porridge_egg",
+  "title": "Рисовая каша с яйцом и зеленью",
+  "emoji": "🍚",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "eggs"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice",
+    "amount": 120
+   },
+   {
+    "ingredientId": "water",
+    "amount": 500
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Промойте рис и варите на воде 15 минут до мягкости.",
+   "Добавьте тёртый имбирь и соевый соус, посолите.",
+   "Разложите по мискам, сверху положите яйцо и зелень."
+  ],
+  "kbju": {
+   "kcal": 292,
+   "protein": 11.7,
+   "fat": 6.5,
+   "carbs": 48.5
+  },
+  "costPerServing": 27,
+  "description": "В основе — рис круглозёрный, яйца куриные С1, соевый соус.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "asian_noodles_breakfast",
+  "title": "Рисовая лапша с яйцом и овощами",
+  "emoji": "🍜",
+  "mealTypes": [
+   "breakfast",
+   "lunch"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "eggs"
+  ],
+  "timeMin": 15,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice_noodles",
+    "amount": 120
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Залейте рисовую лапшу кипятком на 5 минут и слейте воду.",
+   "Обжарьте овощи 3 минуты, добавьте лапшу и соевый соус.",
+   "Вбейте яйца, перемешайте до готовности и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 367,
+   "protein": 13.0,
+   "fat": 11.7,
+   "carbs": 55.1
+  },
+  "costPerServing": 79,
+  "description": "В основе — лапша рисовая, яйца куриные С1, морковь.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "rice_milk_porridge",
@@ -1070,7 +2043,11 @@
    "carbs": 83.4
   },
   "costPerServing": 53,
-  "description": "В основе — рис круглозёрный, молоко 3,2%, яблоки."
+  "description": "В основе — рис круглозёрный, молоко 3,2%, яблоки.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "tuna_avocado_salad",
@@ -1134,7 +2111,10 @@
    "carbs": 8.0
   },
   "costPerServing": 158,
-  "description": "В основе — тунец консервированный, авокадо, зелень свежая (укроп, петрушка)."
+  "description": "В основе — тунец консервированный, авокадо, зелень свежая (укроп, петрушка).",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "scramble_ham",
@@ -1202,7 +2182,10 @@
    "carbs": 2.7
   },
   "costPerServing": 124,
-  "description": "В основе — яйца куриные С1, ветчина из индейки, сыр «Российский»."
+  "description": "В основе — яйца куриные С1, ветчина из индейки, сыр «Российский».",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "smoothie_banana",
@@ -1260,7 +2243,76 @@
    "carbs": 57.5
   },
   "costPerServing": 41,
-  "description": "В основе — бананы, молоко 3,2%, овсяные хлопья."
+  "description": "В основе — бананы, молоко 3,2%, овсяные хлопья.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "home_cottage_berry_smoothie",
+  "title": "Смузи с творогом и ягодами",
+  "emoji": "🥤",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "blender"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "honey"
+  ],
+  "timeMin": 5,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cottage_cheese",
+    "amount": 100
+   },
+   {
+    "ingredientId": "frozen_berries",
+    "amount": 100
+   },
+   {
+    "ingredientId": "banana",
+    "amount": 80
+   },
+   {
+    "ingredientId": "milk",
+    "amount": 150
+   },
+   {
+    "ingredientId": "honey",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Положите все ингредиенты в чашу блендера.",
+   "Взбейте до однородности 30–40 секунд.",
+   "Перелейте в стакан и подавайте."
+  ],
+  "kbju": {
+   "kcal": 364,
+   "protein": 23.8,
+   "fat": 10.5,
+   "carbs": 42.3
+  },
+  "costPerServing": 126,
+  "description": "В основе — творог 5%, ягоды замороженные, бананы.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "syrniki",
@@ -1338,7 +2390,11 @@
    "carbs": 65.6
   },
   "costPerServing": 136,
-  "description": "В основе — творог 5%, яйца куриные С1, мука пшеничная."
+  "description": "В основе — творог 5%, яйца куриные С1, мука пшеничная.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "cottage_banana_honey",
@@ -1394,7 +2450,10 @@
    "carbs": 35.4
   },
   "costPerServing": 118,
-  "description": "В основе — творог 5%, бананы, сметана 15%."
+  "description": "В основе — творог 5%, бананы, сметана 15%.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "cottage_jam",
@@ -1445,7 +2504,10 @@
    "carbs": 31.2
   },
   "costPerServing": 114,
-  "description": "В основе — творог 5%, варенье домашнее, сметана 15%."
+  "description": "В основе — творог 5%, варенье домашнее, сметана 15%.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "cottage_casserole",
@@ -1522,7 +2584,82 @@
    "carbs": 32.4
   },
   "costPerServing": 114,
-  "description": "В основе — творог 5%, яйца куриные С1, яблоки."
+  "description": "В основе — творог 5%, яйца куриные С1, яблоки.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "ru_cottage_casserole_berries",
+  "title": "Творожная запеканка с ягодами",
+  "emoji": "🍮",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [
+   "kidFriendly"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cottage_cheese",
+    "amount": 300
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "sugar",
+    "amount": 20
+   },
+   {
+    "ingredientId": "flour",
+    "amount": 30
+   },
+   {
+    "ingredientId": "frozen_berries",
+    "amount": 100
+   },
+   {
+    "ingredientId": "sour_cream",
+    "amount": 40
+   }
+  ],
+  "steps": [
+   "Разомните творог с яйцами, сахаром и мукой.",
+   "Добавьте ягоды и выложите в форму.",
+   "Запекайте 25 минут при 180 °C, подавайте со сметаной."
+  ],
+  "kbju": {
+   "kcal": 408,
+   "protein": 35.2,
+   "fat": 17.0,
+   "carbs": 30.7
+  },
+  "costPerServing": 120,
+  "description": "В основе — творог 5%, яйца куриные С1, сахар-песок.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "toast_avocado_tomato",
@@ -1593,7 +2730,154 @@
    "carbs": 45.6
   },
   "costPerServing": 103,
-  "description": "В основе — хлеб белый нарезной, авокадо, помидоры."
+  "description": "В основе — хлеб белый нарезной, авокадо, помидоры.",
+  "cuisines": [
+   "mediterranean",
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_avocado_egg_toast",
+  "title": "Тост с авокадо, яйцом и фасолью",
+  "emoji": "🥑",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "toaster",
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten"
+  ],
+  "dislikes": [
+   "avocado",
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 12,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bread_sliced",
+    "amount": 140
+   },
+   {
+    "ingredientId": "avocado",
+    "amount": 1
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Подсушите хлеб в тостере.",
+   "Разомните авокадо с солью и намажьте на тосты.",
+   "Добавьте фасоль, томаты и яйца, посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 449,
+   "protein": 19.0,
+   "fat": 21.4,
+   "carbs": 50.4
+  },
+  "costPerServing": 99,
+  "description": "В основе — хлеб белый нарезной, авокадо, яйца куриные С1.",
+  "cuisines": [
+   "mexican",
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_yogurt_cucumber_toast",
+  "title": "Тост с йогуртом, огурцом и укропом",
+  "emoji": "🥒",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "toaster"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 7,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bread_sliced",
+    "amount": 140
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Подсушите хлеб в тостере.",
+   "Намажьте йогуртом, сверху выложите тонкие ломтики огурца.",
+   "Посыпьте зеленью, солью и сбрызните маслом."
+  ],
+  "kbju": {
+   "kcal": 232,
+   "protein": 8.2,
+   "fat": 5.8,
+   "carbs": 37.8
+  },
+  "costPerServing": 43,
+  "description": "В основе — хлеб белый нарезной, йогурт натуральный, огурцы свежие.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "toast_jam",
@@ -1647,7 +2931,82 @@
    "carbs": 58.5
   },
   "costPerServing": 38,
-  "description": "В основе — хлеб белый нарезной, масло сливочное 82,5%, варенье домашнее."
+  "description": "В основе — хлеб белый нарезной, масло сливочное 82,5%, варенье домашнее.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_ricotta_toast",
+  "title": "Тост с творогом, томатами и зеленью",
+  "emoji": "🍞",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "toaster"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "tomatoes"
+  ],
+  "timeMin": 7,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bread_sliced",
+    "amount": 70
+   },
+   {
+    "ingredientId": "cottage_cheese",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Подсушите хлеб в тостере.",
+   "Смешайте творог с солью и рубленой зеленью.",
+   "Выложите творог на тост, сверху положите кружочки томата."
+  ],
+  "kbju": {
+   "kcal": 352,
+   "protein": 23.6,
+   "fat": 11.9,
+   "carbs": 39.9
+  },
+  "costPerServing": 95,
+  "description": "В основе — хлеб белый нарезной, творог 5%, помидоры.",
+  "cuisines": [
+   "italian",
+   "homemade"
+  ]
  },
  {
   "id": "avocado_toast_egg",
@@ -1663,7 +3022,8 @@
   "diet": [
    "homemade",
    "vegetarian",
-   "highProtein"
+   "highProtein",
+   "mediterranean"
   ],
   "allergens": [
    "eggs",
@@ -1712,7 +3072,11 @@
    "carbs": 42.7
   },
   "costPerServing": 82,
-  "description": "В основе — хлеб белый нарезной, авокадо, яйца куриные С1."
+  "description": "В основе — хлеб белый нарезной, авокадо, яйца куриные С1.",
+  "cuisines": [
+   "mediterranean",
+   "homemade"
+  ]
  },
  {
   "id": "pumpkin_porridge",
@@ -1779,7 +3143,323 @@
    "carbs": 65.1
   },
   "costPerServing": 42,
-  "description": "В основе — тыква, рис круглозёрный, молоко 3,2%."
+  "description": "В основе — тыква, рис круглозёрный, молоко 3,2%.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_bulgur_breakfast",
+  "title": "Тёплый булгур с томатами и фетой",
+  "emoji": "🥗",
+  "mealTypes": [
+   "breakfast",
+   "lunch"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "olives",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bulgur",
+    "amount": 120
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 60
+   },
+   {
+    "ingredientId": "olives",
+    "amount": 30
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Залейте булгур кипятком на 15 минут или отварите до готовности.",
+   "Нарежьте томаты, огурец и фету, добавьте оливки.",
+   "Смешайте с булгуром, полейте маслом и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 375,
+   "protein": 12.8,
+   "fat": 14.4,
+   "carbs": 51.7
+  },
+  "costPerServing": 106,
+  "description": "В основе — булгур, помидоры, огурцы свежие.",
+  "cuisines": [
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "italian_frittata_veg",
+  "title": "Фриттата с овощами и сыром",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove",
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein",
+   "keto"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "eggs",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 80
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Взбейте яйца с солью и перцем, добавьте нарезанные томаты и перец.",
+   "Обжарьте овощи 3 минуты на сковороде, залейте яйцами.",
+   "Посыпьте моцареллой и готовьте под крышкой 7 минут до расплавления сыра."
+  ],
+  "kbju": {
+   "kcal": 340,
+   "protein": 24.5,
+   "fat": 26.1,
+   "carbs": 6.9
+  },
+  "costPerServing": 115,
+  "description": "В основе — яйца куриные С1, сыр Моцарелла, перец болгарский.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "georgian_khachapuri_lavash",
+  "title": "Хачапури на лаваше",
+  "emoji": "🫓",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ],
+  "appliances": [
+   "oven",
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "kidFriendly",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 150
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 120
+   },
+   {
+    "ingredientId": "cottage_cheese",
+    "amount": 100
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 1
+   },
+   {
+    "ingredientId": "butter",
+    "amount": 15
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Смешайте тёртую моцареллу, творог, яйцо и зелень.",
+   "Выложите начинку на лаваш и заверните края.",
+   "Запекайте 10 минут при 190 °C и смажьте маслом."
+  ],
+  "kbju": {
+   "kcal": 531,
+   "protein": 31.8,
+   "fat": 27.2,
+   "carbs": 40.7
+  },
+  "costPerServing": 137,
+  "description": "В основе — лаваш тонкий, сыр Моцарелла, творог 5%.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "me_hummus_breakfast",
+  "title": "Хумус с лепёшкой и яйцом",
+  "emoji": "🥙",
+  "mealTypes": [
+   "breakfast",
+   "lunch"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten"
+  ],
+  "dislikes": [
+   "eggs"
+  ],
+  "timeMin": 40,
+  "servings": 2,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "chickpeas",
+    "amount": 120
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 30
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 15
+   },
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Замочите нут заранее и варите 30 минут до мягкости.",
+   "Пробейте нут с кунжутом, чесноком, маслом и солью в пасту.",
+   "Подавайте хумус с лавашом и яйцами."
+  ],
+  "kbju": {
+   "kcal": 592,
+   "protein": 25.5,
+   "fat": 26.0,
+   "carbs": 66.4
+  },
+  "costPerServing": 57,
+  "description": "В основе — нут, кунжут, чеснок.",
+  "cuisines": [
+   "middle_east"
+  ]
  },
  {
   "id": "shakshuka",
@@ -1861,7 +3541,99 @@
    "carbs": 17.7
   },
   "costPerServing": 108,
-  "description": "В основе — яйца куриные С1, томаты резаные консервированные, лук репчатый."
+  "description": "В основе — яйца куриные С1, томаты резаные консервированные, лук репчатый.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "me_shakshuka_feta",
+  "title": "Шакшука с фетой",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "eggs",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 250
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук с перцем и чесноком 5 минут.",
+   "Добавьте томаты, потушите 5 минут и сделайте углубления для яиц.",
+   "Разбейте яйца, посыпьте фетой и готовьте под крышкой 6 минут."
+  ],
+  "kbju": {
+   "kcal": 346,
+   "protein": 21.5,
+   "fat": 23.7,
+   "carbs": 15.1
+  },
+  "costPerServing": 119,
+  "description": "В основе — яйца куриные С1, томаты резаные консервированные, лук репчатый.",
+  "cuisines": [
+   "middle_east"
+  ]
  },
  {
   "id": "smoothie_apple_banana",
@@ -1921,7 +3693,10 @@
    "carbs": 52.6
   },
   "costPerServing": 29,
-  "description": "В основе — яблоки, бананы, овсяные хлопья."
+  "description": "В основе — яблоки, бананы, овсяные хлопья.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "smoothie_berry",
@@ -1979,7 +3754,83 @@
    "carbs": 41.3
   },
   "costPerServing": 108,
-  "description": "В основе — ягоды замороженные, йогурт натуральный, бананы."
+  "description": "В основе — ягоды замороженные, йогурт натуральный, бананы.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_huevos_rancheros",
+  "title": "Яичница по-мексикански с фасолью",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten"
+  ],
+  "dislikes": [
+   "eggs",
+   "onion",
+   "spicy",
+   "tomatoes"
+  ],
+  "timeMin": 15,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 150
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 150
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 50
+   },
+   {
+    "ingredientId": "tortilla",
+    "amount": 60
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Прогрейте фасоль с томатами и луком.",
+   "Подсушите тортильи на сухой сковороде.",
+   "Пожарьте яйца и подавайте на тортильях с фасолью."
+  ],
+  "kbju": {
+   "kcal": 392,
+   "protein": 23.8,
+   "fat": 20.0,
+   "carbs": 31.5
+  },
+  "costPerServing": 74,
+  "description": "В основе — яйца куриные С1, фасоль красная консервированная, томаты резаные консервированные.",
+  "cuisines": [
+   "mexican"
+  ]
  },
  {
   "id": "fried_eggs_tomato",
@@ -2047,7 +3898,82 @@
    "carbs": 33.9
   },
   "costPerServing": 74,
-  "description": "В основе — яйца куриные С1, помидоры, хлеб белый нарезной."
+  "description": "В основе — яйца куриные С1, помидоры, хлеб белый нарезной.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_scrambled_eggs_tomato",
+  "title": "Яичница с томатами и соевым соусом",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "eggs",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук и томаты 3 минуты на масле.",
+   "Влейте взбитые яйца с соевым соусом, помешивайте до готовности.",
+   "Посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 239,
+   "protein": 16.2,
+   "fat": 17.3,
+   "carbs": 8.5
+  },
+  "costPerServing": 69,
+  "description": "В основе — яйца куриные С1, помидоры, лук репчатый.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "eggs_cheese_greens",
@@ -2106,7 +4032,162 @@
    "carbs": 1.8
   },
   "costPerServing": 84,
-  "description": "В основе — яйца куриные С1, сыр «Российский», зелень свежая (укроп, петрушка)."
+  "description": "В основе — яйца куриные С1, сыр «Российский», зелень свежая (укроп, петрушка).",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_eggs_baked",
+  "title": "Яйца, запечённые с томатами",
+  "emoji": "🍳",
+  "mealTypes": [
+   "breakfast",
+   "lunch"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "eggs",
+    "amount": 4
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 200
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 60
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Обжарьте лук 3 минуты, добавьте томаты и потушите 5 минут.",
+   "Переложите в форму, сделайте углубления и разбейте яйца.",
+   "Посыпьте моцареллой и запекайте 10 минут при 190 °C, подавайте с зеленью."
+  ],
+  "kbju": {
+   "kcal": 324,
+   "protein": 22.6,
+   "fat": 23.9,
+   "carbs": 9.2
+  },
+  "costPerServing": 92,
+  "description": "В основе — яйца куриные С1, томаты резаные консервированные, сыр Моцарелла.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "me_eggplant_chickpeas",
+  "title": "Баклажаны с нутом и томатами",
+  "emoji": "🍆",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "mediterranean"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "eggplant",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 40,
+  "servings": 2,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "eggplant",
+    "amount": 300
+   },
+   {
+    "ingredientId": "chickpeas",
+    "amount": 120
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Отварите заранее замоченный нут 30 минут.",
+   "Обжарьте баклажаны с луком и чесноком.",
+   "Добавьте нут и томаты, тушите 10 минут."
+  ],
+  "kbju": {
+   "kcal": 341,
+   "protein": 15.1,
+   "fat": 9.0,
+   "carbs": 53.7
+  },
+  "costPerServing": 92,
+  "description": "В основе — баклажаны, нут, томаты резаные консервированные.",
+  "cuisines": [
+   "middle_east",
+   "mediterranean"
+  ]
  },
  {
   "id": "borscht",
@@ -2207,7 +4288,248 @@
    "carbs": 20.6
   },
   "costPerServing": 81,
-  "description": "В основе — говядина (лопатка), картофель, капуста белокочанная."
+  "description": "В основе — говядина (лопатка), картофель, капуста белокочанная.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_bean_rice_bowl",
+  "title": "Боул с рисом, фасолью и кукурузой",
+  "emoji": "🥗",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "avocado",
+   "corn",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice",
+    "amount": 140
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 200
+   },
+   {
+    "ingredientId": "corn_canned",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "avocado",
+    "amount": 0.5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Отварите рис.",
+   "Прогрейте фасоль с кукурузой.",
+   "Соберите боул с рисом, фасолью, томатами и авокадо, полейте маслом."
+  ],
+  "kbju": {
+   "kcal": 503,
+   "protein": 15.6,
+   "fat": 12.3,
+   "carbs": 81.9
+  },
+  "costPerServing": 89,
+  "description": "В основе — рис круглозёрный, фасоль красная консервированная, кукуруза сахарная консервированная.",
+  "cuisines": [
+   "mexican",
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_chicken_burrito",
+  "title": "Буррито с курицей и рисом",
+  "emoji": "🌯",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "chicken",
+   "onion",
+   "spicy",
+   "tomatoes"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "tortilla",
+    "amount": 120
+   },
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 250
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 120
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 50
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 50
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   }
+  ],
+  "steps": [
+   "Отварите рис и обжарьте курицу с луком.",
+   "Прогрейте фасоль с томатами.",
+   "Заверните рис, курицу, фасоль и сыр в тортилью."
+  ],
+  "kbju": {
+   "kcal": 723,
+   "protein": 48.1,
+   "fat": 19.6,
+   "carbs": 86.4
+  },
+  "costPerServing": 139,
+  "description": "В основе — тортилья пшеничная, куриное филе, рис круглозёрный.",
+  "cuisines": [
+   "mexican"
+  ]
+ },
+ {
+  "id": "me_beef_bulgur",
+  "title": "Говядина с булгуром и овощами",
+  "emoji": "🥘",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "beef",
+   "bell_pepper",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "beef_pulp",
+    "amount": 250
+   },
+   {
+    "ingredientId": "bulgur",
+    "amount": 120
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте говядину кусочками до румяности.",
+   "Добавьте овощи и булгур, залейте водой и тушите 20 минут.",
+   "Посолите и поперчите."
+  ],
+  "kbju": {
+   "kcal": 531,
+   "protein": 32.9,
+   "fat": 22.1,
+   "carbs": 54.8
+  },
+  "costPerServing": 163,
+  "description": "В основе — говядина (лопатка), булгур, помидоры.",
+  "cuisines": [
+   "middle_east"
+  ]
  },
  {
   "id": "beef_zucchini_mushrooms",
@@ -2298,7 +4620,10 @@
    "carbs": 7.1
   },
   "costPerServing": 123,
-  "description": "В основе — говядина (лопатка), кабачки, шампиньоны."
+  "description": "В основе — говядина (лопатка), кабачки, шампиньоны.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "buckwheat_mushrooms",
@@ -2376,7 +4701,11 @@
    "carbs": 48.1
   },
   "costPerServing": 47,
-  "description": "В основе — гречка ядрица, шампиньоны, лук репчатый."
+  "description": "В основе — гречка ядрица, шампиньоны, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "chicken_buckwheat",
@@ -2452,7 +4781,10 @@
    "carbs": 44.2
   },
   "costPerServing": 53,
-  "description": "В основе — куриное филе, гречка ядрица, лук репчатый."
+  "description": "В основе — куриное филе, гречка ядрица, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "mushroom_barley_soup",
@@ -2537,7 +4869,11 @@
    "carbs": 33.4
   },
   "costPerServing": 35,
-  "description": "В основе — шампиньоны, перловка, картофель."
+  "description": "В основе — шампиньоны, перловка, картофель.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "beef_goulash",
@@ -2626,7 +4962,88 @@
    "carbs": 42.0
   },
   "costPerServing": 110,
-  "description": "В основе — говядина (лопатка), лук репчатый, морковь."
+  "description": "В основе — говядина (лопатка), лук репчатый, морковь.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_rice_egg_veg",
+  "title": "Жареный рис с яйцом и овощами",
+  "emoji": "🍚",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "eggs",
+   "onion"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice",
+    "amount": 180
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Отварите рис заранее и охладите.",
+   "Обжарьте лук с морковью, добавьте рис и соевый соус.",
+   "Вбейте яйца, перемешайте и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 465,
+   "protein": 14.6,
+   "fat": 11.7,
+   "carbs": 77.8
+  },
+  "costPerServing": 32,
+  "description": "В основе — рис круглозёрный, яйца куриные С1, морковь.",
+  "cuisines": [
+   "asian",
+   "homemade"
+  ]
  },
  {
   "id": "pork_roast_potato",
@@ -2714,7 +5131,232 @@
    "carbs": 35.6
   },
   "costPerServing": 67,
-  "description": "В основе — свиная шея, картофель, лук репчатый."
+  "description": "В основе — свиная шея, картофель, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_zucchini_yogurt",
+  "title": "Кабачки с йогуртом и кунжутом",
+  "emoji": "🥒",
+  "mealTypes": [
+   "lunch",
+   "dinner",
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "zucchini"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "zucchini",
+    "amount": 300
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 100
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 10
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 3
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Обжарьте кабачки кружочками до румяности.",
+   "Смешайте йогурт с чесноком, солью и зеленью.",
+   "Полейте кабачки соусом и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 135,
+   "protein": 3.9,
+   "fat": 9.4,
+   "carbs": 11.2
+  },
+  "costPerServing": 49,
+  "description": "В основе — кабачки, йогурт натуральный, кунжут.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "georgian_zucchini_walnut",
+  "title": "Кабачки с орехами и зеленью",
+  "emoji": "🥒",
+  "mealTypes": [
+   "lunch",
+   "dinner",
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk",
+   "nuts"
+  ],
+  "dislikes": [
+   "zucchini"
+  ],
+  "timeMin": 12,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "zucchini",
+    "amount": 300
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 50
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 40
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Нарежьте кабачки тонкими кружочками.",
+   "Разомните орехи с чесноком, зеленью и йогуртом.",
+   "Разложите начинку на кабачки и подавайте."
+  ],
+  "kbju": {
+   "kcal": 209,
+   "protein": 5.8,
+   "fat": 17.4,
+   "carbs": 11.9
+  },
+  "costPerServing": 105,
+  "description": "В основе — кабачки, орехи грецкие, чеснок.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "med_zucchini_feta_bake",
+  "title": "Кабачки, запечённые с фетой",
+  "emoji": "🥒",
+  "mealTypes": [
+   "lunch",
+   "dinner",
+   "snack"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "allergens": [
+   "eggs",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "tomatoes",
+   "zucchini"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "zucchini",
+    "amount": 300
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 100
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Нарежьте кабачки и томаты кружочками, выложите в форму.",
+   "Взбейте яйца с фетой и зеленью, залейте овощи.",
+   "Запекайте 20 минут при 190 °C."
+  ],
+  "kbju": {
+   "kcal": 293,
+   "protein": 15.8,
+   "fat": 22.1,
+   "carbs": 11.6
+  },
+  "costPerServing": 118,
+  "description": "В основе — кабачки, сыр Фета, яйца куриные С1.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "zucchini_fritters",
@@ -2793,7 +5435,165 @@
    "carbs": 30.7
   },
   "costPerServing": 65,
-  "description": "В основе — кабачки, яйца куриные С1, мука пшеничная."
+  "description": "В основе — кабачки, яйца куриные С1, мука пшеничная.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_cabbage_mushrooms_soy",
+  "title": "Капуста с грибами и соевым соусом",
+  "emoji": "🥬",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "cabbage",
+   "mushrooms"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cabbage",
+    "amount": 300
+   },
+   {
+    "ingredientId": "mushrooms",
+    "amount": 200
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Нашинкуйте капусту, нарежьте грибы и морковь.",
+   "Обжарьте грибы с имбирём 4 минуты, добавьте овощи.",
+   "Готовьте 7 минут, влейте соевый соус и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 144,
+   "protein": 8.4,
+   "fat": 7.4,
+   "carbs": 11.9
+  },
+  "costPerServing": 53,
+  "description": "В основе — капуста белокочанная, шампиньоны, морковь.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "ru_potato_mushrooms_oven",
+  "title": "Картофель с грибами в духовке",
+  "emoji": "🥔",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "mushrooms",
+   "onion"
+  ],
+  "timeMin": 35,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "potato",
+    "amount": 400
+   },
+   {
+    "ingredientId": "mushrooms",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 60
+   },
+   {
+    "ingredientId": "sour_cream",
+    "amount": 60
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Нарежьте картофель и грибы, смешайте с луком и маслом.",
+   "Выложите в форму и запекайте 25 минут при 190 °C.",
+   "Посыпьте сыром, верните в духовку на 5 минут, подавайте со сметаной и зеленью."
+  ],
+  "kbju": {
+   "kcal": 399,
+   "protein": 16.6,
+   "fat": 20.3,
+   "carbs": 37.4
+  },
+  "costPerServing": 101,
+  "description": "В основе — картофель, шампиньоны, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "potato_pancakes",
@@ -2871,7 +5671,250 @@
    "carbs": 58.3
   },
   "costPerServing": 39,
-  "description": "В основе — картофель, яйца куриные С1, мука пшеничная."
+  "description": "В основе — картофель, яйца куриные С1, мука пшеничная.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_quesadilla_chicken",
+  "title": "Кесадилья с курицей и сыром",
+  "emoji": "🫓",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "chicken",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "tortilla",
+    "amount": 120
+   },
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 250
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 50
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 80
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу с луком и перцем.",
+   "Положите на половину тортильи курицу, томаты и сыр, накройте второй половиной.",
+   "Обжарьте с двух сторон до расплавления сыра."
+  ],
+  "kbju": {
+   "kcal": 559,
+   "protein": 46.5,
+   "fat": 25.4,
+   "carbs": 34.8
+  },
+  "costPerServing": 171,
+  "description": "В основе — тортилья пшеничная, куриное филе, сыр «Российский».",
+  "cuisines": [
+   "mexican"
+  ]
+ },
+ {
+  "id": "asian_shrimp_noodles",
+  "title": "Креветки с рисовой лапшой",
+  "emoji": "🍤",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "seafood",
+   "soy"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "seafood"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "shrimp",
+    "amount": 200
+   },
+   {
+    "ingredientId": "rice_noodles",
+    "amount": 150
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 60
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Отварите рисовую лапшу.",
+   "Обжарьте креветки с имбирём 3 минуты, добавьте овощи.",
+   "Смешайте с лапшой, влейте соевый соус и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 442,
+   "protein": 27.2,
+   "fat": 8.1,
+   "carbs": 66.6
+  },
+  "costPerServing": 173,
+  "description": "В основе — креветки очищенные, лапша рисовая, морковь.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "med_shrimp_feta",
+  "title": "Креветки с томатами и фетой",
+  "emoji": "🍤",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk",
+   "seafood"
+  ],
+  "dislikes": [
+   "olives",
+   "seafood",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "shrimp",
+    "amount": 200
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "olives",
+    "amount": 30
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Обжарьте чеснок 1 минуту, добавьте креветки и томаты.",
+   "Готовьте 5–7 минут, пока креветки не станут розовыми.",
+   "Добавьте оливки и фету, посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 261,
+   "protein": 25.7,
+   "fat": 14.8,
+   "carbs": 6.4
+  },
+  "costPerServing": 181,
+  "description": "В основе — креветки очищенные, помидоры, сыр Фета.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "broccoli_cream_soup",
@@ -2949,7 +5992,10 @@
    "carbs": 24.7
   },
   "costPerServing": 90,
-  "description": "В основе — капуста брокколи, картофель, лук репчатый."
+  "description": "В основе — капуста брокколи, картофель, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "pumpkin_cream_soup",
@@ -3031,7 +6077,10 @@
    "carbs": 28.0
   },
   "costPerServing": 28,
-  "description": "В основе — тыква, картофель, морковь."
+  "description": "В основе — тыква, картофель, морковь.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "chicken_broccoli_bake",
@@ -3114,7 +6163,84 @@
    "carbs": 7.3
   },
   "costPerServing": 124,
-  "description": "В основе — куриное филе, капуста брокколи, сметана 15%."
+  "description": "В основе — куриное филе, капуста брокколи, сметана 15%.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_mozzarella_chicken",
+  "title": "Куриное филе с моцареллой и томатами",
+  "emoji": "🍗",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "oven",
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "keto"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "chicken",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 300
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте филе с двух сторон по 4 минуты, посолите и поперчите.",
+   "Выложите в форму, сверху положите томаты и моцареллу.",
+   "Запекайте 12 минут при 190 °C."
+  ],
+  "kbju": {
+   "kcal": 373,
+   "protein": 46.7,
+   "fat": 18.0,
+   "carbs": 5.4
+  },
+  "costPerServing": 143,
+  "description": "В основе — куриное филе, сыр Моцарелла, помидоры.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "chicken_burger_lavash",
@@ -3197,7 +6323,10 @@
    "carbs": 42.4
   },
   "costPerServing": 165,
-  "description": "В основе — куриное филе, лаваш тонкий, помидоры."
+  "description": "В основе — куриное филе, лаваш тонкий, помидоры.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "chicken_noodle_soup",
@@ -3279,7 +6408,11 @@
    "carbs": 32.7
   },
   "costPerServing": 82,
-  "description": "В основе — бульон куриный (домашний), куриное филе, картофель."
+  "description": "В основе — бульон куриный (домашний), куриное филе, картофель.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "teriyaki_chicken_rice",
@@ -3355,7 +6488,488 @@
    "carbs": 61.8
   },
   "costPerServing": 101,
-  "description": "В основе — куриное филе, рис круглозёрный, соевый соус."
+  "description": "В основе — куриное филе, рис круглозёрный, соевый соус.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "asian_chicken_coconut_curry",
+  "title": "Курица в кокосовом карри с рисом",
+  "emoji": "🍛",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "chicken",
+   "onion"
+  ],
+  "timeMin": 30,
+  "servings": 3,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 350
+   },
+   {
+    "ingredientId": "coconut_milk",
+    "amount": 300
+   },
+   {
+    "ingredientId": "curry_powder",
+    "amount": 10
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 180
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Обжарьте лук, чеснок и имбирь 3 минуты.",
+   "Добавьте курицу, карри и кокосовое молоко, тушите 15 минут.",
+   "Подавайте с отварным рисом."
+  ],
+  "kbju": {
+   "kcal": 619,
+   "protein": 33.8,
+   "fat": 29.5,
+   "carbs": 54.7
+  },
+  "costPerServing": 103,
+  "description": "В основе — куриное филе, молоко кокосовое, приправа Карри.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "georgian_chicken_walnut_sauce",
+  "title": "Курица в ореховом соусе",
+  "emoji": "🍗",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "keto"
+  ],
+  "allergens": [
+   "nuts"
+  ],
+  "dislikes": [
+   "chicken",
+   "onion"
+  ],
+  "timeMin": 30,
+  "servings": 3,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 350
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу кусочками с луком до готовности.",
+   "Растолките орехи с чесноком и небольшим количеством воды.",
+   "Добавьте ореховую массу к курице, потушите 5 минут и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 349,
+   "protein": 31.5,
+   "fat": 22.1,
+   "carbs": 6.6
+  },
+  "costPerServing": 114,
+  "description": "В основе — куриное филе, орехи грецкие, лук репчатый.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "med_chicken_bulgur",
+  "title": "Курица с булгуром и овощами",
+  "emoji": "🍗",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "chicken",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 250
+   },
+   {
+    "ingredientId": "bulgur",
+    "amount": 120
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу кусочками с луком до готовности.",
+   "Отварите булгур до готовности.",
+   "Смешайте с томатами и огурцом, заправьте маслом и специями."
+  ],
+  "kbju": {
+   "kcal": 418,
+   "protein": 37.3,
+   "fat": 7.3,
+   "carbs": 52.1
+  },
+  "costPerServing": 90,
+  "description": "В основе — куриное филе, булгур, помидоры.",
+  "cuisines": [
+   "mediterranean",
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_chicken_bulgur",
+  "title": "Курица с булгуром и томатами",
+  "emoji": "🍗",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "chicken",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 300
+   },
+   {
+    "ingredientId": "bulgur",
+    "amount": 120
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу с луком и чесноком.",
+   "Добавьте булгур, томаты и воду, готовьте 15 минут.",
+   "Посолите, поперчите и дайте настояться 5 минут."
+  ],
+  "kbju": {
+   "kcal": 449,
+   "protein": 43.2,
+   "fat": 7.6,
+   "carbs": 52.9
+  },
+  "costPerServing": 94,
+  "description": "В основе — куриное филе, булгур, помидоры.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "italian_lasagna_lavash",
+  "title": "Лазанья на лаваше",
+  "emoji": "🧀",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "beef",
+   "onion",
+   "pork",
+   "tomatoes"
+  ],
+  "timeMin": 35,
+  "servings": 2,
+  "tags": [
+   "kidFriendly"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "minced_meat",
+    "amount": 250
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 100
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук с чесноком и фаршем, добавьте томаты и тушите 10 минут.",
+   "Слоями уложите в форму лаваш и фарш с соусом.",
+   "Посыпьте моцареллой и запекайте 15 минут при 190 °C."
+  ],
+  "kbju": {
+   "kcal": 690,
+   "protein": 38.4,
+   "fat": 44.0,
+   "carbs": 34.7
+  },
+  "costPerServing": 180,
+  "description": "В основе — лаваш тонкий, фарш «Домашний», томаты резаные консервированные.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "asian_chicken_noodles",
+  "title": "Лапша с курицей и овощами",
+  "emoji": "🍜",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "chicken"
+  ],
+  "timeMin": 25,
+  "servings": 3,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "rice_noodles",
+    "amount": 180
+   },
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 300
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 20
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 8
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 5
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Отварите лапшу и промойте.",
+   "Обжарьте курицу с имбирём и чесноком 7 минут.",
+   "Добавьте овощи и лапшу, влейте соевый соус и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 387,
+   "protein": 28.8,
+   "fat": 6.5,
+   "carbs": 53.0
+  },
+  "costPerServing": 92,
+  "description": "В основе — лапша рисовая, куриное филе, морковь.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "lazy_cabbage_rolls",
@@ -3451,7 +7065,11 @@
    "carbs": 50.2
   },
   "costPerServing": 34,
-  "description": "В основе — капуста белокочанная, рис круглозёрный, морковь."
+  "description": "В основе — капуста белокочанная, рис круглозёрный, морковь.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "pasta_flotsky",
@@ -3530,7 +7148,11 @@
    "carbs": 65.9
   },
   "costPerServing": 98,
-  "description": "В основе — макароны «Рожки», фарш «Домашний», лук репчатый."
+  "description": "В основе — макароны «Рожки», фарш «Домашний», лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "mac_cheese",
@@ -3602,7 +7224,245 @@
    "carbs": 91.3
   },
   "costPerServing": 130,
-  "description": "В основе — макароны «Рожки», сыр «Российский», молоко 3,2%."
+  "description": "В основе — макароны «Рожки», сыр «Российский», молоко 3,2%.",
+  "cuisines": [
+   "italian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_pollock_olives",
+  "title": "Минтай с оливками и томатами",
+  "emoji": "🐟",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "oven",
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "mediterranean"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "dislikes": [
+   "fish",
+   "olives",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "pollock",
+    "amount": 300
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 200
+   },
+   {
+    "ingredientId": "olives",
+    "amount": 50
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Выложите филе минтая в форму.",
+   "Смешайте томаты с луком, чесноком и оливками, полейте рыбу.",
+   "Запекайте 18 минут при 190 °C, посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 230,
+   "protein": 26.1,
+   "fat": 10.2,
+   "carbs": 9.2
+  },
+  "costPerServing": 127,
+  "description": "В основе — филе минтая, томаты резаные консервированные, оливки без косточки.",
+  "cuisines": [
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "asian_fish_soy_ginger",
+  "title": "Минтай с соево-имбирным соусом и рисом",
+  "emoji": "🐟",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "fish",
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "fish"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "pollock",
+    "amount": 300
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 150
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 8
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Отварите рис.",
+   "Обжарьте минтай с двух сторон до готовности.",
+   "Добавьте соевый соус, имбирь и чеснок, прогрейте минуту и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 423,
+   "protein": 29.8,
+   "fat": 6.8,
+   "carbs": 60.7
+  },
+  "costPerServing": 96,
+  "description": "В основе — филе минтая, рис круглозёрный, соевый соус.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "med_chickpeas_feta",
+  "title": "Нут с томатами и фетой",
+  "emoji": "🫘",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 40,
+  "servings": 2,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "chickpeas",
+    "amount": 120
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 70
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "water",
+    "amount": 300
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Замочите нут заранее, затем варите 30 минут до мягкости.",
+   "Обжарьте лук с чесноком, добавьте томаты и нут, тушите 10 минут.",
+   "Посолите, разложите по тарелкам и посыпьте фетой."
+  ],
+  "kbju": {
+   "kcal": 398,
+   "protein": 18.2,
+   "fat": 16.2,
+   "carbs": 46.6
+  },
+  "costPerServing": 87,
+  "description": "В основе — нут, томаты резаные консервированные, лук репчатый.",
+  "cuisines": [
+   "mediterranean",
+   "middle_east"
+  ]
  },
  {
   "id": "oven_veg_rice",
@@ -3702,7 +7562,97 @@
    "carbs": 55.3
   },
   "costPerServing": 82,
-  "description": "В основе — рис круглозёрный, кабачки, баклажаны."
+  "description": "В основе — рис круглозёрный, кабачки, баклажаны.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_veg_coconut_curry",
+  "title": "Овощное карри с кокосовым молоком",
+  "emoji": "🍛",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "highProtein"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "bell_pepper",
+   "onion"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "coconut_milk",
+    "amount": 250
+   },
+   {
+    "ingredientId": "curry_powder",
+    "amount": 10
+   },
+   {
+    "ingredientId": "chickpeas",
+    "amount": 100
+   },
+   {
+    "ingredientId": "potato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 100
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 120
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Замочите нут заранее или используйте отварной.",
+   "Обжарьте лук с карри, добавьте овощи и кокосовое молоко.",
+   "Тушите 20 минут до готовности, подавайте с рисом."
+  ],
+  "kbju": {
+   "kcal": 836,
+   "protein": 19.9,
+   "fat": 39.3,
+   "carbs": 104.7
+  },
+  "costPerServing": 113,
+  "description": "В основе — молоко кокосовое, приправа Карри, нут.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "vegetable_ragout",
@@ -3720,7 +7670,8 @@
    "homemade",
    "vegetarian",
    "vegan",
-   "lean"
+   "lean",
+   "mediterranean"
   ],
   "allergens": [],
   "dislikes": [
@@ -3804,7 +7755,11 @@
    "carbs": 34.6
   },
   "costPerServing": 76,
-  "description": "В основе — картофель, кабачки, баклажаны."
+  "description": "В основе — картофель, кабачки, баклажаны.",
+  "cuisines": [
+   "homemade",
+   "mediterranean"
+  ]
  },
  {
   "id": "chicken_vegetable_ragout",
@@ -3900,7 +7855,10 @@
    "carbs": 26.0
   },
   "costPerServing": 86,
-  "description": "В основе — куриное филе, картофель, кабачки."
+  "description": "В основе — куриное филе, картофель, кабачки.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "vegetable_bean_soup",
@@ -3990,7 +7948,11 @@
    "carbs": 27.4
   },
   "costPerServing": 22,
-  "description": "В основе — картофель, морковь, лук репчатый."
+  "description": "В основе — картофель, морковь, лук репчатый.",
+  "cuisines": [
+   "mediterranean",
+   "homemade"
+  ]
  },
  {
   "id": "okroshka",
@@ -4059,7 +8021,90 @@
    "carbs": 26.8
   },
   "costPerServing": 69,
-  "description": "В основе — кефир 2,5%, картофель, яйца куриные С1."
+  "description": "В основе — кефир 2,5%, картофель, яйца куриные С1.",
+  "cuisines": [
+   "russian"
+  ]
+ },
+ {
+  "id": "ru_zucchini_potato_pancakes",
+  "title": "Оладьи из кабачков с картофелем",
+  "emoji": "🥔",
+  "mealTypes": [
+   "lunch",
+   "dinner",
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "zucchini"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "zucchini",
+    "amount": 200
+   },
+   {
+    "ingredientId": "potato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 2
+   },
+   {
+    "ingredientId": "flour",
+    "amount": 50
+   },
+   {
+    "ingredientId": "sour_cream",
+    "amount": 60
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Натрите кабачки и картофель на тёрке, слегка отожмите.",
+   "Смешайте с яйцами, мукой и солью.",
+   "Обжарьте оладьи на масле по 3 минуты с каждой стороны, подавайте со сметаной."
+  ],
+  "kbju": {
+   "kcal": 333,
+   "protein": 12.7,
+   "fat": 16.4,
+   "carbs": 35.8
+  },
+  "costPerServing": 47,
+  "description": "В основе — кабачки, картофель, яйца куриные С1.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "bolognese",
@@ -4151,7 +8196,85 @@
    "carbs": 70.6
   },
   "costPerServing": 128,
-  "description": "В основе — макароны «Рожки», фарш «Домашний», томаты резаные консервированные."
+  "description": "В основе — макароны «Рожки», фарш «Домашний», томаты резаные консервированные.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "italian_zucchini_pasta",
+  "title": "Паста с кабачками и моцареллой",
+  "emoji": "🍝",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "zucchini"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "pasta",
+    "amount": 160
+   },
+   {
+    "ingredientId": "zucchini",
+    "amount": 200
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 10
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 80
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Отварите пасту.",
+   "Обжарьте кабачки с чесноком 5 минут на масле.",
+   "Смешайте с пастой, добавьте моцареллу и прогрейте минуту."
+  ],
+  "kbju": {
+   "kcal": 462,
+   "protein": 19.4,
+   "fat": 15.3,
+   "carbs": 63.1
+  },
+  "costPerServing": 86,
+  "description": "В основе — макароны «Рожки», кабачки, чеснок.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "pasta_vegetables",
@@ -4243,7 +8366,167 @@
    "carbs": 88.3
   },
   "costPerServing": 98,
-  "description": "В основе — макароны «Рожки», томаты резаные консервированные, лук репчатый."
+  "description": "В основе — макароны «Рожки», томаты резаные консервированные, лук репчатый.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "italian_pasta_tuna",
+  "title": "Паста с тунцом и томатами",
+  "emoji": "🍝",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "fish",
+   "gluten"
+  ],
+  "dislikes": [
+   "fish",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "pasta",
+    "amount": 160
+   },
+   {
+    "ingredientId": "canned_tuna",
+    "amount": 185
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Отварите пасту до готовности.",
+   "Обжарьте лук с чесноком, добавьте томаты и тунец, потушите 5 минут.",
+   "Смешайте с пастой, посолите и поперчите."
+  ],
+  "kbju": {
+   "kcal": 456,
+   "protein": 31.8,
+   "fat": 7.3,
+   "carbs": 64.8
+  },
+  "costPerServing": 113,
+  "description": "В основе — макароны «Рожки», тунец консервированный, томаты резаные консервированные.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "ru_fish_pie_lavash",
+  "title": "Пирог с рыбой на лаваше",
+  "emoji": "🐟",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "eggs",
+   "fish",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "eggs",
+   "fish",
+   "onion"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 150
+   },
+   {
+    "ingredientId": "canned_tuna",
+    "amount": 185
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 1
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 40
+   },
+   {
+    "ingredientId": "mayonnaise",
+    "amount": 20
+   }
+  ],
+  "steps": [
+   "Отварите рис и смешайте с тунцом, луком, яйцом и майонезом.",
+   "Выложите начинку на лаваш и посыпьте сыром.",
+   "Запекайте 15 минут при 190 °C."
+  ],
+  "kbju": {
+   "kcal": 624,
+   "protein": 38.1,
+   "fat": 20.0,
+   "carbs": 72.4
+  },
+  "costPerServing": 130,
+  "description": "В основе — лаваш тонкий, тунец консервированный, рис круглозёрный.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "lavash_pizza",
@@ -4315,7 +8598,11 @@
    "carbs": 46.0
   },
   "costPerServing": 180,
-  "description": "В основе — лаваш тонкий, сыр «Российский», помидоры."
+  "description": "В основе — лаваш тонкий, сыр «Российский», помидоры.",
+  "cuisines": [
+   "italian",
+   "homemade"
+  ]
  },
  {
   "id": "chicken_plov",
@@ -4396,7 +8683,11 @@
    "carbs": 77.7
   },
   "costPerServing": 54,
-  "description": "В основе — куриное филе, рис круглозёрный, морковь."
+  "description": "В основе — куриное филе, рис круглозёрный, морковь.",
+  "cuisines": [
+   "asian",
+   "homemade"
+  ]
  },
  {
   "id": "chickpea_plov",
@@ -4477,7 +8768,89 @@
    "carbs": 105.7
   },
   "costPerServing": 30,
-  "description": "В основе — нут, рис круглозёрный, морковь."
+  "description": "В основе — нут, рис круглозёрный, морковь.",
+  "cuisines": [
+   "asian",
+   "middle_east"
+  ]
+ },
+ {
+  "id": "georgian_eggplant_tomato_stew",
+  "title": "Рагу из баклажанов и томатов",
+  "emoji": "🍆",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "bell_pepper",
+   "eggplant",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "eggplant",
+    "amount": 250
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Нарежьте овощи крупными кубиками.",
+   "Обжарьте лук и баклажаны 5 минут, добавьте перец и томаты.",
+   "Тушите 12 минут под крышкой, добавьте чеснок и зелень."
+  ],
+  "kbju": {
+   "kcal": 132,
+   "protein": 4.2,
+   "fat": 5.4,
+   "carbs": 18.9
+  },
+  "costPerServing": 104,
+  "description": "В основе — баклажаны, помидоры, лук репчатый.",
+  "cuisines": [
+   "georgian"
+  ]
  },
  {
   "id": "rassolnik",
@@ -4571,7 +8944,89 @@
    "carbs": 36.0
   },
   "costPerServing": 80,
-  "description": "В основе — бульон куриный (домашний), перловка, картофель."
+  "description": "В основе — бульон куриный (домашний), перловка, картофель.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_mushroom_risotto",
+  "title": "Ризотто с грибами и сыром",
+  "emoji": "🍚",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "mushrooms",
+   "onion"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [
+   "kidFriendly"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice",
+    "amount": 160
+   },
+   {
+    "ingredientId": "mushrooms",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "butter",
+    "amount": 20
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 60
+   },
+   {
+    "ingredientId": "water",
+    "amount": 600
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук и грибы на масле 7 минут.",
+   "Добавьте рис и подливайте воду порциями, помешивая 18 минут.",
+   "Снимите с огня, вмешайте сыр, посолите и поперчите."
+  ],
+  "kbju": {
+   "kcal": 502,
+   "protein": 17.2,
+   "fat": 18.8,
+   "carbs": 66.9
+  },
+  "costPerServing": 99,
+  "description": "В основе — рис круглозёрный, шампиньоны, лук репчатый.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "rice_veg_egg",
@@ -4642,7 +9097,97 @@
    "carbs": 86.9
   },
   "costPerServing": 89,
-  "description": "В основе — рис круглозёрный, яйца куриные С1, овощная смесь «Мексика» (заморозка)."
+  "description": "В основе — рис круглозёрный, яйца куриные С1, овощная смесь «Мексика» (заморозка).",
+  "cuisines": [
+   "asian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_noodles_veg_stir_fry",
+  "title": "Рисовая лапша с овощами и соевым соусом",
+  "emoji": "🍜",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "cabbage",
+   "onion"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice_noodles",
+    "amount": 150
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cabbage",
+    "amount": 150
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 20
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Отварите рисовую лапшу 4 минуты и слейте воду.",
+   "Обжарьте овощи с имбирём 5 минут на сильном огне.",
+   "Добавьте лапшу и соевый соус, прогрейте и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 388,
+   "protein": 9.3,
+   "fat": 7.2,
+   "carbs": 74.2
+  },
+  "costPerServing": 87,
+  "description": "В основе — лапша рисовая, морковь, перец болгарский.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "fish_cakes_mash",
@@ -4730,7 +9275,11 @@
    "carbs": 41.0
   },
   "costPerServing": 86,
-  "description": "В основе — филе минтая, яйца куриные С1, лук репчатый."
+  "description": "В основе — филе минтая, яйца куриные С1, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "vinaigrette",
@@ -4804,7 +9353,10 @@
    "carbs": 30.7
   },
   "costPerServing": 20,
-  "description": "В основе — картофель, свёкла, морковь."
+  "description": "В основе — картофель, свёкла, морковь.",
+  "cuisines": [
+   "russian"
+  ]
  },
  {
   "id": "sauerkraut_apple_salad",
@@ -4872,7 +9424,11 @@
    "carbs": 18.1
   },
   "costPerServing": 47,
-  "description": "В основе — капуста квашеная (домашняя), яблоки, лук репчатый."
+  "description": "В основе — капуста квашеная (домашняя), яблоки, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "tuna_salad",
@@ -4943,7 +9499,92 @@
    "carbs": 16.9
   },
   "costPerServing": 137,
-  "description": "В основе — тунец консервированный, яйца куриные С1, кукуруза сахарная консервированная."
+  "description": "В основе — тунец консервированный, яйца куриные С1, кукуруза сахарная консервированная.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_tabbouleh",
+  "title": "Салат табуле с булгуром и зеленью",
+  "emoji": "🥗",
+  "mealTypes": [
+   "lunch",
+   "dinner",
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bulgur",
+    "amount": 120
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 120
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 20
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 30
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 15
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Залейте булгур кипятком на 15 минут и остудите.",
+   "Мелко нарежьте томаты, огурец, лук и зелень.",
+   "Смешайте с булгуром, заправьте маслом, солью и перцем."
+  ],
+  "kbju": {
+   "kcal": 307,
+   "protein": 9.0,
+   "fat": 8.4,
+   "carbs": 52.4
+  },
+  "costPerServing": 69,
+  "description": "В основе — булгур, помидоры, огурцы свежие.",
+  "cuisines": [
+   "mediterranean",
+   "middle_east"
+  ]
  },
  {
   "id": "pork_stir_fry",
@@ -5028,7 +9669,164 @@
    "carbs": 62.7
   },
   "costPerServing": 116,
-  "description": "В основе — свиная шея, перец болгарский, морковь."
+  "description": "В основе — свиная шея, перец болгарский, морковь.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "asian_pork_rice_veggie",
+  "title": "Свинина с рисом и овощами",
+  "emoji": "🍚",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "onion",
+   "pork"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "pork_neck",
+    "amount": 250
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 150
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 80
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "ginger",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Отварите рис.",
+   "Обжарьте свинину с имбирём 7 минут, добавьте овощи.",
+   "Влейте соевый соус и подавайте с рисом."
+  ],
+  "kbju": {
+   "kcal": 761,
+   "protein": 27.0,
+   "fat": 41.9,
+   "carbs": 68.4
+  },
+  "costPerServing": 95,
+  "description": "В основе — свиная шея, рис круглозёрный, морковь.",
+  "cuisines": [
+   "asian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "georgian_pork_tomato",
+  "title": "Свинина с томатами и луком",
+  "emoji": "🍖",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "onion",
+   "pork",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "pork_neck",
+    "amount": 300
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 100
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Нарежьте свинину кусочками и обжарьте до румяности.",
+   "Добавьте лук и томаты, тушите 15 минут.",
+   "Посолите, поперчите, добавьте чеснок и зелень."
+  ],
+  "kbju": {
+   "kcal": 588,
+   "protein": 26.2,
+   "fat": 48.8,
+   "carbs": 10.3
+  },
+  "costPerServing": 118,
+  "description": "В основе — свиная шея, помидоры, лук репчатый.",
+  "cuisines": [
+   "georgian"
+  ]
  },
  {
   "id": "sausages_mash",
@@ -5094,7 +9892,10 @@
    "carbs": 41.5
   },
   "costPerServing": 83,
-  "description": "В основе — сосиски молочные, картофель, молоко 3,2%."
+  "description": "В основе — сосиски молочные, картофель, молоко 3,2%.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "mediterranean_bean_salad",
@@ -5175,7 +9976,185 @@
    "carbs": 30.8
   },
   "costPerServing": 228,
-  "description": "В основе — фасоль красная консервированная, помидоры, огурцы свежие."
+  "description": "В основе — фасоль красная консервированная, помидоры, огурцы свежие.",
+  "cuisines": [
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "home_lentil_veg_soup",
+  "title": "Суп из чечевицы с овощами",
+  "emoji": "🍲",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "mediterranean"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "onion"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lentils",
+    "amount": 120
+   },
+   {
+    "ingredientId": "potato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "tomato_paste",
+    "amount": 20
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "water",
+    "amount": 700
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук с морковью и томатной пастой 5 минут.",
+   "Добавьте картофель, чечевицу и воду, варите 20 минут.",
+   "Посолите и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 329,
+   "protein": 17.4,
+   "fat": 6.3,
+   "carbs": 44.8
+  },
+  "costPerServing": 23,
+  "description": "В основе — чечевица зелёная, картофель, морковь.",
+  "cuisines": [
+   "homemade",
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "italian_minestrone",
+  "title": "Суп минестроне с фасолью и пастой",
+  "emoji": "🍲",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "beans_canned",
+    "amount": 200
+   },
+   {
+    "ingredientId": "pasta",
+    "amount": 60
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 70
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "potato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "water",
+    "amount": 600
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук, морковь и чеснок 5 минут.",
+   "Добавьте картофель, томаты, фасоль и воду, варите 15 минут.",
+   "Всыпьте пасту и готовьте ещё 7 минут, посолите и поперчите."
+  ],
+  "kbju": {
+   "kcal": 328,
+   "protein": 14.1,
+   "fat": 6.3,
+   "carbs": 52.1
+  },
+  "costPerServing": 55,
+  "description": "В основе — фасоль красная консервированная, макароны «Рожки», помидоры.",
+  "cuisines": [
+   "italian",
+   "mediterranean"
+  ]
  },
  {
   "id": "meatball_soup",
@@ -5253,7 +10232,161 @@
    "carbs": 28.6
   },
   "costPerServing": 38,
-  "description": "В основе — фарш куриный, рис круглозёрный, картофель."
+  "description": "В основе — фарш куриный, рис круглозёрный, картофель.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_fish_tacos",
+  "title": "Тако с треской и капустой",
+  "emoji": "🐟",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "fish",
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "cabbage",
+   "fish",
+   "spicy",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "tortilla",
+    "amount": 120
+   },
+   {
+    "ingredientId": "cod",
+    "amount": 250
+   },
+   {
+    "ingredientId": "cabbage",
+    "amount": 150
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 60
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Обжарьте треску кусочками до готовности.",
+   "Нашинкуйте капусту и нарежьте томаты.",
+   "Смешайте йогурт с капустой и подавайте с рыбой в тортильях."
+  ],
+  "kbju": {
+   "kcal": 359,
+   "protein": 30.3,
+   "fat": 10.6,
+   "carbs": 34.7
+  },
+  "costPerServing": 160,
+  "description": "В основе — тортилья пшеничная, филе трески, капуста белокочанная.",
+  "cuisines": [
+   "mexican"
+  ]
+ },
+ {
+  "id": "mex_bean_tacos",
+  "title": "Тако с фасолью и овощами",
+  "emoji": "🌮",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "corn",
+   "spicy",
+   "tomatoes"
+  ],
+  "timeMin": 15,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "tortilla",
+    "amount": 120
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 200
+   },
+   {
+    "ingredientId": "corn_canned",
+    "amount": 80
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 60
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 50
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Прогрейте фасоль с кукурузой и специями 5 минут.",
+   "Нарежьте овощи, натрите сыр.",
+   "Наполните тортильи начинкой и сложите пополам."
+  ],
+  "kbju": {
+   "kcal": 449,
+   "protein": 20.4,
+   "fat": 17.4,
+   "carbs": 50.9
+  },
+  "costPerServing": 120,
+  "description": "В основе — тортилья пшеничная, фасоль красная консервированная, кукуруза сахарная консервированная.",
+  "cuisines": [
+   "mexican"
+  ]
  },
  {
   "id": "meatballs_tomato_rice",
@@ -5343,7 +10476,91 @@
    "carbs": 34.7
   },
   "costPerServing": 89,
-  "description": "В основе — фарш куриный, рис круглозёрный, лук репчатый."
+  "description": "В основе — фарш куриный, рис круглозёрный, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_tomato_soup_pasta",
+  "title": "Томатный суп с пастой и моцареллой",
+  "emoji": "🍲",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 400
+   },
+   {
+    "ingredientId": "pasta",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 10
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 60
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "water",
+    "amount": 500
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук с чесноком 3 минуты, добавьте томаты и воду.",
+   "Доведите до кипения, всыпьте пасту и варите 10 минут.",
+   "Разлейте по тарелкам, посыпьте моцареллой и перцем."
+  ],
+  "kbju": {
+   "kcal": 341,
+   "protein": 14.7,
+   "fat": 12.6,
+   "carbs": 42.8
+  },
+  "costPerServing": 109,
+  "description": "В основе — томаты резаные консервированные, макароны «Рожки», лук репчатый.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "tomato_rice_soup",
@@ -5432,7 +10649,89 @@
    "carbs": 25.9
   },
   "costPerServing": 37,
-  "description": "В основе — томаты резаные консервированные, рис круглозёрный, лук репчатый."
+  "description": "В основе — томаты резаные консервированные, рис круглозёрный, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_baked_cod_feta",
+  "title": "Треска, запечённая с фетой и томатами",
+  "emoji": "🐟",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "mediterranean"
+  ],
+  "allergens": [
+   "fish",
+   "milk"
+  ],
+  "dislikes": [
+   "fish",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "cod",
+    "amount": 300
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Выложите рыбу в форму, вокруг разложите томаты и лук.",
+   "Посыпьте фетой, чесноком и полейте маслом.",
+   "Запекайте 20 минут при 190 °C, подавайте с зеленью."
+  ],
+  "kbju": {
+   "kcal": 306,
+   "protein": 34.1,
+   "fat": 14.5,
+   "carbs": 8.4
+  },
+  "costPerServing": 209,
+  "description": "В основе — филе трески, помидоры, сыр Фета.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "stewed_cabbage_mushrooms",
@@ -5519,7 +10818,11 @@
    "carbs": 15.6
   },
   "costPerServing": 35,
-  "description": "В основе — капуста белокочанная, шампиньоны, лук репчатый."
+  "description": "В основе — капуста белокочанная, шампиньоны, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "warm_turkey_salad",
@@ -5534,7 +10837,8 @@
   ],
   "diet": [
    "homemade",
-   "highProtein"
+   "highProtein",
+   "mediterranean"
   ],
   "allergens": [
    "gluten",
@@ -5596,7 +10900,11 @@
    "carbs": 9.3
   },
   "costPerServing": 161,
-  "description": "В основе — филе индейки, огурцы свежие, помидоры."
+  "description": "В основе — филе индейки, огурцы свежие, помидоры.",
+  "cuisines": [
+   "homemade",
+   "mediterranean"
+  ]
  },
  {
   "id": "fish_soup",
@@ -5681,7 +10989,270 @@
    "carbs": 28.6
   },
   "costPerServing": 59,
-  "description": "В основе — филе минтая, картофель, рис круглозёрный."
+  "description": "В основе — филе минтая, картофель, рис круглозёрный.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_falafel_lavash",
+  "title": "Фалафель из нута на лаваше",
+  "emoji": "🧆",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 40,
+  "servings": 2,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "chickpeas",
+    "amount": 150
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "flour",
+    "amount": 30
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 20
+   },
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Замочите нут заранее и пробейте с луком, чесноком, зеленью и мукой.",
+   "Сформируйте шарики и обжарьте в масле до румяности.",
+   "Заверните фалафель с овощами в лаваш."
+  ],
+  "kbju": {
+   "kcal": 617,
+   "protein": 22.7,
+   "fat": 18.8,
+   "carbs": 90.0
+  },
+  "costPerServing": 81,
+  "description": "В основе — нут, лук репчатый, чеснок.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "georgian_bean_soup",
+  "title": "Фасолевый суп по-грузински",
+  "emoji": "🍲",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "onion"
+  ],
+  "timeMin": 30,
+  "servings": 3,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "beans_canned",
+    "amount": 300
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 20
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "water",
+    "amount": 600
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук, морковь и чеснок 5 минут.",
+   "Добавьте фасоль и воду, варите 15 минут.",
+   "Разомните часть фасоли, посолите, поперчите и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 154,
+   "protein": 8.8,
+   "fat": 3.9,
+   "carbs": 19.6
+  },
+  "costPerServing": 29,
+  "description": "В основе — фасоль красная консервированная, лук репчатый, морковь.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "med_bean_soup",
+  "title": "Фасолевый суп по-средиземноморски",
+  "emoji": "🍲",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "beans_canned",
+    "amount": 250
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 70
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "bulgur",
+    "amount": 40
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "water",
+    "amount": 600
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук, морковь и чеснок 5 минут.",
+   "Добавьте томаты, фасоль, булгур и воду, варите 15 минут.",
+   "Посолите, дайте настояться 5 минут и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 278,
+   "protein": 13.9,
+   "fat": 6.0,
+   "carbs": 41.8
+  },
+  "costPerServing": 58,
+  "description": "В основе — фасоль красная консервированная, помидоры, морковь.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "mexican_beans",
@@ -5773,7 +11344,161 @@
    "carbs": 88.7
   },
   "costPerServing": 122,
-  "description": "В основе — фасоль красная консервированная, томаты резаные консервированные, кукуруза сахарная консервированная."
+  "description": "В основе — фасоль красная консервированная, томаты резаные консервированные, кукуруза сахарная консервированная.",
+  "cuisines": [
+   "mexican"
+  ]
+ },
+ {
+  "id": "home_chicken_fajita_lavash",
+  "title": "Фахита с курицей в лаваше",
+  "emoji": "🌯",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "bell_pepper",
+   "chicken",
+   "onion"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 250
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 150
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу с перцем и луком 10 минут, посолите и поперчите.",
+   "Прогрейте лаваш на сухой сковороде.",
+   "Заверните начинку в лаваш и разрежьте пополам."
+  ],
+  "kbju": {
+   "kcal": 355,
+   "protein": 34.5,
+   "fat": 8.1,
+   "carbs": 32.8
+  },
+  "costPerServing": 87,
+  "description": "В основе — куриное филе, перец болгарский, лук репчатый.",
+  "cuisines": [
+   "homemade",
+   "mexican"
+  ]
+ },
+ {
+  "id": "georgian_chicken_tomato",
+  "title": "Цыплёнок с томатами и чесноком",
+  "emoji": "🍗",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "chicken",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_thigh",
+    "amount": 350
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу до румяной корочки.",
+   "Добавьте лук, томаты и чеснок, тушите под крышкой 15 минут.",
+   "Посолите, поперчите и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 416,
+   "protein": 30.2,
+   "fat": 28.0,
+   "carbs": 10.0
+  },
+  "costPerServing": 91,
+  "description": "В основе — куриные бёдра, помидоры, лук репчатый.",
+  "cuisines": [
+   "georgian"
+  ]
  },
  {
   "id": "chakhokhbili",
@@ -5856,7 +11581,91 @@
    "carbs": 10.9
   },
   "costPerServing": 102,
-  "description": "В основе — куриные бёдра, помидоры, лук репчатый."
+  "description": "В основе — куриные бёдра, помидоры, лук репчатый.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "asian_lentil_curry",
+  "title": "Чечевица в кокосовом карри",
+  "emoji": "🍛",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "highProtein"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 30,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "lentils",
+    "amount": 150
+   },
+   {
+    "ingredientId": "coconut_milk",
+    "amount": 250
+   },
+   {
+    "ingredientId": "curry_powder",
+    "amount": 10
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 70
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "rice",
+    "amount": 120
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Обжарьте лук с карри 2 минуты, добавьте чечевицу, томаты и кокосовое молоко.",
+   "Варите 20 минут до мягкости чечевицы.",
+   "Подавайте с рисом, посыпав зеленью."
+  ],
+  "kbju": {
+   "kcal": 817,
+   "protein": 26.5,
+   "fat": 37.2,
+   "carbs": 88.6
+  },
+  "costPerServing": 122,
+  "description": "В основе — чечевица зелёная, молоко кокосовое, приправа Карри.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "lentil_dal",
@@ -5944,7 +11753,10 @@
    "carbs": 84.7
   },
   "costPerServing": 55,
-  "description": "В основе — чечевица зелёная, рис круглозёрный, лук репчатый."
+  "description": "В основе — чечевица зелёная, рис круглозёрный, лук репчатый.",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "lentil_chicken_soup",
@@ -6034,7 +11846,89 @@
    "carbs": 26.2
   },
   "costPerServing": 34,
-  "description": "В основе — чечевица зелёная, куриное филе, картофель."
+  "description": "В основе — чечевица зелёная, куриное филе, картофель.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "mex_beef_chili",
+  "title": "Чили кон карне с фасолью",
+  "emoji": "🌶",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "beef",
+   "bell_pepper",
+   "onion",
+   "spicy",
+   "tomatoes"
+  ],
+  "timeMin": 35,
+  "servings": 3,
+  "tags": [
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "beef_pulp",
+    "amount": 300
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 250
+   },
+   {
+    "ingredientId": "canned_tomatoes",
+    "amount": 250
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 80
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 100
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Обжарьте говядину с луком, перцем и чесноком.",
+   "Добавьте томаты и фасоль, тушите 20 минут.",
+   "Посолите и дайте настояться 5 минут."
+  ],
+  "kbju": {
+   "kcal": 345,
+   "protein": 27.4,
+   "fat": 17.0,
+   "carbs": 20.2
+  },
+  "costPerServing": 137,
+  "description": "В основе — говядина (лопатка), фасоль красная консервированная, томаты резаные консервированные.",
+  "cuisines": [
+   "mexican"
+  ]
  },
  {
   "id": "chicken_shawarma",
@@ -6127,7 +12021,87 @@
    "carbs": 60.5
   },
   "costPerServing": 158,
-  "description": "В основе — куриное филе, лаваш тонкий, капуста белокочанная."
+  "description": "В основе — куриное филе, лаваш тонкий, капуста белокочанная.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "me_chicken_shawarma_bowl",
+  "title": "Шаурма-боул с курицей и булгуром",
+  "emoji": "🥙",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "chicken",
+   "tomatoes"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_fillet",
+    "amount": 300
+   },
+   {
+    "ingredientId": "bulgur",
+    "amount": 120
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 80
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 3
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Обжарьте курицу с солью до готовности.",
+   "Отварите булгур, нарежьте овощи.",
+   "Смешайте йогурт с чесноком и соберите боул с курицей и овощами."
+  ],
+  "kbju": {
+   "kcal": 461,
+   "protein": 44.3,
+   "fat": 8.8,
+   "carbs": 51.3
+  },
+  "costPerServing": 109,
+  "description": "В основе — куриное филе, булгур, огурцы свежие.",
+  "cuisines": [
+   "middle_east"
+  ]
  },
  {
   "id": "shchi_sauerkraut",
@@ -6212,7 +12186,11 @@
    "carbs": 22.6
   },
   "costPerServing": 91,
-  "description": "В основе — бульон куриный (домашний), капуста квашеная (домашняя), картофель."
+  "description": "В основе — бульон куриный (домашний), капуста квашеная (домашняя), картофель.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "beef_stroganoff",
@@ -6305,7 +12283,11 @@
    "carbs": 37.5
   },
   "costPerServing": 137,
-  "description": "В основе — говядина (лопатка), лук репчатый, шампиньоны."
+  "description": "В основе — говядина (лопатка), лук репчатый, шампиньоны.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "cutlets_mash",
@@ -6376,7 +12358,11 @@
    "carbs": 52.5
   },
   "costPerServing": 118,
-  "description": "В основе — котлеты домашние, картофель, молоко 3,2%."
+  "description": "В основе — котлеты домашние, картофель, молоко 3,2%.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "turkey_veg_oven",
@@ -6457,7 +12443,10 @@
    "carbs": 10.3
   },
   "costPerServing": 126,
-  "description": "В основе — филе индейки, кабачки, перец болгарский."
+  "description": "В основе — филе индейки, кабачки, перец болгарский.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "potato_mushrooms_cream",
@@ -6537,7 +12526,11 @@
    "carbs": 44.2
   },
   "costPerServing": 77,
-  "description": "В основе — картофель, шампиньоны, лук репчатый."
+  "description": "В основе — картофель, шампиньоны, лук репчатый.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "pink_salmon_cream_rice",
@@ -6621,7 +12614,10 @@
    "carbs": 53.2
   },
   "costPerServing": 266,
-  "description": "В основе — кижуч (стейк свежемороженый), рис круглозёрный, молоко 3,2%."
+  "description": "В основе — кижуч (стейк свежемороженый), рис круглозёрный, молоко 3,2%.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "shrimp_pasta",
@@ -6699,7 +12695,10 @@
    "carbs": 81.5
   },
   "costPerServing": 230,
-  "description": "В основе — креветки очищенные, макароны «Рожки», сметана 15%."
+  "description": "В основе — креветки очищенные, макароны «Рожки», сметана 15%.",
+  "cuisines": [
+   "italian"
+  ]
  },
  {
   "id": "shrimp_rice_veg",
@@ -6767,7 +12766,10 @@
    "carbs": 71.7
   },
   "costPerServing": 187,
-  "description": "В основе — креветки очищенные, рис круглозёрный, овощная смесь «Мексика» (заморозка)."
+  "description": "В основе — креветки очищенные, рис круглозёрный, овощная смесь «Мексика» (заморозка).",
+  "cuisines": [
+   "asian"
+  ]
  },
  {
   "id": "chicken_cream_sauce",
@@ -6850,7 +12852,11 @@
    "carbs": 4.6
   },
   "costPerServing": 106,
-  "description": "В основе — куриное филе, сметана 15%, молоко 3,2%."
+  "description": "В основе — куриное филе, сметана 15%, молоко 3,2%.",
+  "cuisines": [
+   "italian",
+   "homemade"
+  ]
  },
  {
   "id": "chicken_thigh_potato_oven",
@@ -6928,7 +12934,10 @@
    "carbs": 34.5
   },
   "costPerServing": 49,
-  "description": "В основе — куриные бёдра, картофель, лук репчатый."
+  "description": "В основе — куриные бёдра, картофель, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "chicken_thigh_rice_oven",
@@ -7006,7 +13015,10 @@
    "carbs": 55.2
   },
   "costPerServing": 49,
-  "description": "В основе — куриные бёдра, рис круглозёрный, морковь."
+  "description": "В основе — куриные бёдра, рис круглозёрный, морковь.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "pollock_oven_veg",
@@ -7091,7 +13103,10 @@
    "carbs": 20.6
   },
   "costPerServing": 102,
-  "description": "В основе — филе минтая, картофель, морковь."
+  "description": "В основе — филе минтая, картофель, морковь.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "pork_chops_potato",
@@ -7164,7 +13179,10 @@
    "carbs": 32.2
   },
   "costPerServing": 76,
-  "description": "В основе — свиная шея, картофель, лук репчатый."
+  "description": "В основе — свиная шея, картофель, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "beef_steak_salad",
@@ -7233,7 +13251,10 @@
    "carbs": 6.6
   },
   "costPerServing": 206,
-  "description": "В основе — говядина (лопатка), помидоры, огурцы свежие."
+  "description": "В основе — говядина (лопатка), помидоры, огурцы свежие.",
+  "cuisines": [
+   "homemade"
+  ]
  },
  {
   "id": "cod_veg_oven",
@@ -7317,7 +13338,10 @@
    "carbs": 12.2
   },
   "costPerServing": 195,
-  "description": "В основе — филе трески, кабачки, помидоры."
+  "description": "В основе — филе трески, кабачки, помидоры.",
+  "cuisines": [
+   "mediterranean"
+  ]
  },
  {
   "id": "turkey_cream_mushrooms",
@@ -7398,7 +13422,291 @@
    "carbs": 5.4
   },
   "costPerServing": 147,
-  "description": "В основе — филе индейки, шампиньоны, лук репчатый."
+  "description": "В основе — филе индейки, шампиньоны, лук репчатый.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "georgian_chicken_tabaka",
+  "title": "Цыплёнок табака с чесноком",
+  "emoji": "🍗",
+  "mealTypes": [
+   "dinner",
+   "lunch"
+  ],
+  "appliances": [
+   "stove",
+   "oven"
+  ],
+  "diet": [
+   "homemade",
+   "highProtein",
+   "keto"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "chicken"
+  ],
+  "timeMin": 35,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "chicken_thigh",
+    "amount": 500
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Натрите курицу чесноком, солью и перцем.",
+   "Обжарьте под прессом на сковороде по 10 минут с каждой стороны.",
+   "Доведите до готовности в духовке 10 минут при 190 °C."
+  ],
+  "kbju": {
+   "kcal": 518,
+   "protein": 40.5,
+   "fat": 37.6,
+   "carbs": 2.0
+  },
+  "costPerServing": 67,
+  "description": "В основе — куриные бёдра, чеснок, зелень свежая (укроп, петрушка).",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "georgian_eggplant_walnut_rolls",
+  "title": "Баклажаны с ореховой начинкой",
+  "emoji": "🍆",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "nuts"
+  ],
+  "dislikes": [
+   "eggplant"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "eggplant",
+    "amount": 300
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 15
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Нарежьте баклажаны вдоль полосками и обжарьте до мягкости.",
+   "Разомните орехи с чесноком и зеленью.",
+   "Намажьте на баклажаны и сверните рулетиками."
+  ],
+  "kbju": {
+   "kcal": 305,
+   "protein": 6.6,
+   "fat": 27.2,
+   "carbs": 12.9
+  },
+  "costPerServing": 129,
+  "description": "В основе — баклажаны, орехи грецкие, чеснок.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "italian_bruschetta_classic",
+  "title": "Брускетта с томатами и чесноком",
+  "emoji": "🍅",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [
+   "toaster"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bread_sliced",
+    "amount": 140
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Подсушите хлеб в тостере и натрите чесноком.",
+   "Нарежьте томаты кубиком, смешайте с маслом, солью и зеленью.",
+   "Выложите томаты на хлеб и подавайте сразу."
+  ],
+  "kbju": {
+   "kcal": 233,
+   "protein": 6.7,
+   "fat": 6.9,
+   "carbs": 37.3
+  },
+  "costPerServing": 43,
+  "description": "В основе — хлеб белый нарезной, помидоры, чеснок.",
+  "cuisines": [
+   "italian"
+  ]
+ },
+ {
+  "id": "mex_guacamole_tortilla",
+  "title": "Гуакамоле с тортильей",
+  "emoji": "🥑",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "avocado",
+   "onion",
+   "spicy",
+   "tomatoes"
+  ],
+  "timeMin": 8,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "avocado",
+    "amount": 1.5
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 120
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 40
+   },
+   {
+    "ingredientId": "tortilla",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Разомните авокадо вилкой.",
+   "Добавьте мелко нарезанные томаты, лук, соль и зелень.",
+   "Подавайте с кусочками тортильи."
+  ],
+  "kbju": {
+   "kcal": 405,
+   "protein": 7.7,
+   "fat": 26.5,
+   "carbs": 39.4
+  },
+  "costPerServing": 120,
+  "description": "В основе — авокадо, помидоры, лук репчатый.",
+  "cuisines": [
+   "mexican"
+  ]
  },
  {
   "id": "yogurt_berries",
@@ -7455,7 +13763,1297 @@
    "carbs": 25.1
   },
   "costPerServing": 134,
-  "description": "В основе — йогурт натуральный, ягоды замороженные, орехи грецкие."
+  "description": "В основе — йогурт натуральный, ягоды замороженные, орехи грецкие.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "med_yogurt_cucumber_dip",
+  "title": "Йогуртовый соус с огурцом и чесноком",
+  "emoji": "🥣",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 8,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "yogurt",
+    "amount": 150
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Натрите огурец на тёрке и слегка отожмите.",
+   "Смешайте с йогуртом, давленым чесноком, зеленью и солью.",
+   "Сбрызните маслом и подавайте с лавашом или овощами."
+  ],
+  "kbju": {
+   "kcal": 84,
+   "protein": 3.7,
+   "fat": 4.8,
+   "carbs": 6.2
+  },
+  "costPerServing": 41,
+  "description": "В основе — йогурт натуральный, огурцы свежие, чеснок.",
+  "cuisines": [
+   "mediterranean",
+   "middle_east"
+  ]
+ },
+ {
+  "id": "italian_caprese",
+  "title": "Капрезе с моцареллой и томатами",
+  "emoji": "🍅",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "tomatoes"
+  ],
+  "timeMin": 8,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "mozzarella",
+    "amount": 120
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 150
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Нарежьте моцареллу и томаты кружочками.",
+   "Выложите на тарелку, чередуя сыр и томаты.",
+   "Полейте маслом, посыпьте солью, перцем и зеленью."
+  ],
+  "kbju": {
+   "kcal": 230,
+   "protein": 14.1,
+   "fat": 18.4,
+   "carbs": 4.3
+  },
+  "costPerServing": 107,
+  "description": "В основе — сыр Моцарелла, помидоры, зелень свежая (укроп, петрушка).",
+  "cuisines": [
+   "italian",
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "med_olives_lavash",
+  "title": "Лаваш с оливками и фетой",
+  "emoji": "🫓",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "olives",
+   "tomatoes"
+  ],
+  "timeMin": 7,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 80
+   },
+   {
+    "ingredientId": "olives",
+    "amount": 50
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Нарежьте фету и томаты, оливки — кружочками.",
+   "Разложите на лаваш, посыпьте зеленью и сверните конвертом."
+  ],
+  "kbju": {
+   "kcal": 288,
+   "protein": 10.6,
+   "fat": 13.7,
+   "carbs": 29.2
+  },
+  "costPerServing": 97,
+  "description": "В основе — лаваш тонкий, сыр Фета, оливки без косточки.",
+  "cuisines": [
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "georgian_lavash_bean_roll",
+  "title": "Лаваш с фасолью и орехами",
+  "emoji": "🌯",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten",
+   "nuts"
+  ],
+  "dislikes": [],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 120
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 150
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 30
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Разомните фасоль с орехами, чесноком и зеленью.",
+   "Добавьте масло и соль, перемешайте.",
+   "Намажьте на лаваш и сверните рулетом, нарежьте порциями."
+  ],
+  "kbju": {
+   "kcal": 379,
+   "protein": 13.5,
+   "fat": 16.0,
+   "carbs": 43.2
+  },
+  "costPerServing": 79,
+  "description": "В основе — лаваш тонкий, фасоль красная консервированная, орехи грецкие.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "georgian_feta_herb_lavash",
+  "title": "Лаваш с фетой и зеленью",
+  "emoji": "🫓",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 6,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 30
+   }
+  ],
+  "steps": [
+   "Разомните фету с йогуртом и рубленой зеленью.",
+   "Намажьте на лаваш и сверните рулетом."
+  ],
+  "kbju": {
+   "kcal": 282,
+   "protein": 12.1,
+   "fat": 12.5,
+   "carbs": 28.2
+  },
+  "costPerServing": 81,
+  "description": "В основе — лаваш тонкий, сыр Фета, зелень свежая (укроп, петрушка).",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "ru_lazy_cabbage_pies",
+  "title": "Ленивые пирожки с капустой",
+  "emoji": "🥟",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "gluten"
+  ],
+  "dislikes": [
+   "cabbage",
+   "eggs",
+   "onion"
+  ],
+  "timeMin": 25,
+  "servings": 2,
+  "tags": [],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 120
+   },
+   {
+    "ingredientId": "cabbage",
+    "amount": 200
+   },
+   {
+    "ingredientId": "eggs",
+    "amount": 1
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 50
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 50
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Потушите капусту с луком и морковью 10 минут.",
+   "Смешайте с варёным яйцом, заверните в лаваш.",
+   "Обжарьте пирожки на сухой сковороде по 2 минуты с каждой стороны."
+  ],
+  "kbju": {
+   "kcal": 293,
+   "protein": 11.1,
+   "fat": 9.9,
+   "carbs": 39.5
+  },
+  "costPerServing": 29,
+  "description": "В основе — лаваш тонкий, капуста белокочанная, яйца куриные С1.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_carrot_sesame_dip",
+  "title": "Морковный дип с кунжутом",
+  "emoji": "🥕",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 12,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "carrot",
+    "amount": 200
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 100
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 15
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 3
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Натрите морковь на мелкой тёрке.",
+   "Смешайте с йогуртом, кунжутом, чесноком и маслом.",
+   "Посолите и подавайте с лавашом."
+  ],
+  "kbju": {
+   "kcal": 135,
+   "protein": 4.7,
+   "fat": 7.8,
+   "carbs": 12.5
+  },
+  "costPerServing": 27,
+  "description": "В основе — морковь, йогурт натуральный, кунжут.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "asian_carrot_sesame_salad",
+  "title": "Морковь с кунжутным соусом",
+  "emoji": "🥕",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "honey"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "carrot",
+    "amount": 200
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 10
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 10
+   },
+   {
+    "ingredientId": "honey",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 2
+   }
+  ],
+  "steps": [
+   "Натрите морковь на крупной тёрке.",
+   "Смешайте соевый соус, мёд, масло и чеснок.",
+   "Полейте морковь соусом и посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 99,
+   "protein": 2.5,
+   "fat": 5.1,
+   "carbs": 11.7
+  },
+  "costPerServing": 15,
+  "description": "В основе — морковь, кунжут, соевый соус.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "med_cucumber_feta_bites",
+  "title": "Огуречные лодочки с фетой и зеленью",
+  "emoji": "🥒",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 8,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cucumber",
+    "amount": 200
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 80
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 30
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 3
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Разрежьте огурец вдоль на половинки и выньте ложкой середину.",
+   "Разомните фету с йогуртом, чесноком и зеленью.",
+   "Наполните огуречные лодочки начинкой."
+  ],
+  "kbju": {
+   "kcal": 135,
+   "protein": 7.2,
+   "fat": 9.0,
+   "carbs": 5.9
+  },
+  "costPerServing": 84,
+  "description": "В основе — огурцы свежие, сыр Фета, йогурт натуральный.",
+  "cuisines": [
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "georgian_walnut_bean_pate",
+  "title": "Паштет из фасоли с орехами",
+  "emoji": "🥣",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "nuts"
+  ],
+  "dislikes": [],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "beans_canned",
+    "amount": 200
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 40
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Пробейте фасоль блендером с орехами и чесноком.",
+   "Добавьте масло, соль и зелень, перемешайте."
+  ],
+  "kbju": {
+   "kcal": 279,
+   "protein": 11.0,
+   "fat": 18.5,
+   "carbs": 17.1
+  },
+  "costPerServing": 79,
+  "description": "В основе — фасоль красная консервированная, орехи грецкие, чеснок.",
+  "cuisines": [
+   "georgian"
+  ]
+ },
+ {
+  "id": "mex_tortilla_cheese_roll",
+  "title": "Ролл из тортильи с сыром и кукурузой",
+  "emoji": "🌯",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "corn"
+  ],
+  "timeMin": 6,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "tortilla",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 80
+   },
+   {
+    "ingredientId": "corn_canned",
+    "amount": 60
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 30
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Натрите сыр и смешайте с кукурузой и зеленью.",
+   "Смажьте тортилью йогуртом, выложите начинку и сверните.",
+   "Разрежьте на половинки."
+  ],
+  "kbju": {
+   "kcal": 326,
+   "protein": 14.8,
+   "fat": 16.8,
+   "carbs": 28.9
+  },
+  "costPerServing": 89,
+  "description": "В основе — тортилья пшеничная, сыр «Российский», кукуруза сахарная консервированная.",
+  "cuisines": [
+   "mexican"
+  ]
+ },
+ {
+  "id": "italian_mozzarella_lavash_roll",
+  "title": "Ролл с моцареллой и томатами",
+  "emoji": "🌯",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "highProtein"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [
+   "tomatoes"
+  ],
+  "timeMin": 7,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 60
+   },
+   {
+    "ingredientId": "mozzarella",
+    "amount": 60
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 80
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Нарежьте томат и моцареллу тонкими ломтиками.",
+   "Разложите на лаваш, посыпьте зеленью и сверните рулетом."
+  ],
+  "kbju": {
+   "kcal": 351,
+   "protein": 19.3,
+   "fat": 15.2,
+   "carbs": 34.5
+  },
+  "costPerServing": 127,
+  "description": "В основе — лаваш тонкий, сыр Моцарелла, помидоры.",
+  "cuisines": [
+   "italian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_lavash_roll_feta",
+  "title": "Ролл с фетой, огурцом и зеленью",
+  "emoji": "🌯",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "gluten",
+   "milk"
+  ],
+  "dislikes": [],
+  "timeMin": 7,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "lavash",
+    "amount": 100
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 80
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 10
+   },
+   {
+    "ingredientId": "yogurt",
+    "amount": 30
+   }
+  ],
+  "steps": [
+   "Разомните фету с йогуртом и зеленью.",
+   "Нарежьте огурец соломкой.",
+   "Выложите на лаваш и сверните рулетом."
+  ],
+  "kbju": {
+   "kcal": 262,
+   "protein": 11.0,
+   "fat": 10.4,
+   "carbs": 29.1
+  },
+  "costPerServing": 83,
+  "description": "В основе — лаваш тонкий, сыр Фета, огурцы свежие.",
+  "cuisines": [
+   "middle_east"
+  ]
+ },
+ {
+  "id": "me_bulgur_tomato_salad",
+  "title": "Салат из булгура с томатами и зеленью",
+  "emoji": "🥗",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "mediterranean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 20,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bulgur",
+    "amount": 80
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 120
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 40
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 15
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   },
+   {
+    "ingredientId": "black_pepper",
+    "amount": 0.5
+   }
+  ],
+  "steps": [
+   "Залейте булгур кипятком на 15 минут.",
+   "Нарежьте овощи и зелень.",
+   "Смешайте, заправьте маслом, солью и перцем."
+  ],
+  "kbju": {
+   "kcal": 223,
+   "protein": 6.9,
+   "fat": 5.7,
+   "carbs": 38.5
+  },
+  "costPerServing": 73,
+  "description": "В основе — булгур, помидоры, огурцы свежие.",
+  "cuisines": [
+   "middle_east",
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "asian_cucumber_sesame_salad",
+  "title": "Салат из огурцов с кунжутом",
+  "emoji": "🥒",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean",
+   "keto"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [],
+  "timeMin": 8,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cucumber",
+    "amount": 250
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 10
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 10
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 3
+   }
+  ],
+  "steps": [
+   "Нарежьте огурцы тонкой соломкой.",
+   "Заправьте соевым соусом, маслом и чесноком.",
+   "Посыпьте кунжутом и дайте постоять 5 минут."
+  ],
+  "kbju": {
+   "kcal": 75,
+   "protein": 2.2,
+   "fat": 5.1,
+   "carbs": 5.5
+  },
+  "costPerServing": 47,
+  "description": "В основе — огурцы свежие, кунжут, соевый соус.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "ru_beet_salad_cheese",
+  "title": "Салат из свёклы с сыром и чесноком",
+  "emoji": "🥗",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian"
+  ],
+  "allergens": [
+   "eggs",
+   "milk",
+   "nuts"
+  ],
+  "dislikes": [
+   "eggs"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "beetroot",
+    "amount": 200
+   },
+   {
+    "ingredientId": "cheese",
+    "amount": 60
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "mayonnaise",
+    "amount": 20
+   },
+   {
+    "ingredientId": "walnuts",
+    "amount": 20
+   }
+  ],
+  "steps": [
+   "Отварите или запеките свёклу и натрите на тёрке.",
+   "Добавьте тёртый сыр, чеснок и орехи.",
+   "Заправьте майонезом и перемешайте."
+  ],
+  "kbju": {
+   "kcal": 288,
+   "protein": 10.2,
+   "fat": 23.1,
+   "carbs": 11.0
+  },
+  "costPerServing": 77,
+  "description": "В основе — свёкла, сыр «Российский», чеснок.",
+  "cuisines": [
+   "russian"
+  ]
+ },
+ {
+  "id": "med_tomato_feta_salad",
+  "title": "Салат из томатов с фетой",
+  "emoji": "🍅",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "olives",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 8,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "tomato",
+    "amount": 200
+   },
+   {
+    "ingredientId": "feta",
+    "amount": 70
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 30
+   },
+   {
+    "ingredientId": "olives",
+    "amount": 30
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Нарежьте томаты крупными дольками, лук — тонкими перьями.",
+   "Добавьте фету и оливки.",
+   "Полейте маслом, посыпьте зеленью и солью."
+  ],
+  "kbju": {
+   "kcal": 186,
+   "protein": 6.4,
+   "fat": 14.8,
+   "carbs": 7.4
+  },
+  "costPerServing": 94,
+  "description": "В основе — помидоры, сыр Фета, лук репчатый.",
+  "cuisines": [
+   "mediterranean"
+  ]
+ },
+ {
+  "id": "mex_corn_salad",
+  "title": "Салат с кукурузой, фасолью и томатами",
+  "emoji": "🌽",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [],
+  "dislikes": [
+   "corn",
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 10,
+  "servings": 2,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "corn_canned",
+    "amount": 150
+   },
+   {
+    "ingredientId": "beans_canned",
+    "amount": 150
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 120
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 80
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 30
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 10
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Слейте жидкость с кукурузы и фасоли.",
+   "Нарежьте томаты, огурец и лук.",
+   "Смешайте, заправьте маслом, солью и зеленью."
+  ],
+  "kbju": {
+   "kcal": 210,
+   "protein": 9.5,
+   "fat": 6.4,
+   "carbs": 26.8
+  },
+  "costPerServing": 73,
+  "description": "В основе — кукуруза сахарная консервированная, фасоль красная консервированная, помидоры.",
+  "cuisines": [
+   "mexican",
+   "homemade"
+  ]
+ },
+ {
+  "id": "italian_cheese_olives_plate",
+  "title": "Тарелка с сыром, оливками и помидорами",
+  "emoji": "🫒",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "keto",
+   "mediterranean"
+  ],
+  "allergens": [
+   "milk"
+  ],
+  "dislikes": [
+   "olives",
+   "tomatoes"
+  ],
+  "timeMin": 5,
+  "servings": 1,
+  "tags": [
+   "light",
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "cheese",
+    "amount": 50
+   },
+   {
+    "ingredientId": "olives",
+    "amount": 40
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 5
+   }
+  ],
+  "steps": [
+   "Нарежьте сыр и томаты.",
+   "Разложите на тарелке с оливками, полейте маслом и посыпьте зеленью."
+  ],
+  "kbju": {
+   "kcal": 305,
+   "protein": 13.2,
+   "fat": 26.2,
+   "carbs": 5.6
+  },
+  "costPerServing": 143,
+  "description": "В основе — сыр «Российский», оливки без косточки, помидоры.",
+  "cuisines": [
+   "italian",
+   "mediterranean"
+  ]
  },
  {
   "id": "cottage_herbs_bread",
@@ -7513,7 +15111,11 @@
    "carbs": 29.8
   },
   "costPerServing": 101,
-  "description": "В основе — творог 5%, зелень свежая (укроп, петрушка), сметана 15%."
+  "description": "В основе — творог 5%, зелень свежая (укроп, петрушка), сметана 15%.",
+  "cuisines": [
+   "russian",
+   "homemade"
+  ]
  },
  {
   "id": "curd_mousse",
@@ -7570,7 +15172,302 @@
    "carbs": 35.7
   },
   "costPerServing": 122,
-  "description": "В основе — творог 5%, бананы, сметана 15%."
+  "description": "В основе — творог 5%, бананы, сметана 15%.",
+  "cuisines": [
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_avocado_soy_toast",
+  "title": "Тост с авокадо и кунжутом",
+  "emoji": "🥑",
+  "mealTypes": [
+   "snack",
+   "breakfast"
+  ],
+  "appliances": [
+   "toaster"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "avocado"
+  ],
+  "timeMin": 8,
+  "servings": 1,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "bread_sliced",
+    "amount": 70
+   },
+   {
+    "ingredientId": "avocado",
+    "amount": 0.5
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 8
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 5
+   },
+   {
+    "ingredientId": "greens",
+    "amount": 3
+   }
+  ],
+  "steps": [
+   "Подсушите хлеб в тостере.",
+   "Разомните авокадо с соевым соусом.",
+   "Намажьте на тост и посыпьте кунжутом и зеленью."
+  ],
+  "kbju": {
+   "kcal": 347,
+   "protein": 8.8,
+   "fat": 17.4,
+   "carbs": 43.2
+  },
+  "costPerServing": 72,
+  "description": "В основе — хлеб белый нарезной, авокадо, соевый соус.",
+  "cuisines": [
+   "asian",
+   "homemade"
+  ]
+ },
+ {
+  "id": "asian_rice_noodle_salad",
+  "title": "Тёплый салат с рисовой лапшой и овощами",
+  "emoji": "🥗",
+  "mealTypes": [
+   "snack",
+   "lunch"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "dislikes": [
+   "bell_pepper"
+  ],
+  "timeMin": 15,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "rice_noodles",
+    "amount": 100
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 100
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 80
+   },
+   {
+    "ingredientId": "bell_pepper",
+    "amount": 80
+   },
+   {
+    "ingredientId": "soy_sauce",
+    "amount": 15
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 8
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   }
+  ],
+  "steps": [
+   "Отварите рисовую лапшу 4 минуты и промойте.",
+   "Нарежьте овощи соломкой.",
+   "Смешайте с лапшой, заправьте соевым соусом и маслом, посыпьте кунжутом."
+  ],
+  "kbju": {
+   "kcal": 271,
+   "protein": 6.1,
+   "fat": 6.6,
+   "carbs": 48.2
+  },
+  "costPerServing": 75,
+  "description": "В основе — лапша рисовая, огурцы свежие, морковь.",
+  "cuisines": [
+   "asian"
+  ]
+ },
+ {
+  "id": "mex_bean_dip",
+  "title": "Фасолевый дип с тортильей",
+  "emoji": "🫘",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "dislikes": [
+   "onion",
+   "tomatoes"
+  ],
+  "timeMin": 12,
+  "servings": 2,
+  "tags": [
+   "quick"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "beans_canned",
+    "amount": 200
+   },
+   {
+    "ingredientId": "tomato",
+    "amount": 100
+   },
+   {
+    "ingredientId": "onion",
+    "amount": 30
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 3
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 8
+   },
+   {
+    "ingredientId": "tortilla",
+    "amount": 80
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Прогрейте фасоль с томатами, луком и чесноком 5 минут.",
+   "Разомните в пасту блендером или вилкой.",
+   "Подавайте с поджаренной тортильей."
+  ],
+  "kbju": {
+   "kcal": 269,
+   "protein": 11.9,
+   "fat": 7.8,
+   "carbs": 36.7
+  },
+  "costPerServing": 60,
+  "description": "В основе — фасоль красная консервированная, помидоры, лук репчатый.",
+  "cuisines": [
+   "mexican",
+   "homemade"
+  ]
+ },
+ {
+  "id": "me_hummus_veg",
+  "title": "Хумус с овощами",
+  "emoji": "🥕",
+  "mealTypes": [
+   "snack"
+  ],
+  "appliances": [
+   "stove"
+  ],
+  "diet": [
+   "homemade",
+   "vegetarian",
+   "vegan",
+   "lean"
+  ],
+  "allergens": [],
+  "dislikes": [],
+  "timeMin": 40,
+  "servings": 2,
+  "tags": [
+   "light",
+   "mealPrep"
+  ],
+  "ingredients": [
+   {
+    "ingredientId": "chickpeas",
+    "amount": 120
+   },
+   {
+    "ingredientId": "sesame",
+    "amount": 30
+   },
+   {
+    "ingredientId": "garlic",
+    "amount": 5
+   },
+   {
+    "ingredientId": "veg_oil",
+    "amount": 15
+   },
+   {
+    "ingredientId": "cucumber",
+    "amount": 150
+   },
+   {
+    "ingredientId": "carrot",
+    "amount": 100
+   },
+   {
+    "ingredientId": "salt",
+    "amount": 1
+   }
+  ],
+  "steps": [
+   "Отварите заранее замоченный нут 30 минут.",
+   "Пробейте нут с кунжутом, чесноком, маслом и солью.",
+   "Подавайте с палочками огурца и моркови."
+  ],
+  "kbju": {
+   "kcal": 404,
+   "protein": 15.4,
+   "fat": 18.6,
+   "carbs": 46.8
+  },
+  "costPerServing": 56,
+  "description": "В основе — нут, кунжут, чеснок.",
+  "cuisines": [
+   "middle_east"
+  ]
  },
  {
   "id": "apple_walnuts_honey",
@@ -7621,6 +15518,9 @@
    "carbs": 33.8
   },
   "costPerServing": 80,
-  "description": "В основе — яблоки, орехи грецкие, мёд цветочный."
+  "description": "В основе — яблоки, орехи грецкие, мёд цветочный.",
+  "cuisines": [
+   "homemade"
+  ]
  }
 ]

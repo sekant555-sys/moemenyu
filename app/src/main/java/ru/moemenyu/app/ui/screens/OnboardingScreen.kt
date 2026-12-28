@@ -30,6 +30,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -43,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import ru.moemenyu.app.R
 import ru.moemenyu.app.data.Allergens
 import ru.moemenyu.app.data.Appliances
+import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Dislikes
 import ru.moemenyu.app.data.Fmt
@@ -61,7 +64,7 @@ import ru.moemenyu.app.ui.components.SoftCard
 import ru.moemenyu.app.ui.components.pantryLabel
 import kotlin.math.roundToInt
 
-private val STEP_TITLES = listOf("Семья и бюджет", "Кухня", "Питание", "Вкусы", "Запасы дома")
+private val STEP_TITLES = listOf("Семья и бюджет", "Техника на кухне", "Питание", "Вкусы", "Запасы дома")
 
 @Composable
 fun OnboardingScreen(vm: AppViewModel) {
@@ -523,6 +526,59 @@ private fun TasteStep(vm: AppViewModel) {
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                         )
                     }
+                }
+            }
+        }
+        item {
+            Text("Любимые кухни", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "Отметьте одну или несколько кухонь — генератор чаще будет выбирать такие блюда. Если ничего не выбрано, подойдут любые кухни.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+        }
+        item {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Cuisines.options.forEach { cuisine ->
+                    ChipButton(
+                        text = cuisine.title,
+                        emoji = cuisine.emoji,
+                        selected = cuisine.id in draft.preferredCuisines,
+                        onClick = {
+                            vm.updateDraft { p ->
+                                val next = if (cuisine.id in p.preferredCuisines) p.preferredCuisines - cuisine.id else p.preferredCuisines + cuisine.id
+                                p.copy(preferredCuisines = next, strictCuisines = if (next.isEmpty()) false else p.strictCuisines)
+                            }
+                        },
+                    )
+                }
+            }
+        }
+        item {
+            SoftCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Только выбранные кухни", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            if (draft.preferredCuisines.isEmpty()) "Сначала выберите хотя бы одну кухню"
+                            else "В меню попадут только блюда отмеченных кухонь",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = draft.strictCuisines && draft.preferredCuisines.isNotEmpty(),
+                        enabled = draft.preferredCuisines.isNotEmpty(),
+                        onCheckedChange = { checked -> vm.updateDraft { it.copy(strictCuisines = checked) } },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = colors.onPrimary,
+                            checkedTrackColor = colors.primary,
+                        ),
+                    )
                 }
             }
         }

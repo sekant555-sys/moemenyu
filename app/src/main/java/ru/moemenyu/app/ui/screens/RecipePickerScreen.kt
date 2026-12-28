@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ru.moemenyu.app.R
+import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.MealTypes
 import ru.moemenyu.app.data.PinnedMeals
@@ -211,6 +212,15 @@ private fun PickRecipeRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (recipe.cuisines.isNotEmpty()) {
+                    Text(
+                        recipe.cuisines.joinToString(" · ") { "${Cuisines.emoji(it)} ${Cuisines.title(it)}" },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 if (pinned) {
                     Spacer(Modifier.height(2.dp))
                     Text(

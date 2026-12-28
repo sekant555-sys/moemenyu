@@ -78,6 +78,7 @@ object CatalogLoader {
                 ),
                 costPerServing = o.optDouble("costPerServing", 0.0).takeIf { v -> !v.isNaN() } ?: 0.0,
                 description = o.optString("description", ""),
+                cuisines = o.optJSONArray("cuisines").strings(),
             )
         }
         val catalog = Catalog(

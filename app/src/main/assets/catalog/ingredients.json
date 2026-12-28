@@ -991,5 +991,121 @@
   "stockStep": 0,
   "stockLabel": "",
   "staple": false
+ },
+ {
+  "id": "tortilla",
+  "name": "Тортилья пшеничная",
+  "emoji": "🌮",
+  "unit": "g",
+  "department": "bakery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "feta",
+  "name": "Сыр Фета",
+  "emoji": "🧀",
+  "unit": "g",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "mozzarella",
+  "name": "Сыр Моцарелла",
+  "emoji": "🧀",
+  "unit": "g",
+  "department": "dairy",
+  "tags": [
+   "milk"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "rice_noodles",
+  "name": "Лапша рисовая",
+  "emoji": "🍜",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "coconut_milk",
+  "name": "Молоко кокосовое",
+  "emoji": "🥥",
+  "unit": "ml",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "curry_powder",
+  "name": "Приправа Карри",
+  "emoji": "🍛",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "ginger",
+  "name": "Имбирь свежий",
+  "emoji": "🫚",
+  "unit": "g",
+  "department": "produce",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "sesame",
+  "name": "Кунжут",
+  "emoji": "🌾",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
+ },
+ {
+  "id": "bulgur",
+  "name": "Булгур",
+  "emoji": "🍚",
+  "unit": "g",
+  "department": "grocery",
+  "tags": [
+   "gluten"
+  ],
+  "homemade": false,
+  "stockStep": 0,
+  "stockLabel": "",
+  "staple": false
  }
 ]

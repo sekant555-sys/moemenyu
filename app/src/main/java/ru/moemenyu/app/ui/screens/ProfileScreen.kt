@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.moemenyu.app.R
+import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Ingredient
@@ -201,6 +202,14 @@ fun ProfileScreen(vm: AppViewModel) {
                     ProfileInfoRow("Бюджет на неделю", Fmt.money(profile.budget))
                     ProfileInfoRow("Питание", "${Diet.emoji(profile.diet)} ${Diet.title(profile.diet)}")
                     ProfileInfoRow(
+                        "Кухни",
+                        when {
+                            profile.preferredCuisines.isEmpty() -> "любые"
+                            else -> profile.preferredCuisines.joinToString(", ") { Cuisines.title(it).lowercase() } +
+                                if (profile.strictCuisines) " · только они" else " · любимые"
+                        },
+                    )
+                    ProfileInfoRow(
                         "Аллергии",
                         if (profile.allergens.isEmpty()) "не выбраны" else profile.allergens.joinToString(", ") { ru.moemenyu.app.data.Allergens.title(it).lowercase() },
                     )
@@ -218,6 +227,9 @@ fun ProfileScreen(vm: AppViewModel) {
                             else -> profile.appliances.joinToString(", ") { ru.moemenyu.app.data.Appliances.title(it).lowercase() }
                         },
                     )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                        SettingsAction(text = "Выбрать кухни", onClick = { vm.editProfile(3) })
+                    }
                 }
             }
 

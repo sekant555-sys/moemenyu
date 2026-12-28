@@ -14,18 +14,6 @@
   },
   {
    "ingredientId": "milk",
-   "productId": "1820810414",
-   "title": "Молоко Кореновочка пастеризованное 2.5% 900г",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 76.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1820810414-korovka_iz_korenovki_moloko_past_0_9l_f_p_kmkk_12"
-  },
-  {
-   "ingredientId": "milk",
    "productId": "1000109163",
    "title": "Молоко Агрокомплекс пастеризованное 2.5% 900мл",
    "packSize": 900.0,
@@ -35,6 +23,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000109163-moloko_past_2_5_0_9l_f_p_agrokompleks_10"
+  },
+  {
+   "ingredientId": "milk",
+   "productId": "1820810414",
+   "title": "Молоко Кореновочка пастеризованное 2.5% 900г",
+   "packSize": 900.0,
+   "packLabel": "упаковка 900 мл",
+   "unit": "ml",
+   "price": 76.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1820810414-korovka_iz_korenovki_moloko_past_0_9l_f_p_kmkk_12"
   },
   {
    "ingredientId": "milk",
@@ -86,30 +86,6 @@
   },
   {
    "ingredientId": "milk",
-   "productId": "1000164352",
-   "title": "Молоко Агрокомплекс 2.5% 900мл",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 94.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000164352-agrokompleks_moloko_2_5_0_9l_pl_but_agrokompleks_6"
-  },
-  {
-   "ingredientId": "milk",
-   "productId": "1000495985",
-   "title": "Молоко Павловское пастеризованное 2.5% 900г",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 99.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000495985-pavlovskoe_moloko_past_2_5_900g_pl_but"
-  },
-  {
-   "ingredientId": "milk",
    "productId": "1000262981",
    "title": "Молоко Молочная легенда пастеризованное 2.5% 900мл",
    "packSize": 900.0,
@@ -119,18 +95,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000262981-molochnaya_legenda_moloko_pit_paster_2_5_0_9l_pl_but_kmk_6"
-  },
-  {
-   "ingredientId": "milk",
-   "productId": "1829990260",
-   "title": "Молоко Коровка из Кореновки пастеризованное 2.7% 900г",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 101.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1829990260-korovka_iz_korenovki_moloko_past_0_9l_pl_but_kmkk_6"
   },
   {
    "ingredientId": "milk",
@@ -146,15 +110,15 @@
   },
   {
    "ingredientId": "milk",
-   "productId": "1000017714",
-   "title": "Молоко Коровка из Кореновки отборное пастеризованное 3.4-6% 900мл",
+   "productId": "1000253310",
+   "title": "Молоко Агрокомплекс пастеризованное 3.4-6% 900мл",
    "packSize": 900.0,
    "packLabel": "упаковка 900 мл",
    "unit": "ml",
-   "price": 115.99,
+   "price": 104.99,
    "oldPrice": null,
    "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000017714-korovka_iz_korenovki_moloko_pastotb3_4_6_0_9l_pl_but_kmkk_6"
+   "url": "https://magnit.ru/product/1000253310-agrokompleks_moloko_7137_pasterizovannoe_3_4_6_0_9l_plastikovaya_butylka_ao_firma_agrokompleks_im_n_"
   },
   {
    "ingredientId": "milk",
@@ -167,18 +131,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000091750-moloko_vkusnoteevo_ultrapasterizovannoe_3_2_900g"
-  },
-  {
-   "ingredientId": "milk",
-   "productId": "1000516518",
-   "title": "Молоко Ключевское пастеризованное 2.5% 900г",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 119.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000516518-klyuchevskoe_moloko_past_2_5_900g_pyur_p"
   },
   {
    "ingredientId": "milk",
@@ -230,6 +182,30 @@
   },
   {
    "ingredientId": "milk",
+   "productId": "1000013732",
+   "title": "Молоко Село Зеленое ультрапастеризованное 2.5% 950мл",
+   "packSize": 950.0,
+   "packLabel": "упаковка 950 мл",
+   "unit": "ml",
+   "price": 104.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000013732-moloko_selo_zelenoe_ultrapasterizovannoe_2_5_950ml"
+  },
+  {
+   "ingredientId": "milk",
+   "productId": "1000013733",
+   "title": "Молоко Село Зеленое ультрапастеризованное 3.2% 950мл",
+   "packSize": 950.0,
+   "packLabel": "упаковка 950 мл",
+   "unit": "ml",
+   "price": 109.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000013733-moloko_selo_zelenoe_ultrapasterizovannoe_3_2_950ml"
+  },
+  {
+   "ingredientId": "milk",
    "productId": "1000174074",
    "title": "Молоко ультрапастеризованное Вкуснотеево 3.2% 950мл",
    "packSize": 950.0,
@@ -239,6 +215,30 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000174074-vkusnoteevo_moloko_3_2_ultrapasterizovannoe_950g_tetra_brik_aseptik_oao_molochnyy_kombinat_voronezhs"
+  },
+  {
+   "ingredientId": "milk",
+   "productId": "1812450029",
+   "title": "Молоко стерилизованное Домик в деревне 2.5%  950г",
+   "packSize": 950.0,
+   "packLabel": "упаковка 950 мл",
+   "unit": "ml",
+   "price": 129.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1812450029-moloko_domik_v_derevne_sterizovannoe_2_5_950ml"
+  },
+  {
+   "ingredientId": "milk",
+   "productId": "1812450001",
+   "title": "Молоко стерилизованное Домик в деревне 3.2% 950г",
+   "packSize": 950.0,
+   "packLabel": "упаковка 950 мл",
+   "unit": "ml",
+   "price": 141.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1812450001-moloko_domik_v_derevne_sterizovannoe_3_2_950g"
   }
  ],
  "kefir": [
@@ -292,18 +292,6 @@
   },
   {
    "ingredientId": "kefir",
-   "productId": "1000089865",
-   "title": "Кефир Кубанский молочник 1% 900мл",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 89.99,
-   "oldPrice": 109.99,
-   "discountPercent": 18,
-   "url": "https://magnit.ru/product/1000089865-kubanskiy_molochnik_kefir_1_900g_pl_but_leningradskiy_sk_6"
-  },
-  {
-   "ingredientId": "kefir",
    "productId": "1000484152",
    "title": "Кефир Кавказский долгожитель 1% 900г",
    "packSize": 900.0,
@@ -313,6 +301,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000484152-kavkazskiy_dolgozhitel_kefir_1_pl_but_0_9kg_fkh_saturn"
+  },
+  {
+   "ingredientId": "kefir",
+   "productId": "1000089865",
+   "title": "Кефир Кубанский молочник 1% 900мл",
+   "packSize": 900.0,
+   "packLabel": "упаковка 900 мл",
+   "unit": "ml",
+   "price": 89.99,
+   "oldPrice": 109.99,
+   "discountPercent": 18,
+   "url": "https://magnit.ru/product/1000089865-kubanskiy_molochnik_kefir_1_900g_pl_but_leningradskiy_sk_6"
   },
   {
    "ingredientId": "kefir",
@@ -340,18 +340,6 @@
   },
   {
    "ingredientId": "kefir",
-   "productId": "1000164351",
-   "title": "Кефир Агрокомплекс 2.5% 900г",
-   "packSize": 900.0,
-   "packLabel": "упаковка 900 мл",
-   "unit": "ml",
-   "price": 99.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000164351-agrokompleks_kefir_2_5_0_9l_pl_but_agrokompleks_6"
-  },
-  {
-   "ingredientId": "kefir",
    "productId": "8000089416",
    "title": "Кефир Чабан 2.5% 900г",
    "packSize": 900.0,
@@ -361,6 +349,18 @@
    "oldPrice": 119.99,
    "discountPercent": 16,
    "url": "https://magnit.ru/product/8000089416-chaban_kefir_2_5_900g_pl_but"
+  },
+  {
+   "ingredientId": "kefir",
+   "productId": "1000164351",
+   "title": "Кефир Агрокомплекс 2.5% 900г",
+   "packSize": 900.0,
+   "packLabel": "упаковка 900 мл",
+   "unit": "ml",
+   "price": 99.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000164351-agrokompleks_kefir_2_5_0_9l_pl_but_agrokompleks_6"
   },
   {
    "ingredientId": "kefir",
@@ -450,18 +450,6 @@
   },
   {
    "ingredientId": "sour_cream",
-   "productId": "1000427731",
-   "title": "Сметана Кубанский молочник 20% 300г",
-   "packSize": 300.0,
-   "packLabel": "упаковка 300 мл",
-   "unit": "ml",
-   "price": 94.99,
-   "oldPrice": 109.99,
-   "discountPercent": 13,
-   "url": "https://magnit.ru/product/1000427731-kubanskiy_molochnik_smetana_20_300g_pl_st_leningradskiy"
-  },
-  {
-   "ingredientId": "sour_cream",
    "productId": "1000253705",
    "title": "Сметана Вкуснотеево 15% 300г",
    "packSize": 300.0,
@@ -531,6 +519,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000203662-vkusnoteevo_smetana_20_300g_plastikovyy_stakan_pao_molochnyy_kombinat_voronezhskiy_12"
+  },
+  {
+   "ingredientId": "sour_cream",
+   "productId": "1000237596",
+   "title": "Сметана Домик в Деревне 20% 300г",
+   "packSize": 300.0,
+   "packLabel": "упаковка 300 мл",
+   "unit": "ml",
+   "price": 109.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000237596-moloko_domik_v_derevne_smetana_20_300g"
   },
   {
    "ingredientId": "sour_cream",
@@ -680,18 +680,6 @@
   },
   {
    "ingredientId": "cottage_cheese",
-   "productId": "1000358090",
-   "title": "Творог Вкуснотеево 9% 300г",
-   "packSize": 300.0,
-   "packLabel": "упаковка 300 г",
-   "unit": "g",
-   "price": 146.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000358090-vkusnoteevo_tvorog_9_300g_stabilo_beg_pao_molochnyy_kombinat_voronezhskiy_6"
-  },
-  {
-   "ingredientId": "cottage_cheese",
    "productId": "8000142670",
    "title": "Творог безлактозный Можноко 5% 300г",
    "packSize": 300.0,
@@ -704,15 +692,27 @@
   },
   {
    "ingredientId": "cottage_cheese",
-   "productId": "8000015258",
-   "title": "Творог Солнечный круг Фермерский 5% 400г",
-   "packSize": 400.0,
-   "packLabel": "упаковка 400 г",
+   "productId": "1000400387",
+   "title": "Творог зерненый Простоквашино в сливках 5% 320г",
+   "packSize": 320.0,
+   "packLabel": "упаковка 320 г",
    "unit": "g",
-   "price": 179.99,
+   "price": 144.99,
    "oldPrice": null,
    "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000015258-tvorog_fermerskiy_5_400g_pl_kon_solnechnyy_krug"
+   "url": "https://magnit.ru/product/1000400387-prostokvashino_prod_tvor_zern_v_sliv_5_320g_stak"
+  },
+  {
+   "ingredientId": "cottage_cheese",
+   "productId": "8000112274",
+   "title": "Творог рассыпчатый халяль Чабан 5% 280г",
+   "packSize": 280.0,
+   "packLabel": "упаковка 280 г",
+   "unit": "g",
+   "price": 139.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/8000112274-chaban_tvorog_rassypchatyy_khalyal_5_280g_stab_beg"
   },
   {
    "ingredientId": "cottage_cheese",
@@ -740,15 +740,15 @@
   },
   {
    "ingredientId": "cottage_cheese",
-   "productId": "1000082585",
-   "title": "Творог Коровка из Кореновки обезжиренный 180г",
-   "packSize": 180.0,
-   "packLabel": "упаковка 180 г",
+   "productId": "1000372786",
+   "title": "Творог Простоквашино 5% 200г",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 г",
    "unit": "g",
-   "price": 68.99,
-   "oldPrice": 75.99,
-   "discountPercent": 9,
-   "url": "https://magnit.ru/product/1000082585-korovka_iz_korenovki_tvorog_obezzh_180g_fl_p_kmkk_12"
+   "price": 124.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000372786-prostokvashino_tvorog_5_200g_plastikovaya_vanna_ao_danon_rossiya_6"
   }
  ],
  "cheese": [
@@ -876,15 +876,15 @@
   },
   {
    "ingredientId": "butter",
-   "productId": "8000064538",
-   "title": "Масло сливочное безлактозное Можно 82.5% 180г",
+   "productId": "1899900309",
+   "title": "Масло сливочное Экомилк 82.5% 180г",
    "packSize": 180.0,
    "packLabel": "упаковка 180 г",
    "unit": "g",
-   "price": 179.99,
+   "price": 189.99,
    "oldPrice": null,
    "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000064538-mozhno_maslo_sladkosliv_bezlakt_82_5_180g"
+   "url": "https://magnit.ru/product/1899900309-maslo_ekomilk_slivochnoe_82_5_180g"
   },
   {
    "ingredientId": "butter",
@@ -897,18 +897,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000084229-maslo_sladko_slivochnoe_brest_litovsk_82_5_180g"
-  },
-  {
-   "ingredientId": "butter",
-   "productId": "1899900309",
-   "title": "Масло сливочное Экомилк 82.5% 180г",
-   "packSize": 180.0,
-   "packLabel": "упаковка 180 г",
-   "unit": "g",
-   "price": 189.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1899900309-maslo_ekomilk_slivochnoe_82_5_180g"
   },
   {
    "ingredientId": "butter",
@@ -969,6 +957,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000436113-vkusnoteevo_maslo_slivochnoe_solyenoe_82_5_180g_linkaver_voronezhskiy"
+  },
+  {
+   "ingredientId": "butter",
+   "productId": "8000079251",
+   "title": "Сливочное масло Традиционное Главмаслопром 82.5% 170г",
+   "packSize": 170.0,
+   "packLabel": "упаковка 170 г",
+   "unit": "g",
+   "price": 179.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/8000079251-glavmasloprom_maslo_tradits_sliv_82_5_170g_lin_k_giaginsk"
   }
  ],
  "yogurt": [
@@ -1036,18 +1036,6 @@
   },
   {
    "ingredientId": "eggs",
-   "productId": "1000246228",
-   "title": "Яйца Лето С1 коричневые 10шт",
-   "packSize": 10.0,
-   "packLabel": "10 шт",
-   "unit": "pcs",
-   "price": 119.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000246228-leto_yaytsa_kurinoe_kategoriya_pervaya_10_0_65_kg_kartonnaya_upakovka_ooo_belyanka_16"
-  },
-  {
-   "ingredientId": "eggs",
    "productId": "1000315734",
    "title": "Яйца куриные Птицефабрика Новороссийск Станичные С1 10шт",
    "packSize": 10.0,
@@ -1057,6 +1045,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000315734-ptitsefabrika_novorossiysk_yaytsa_kurinye_stanichnye_s1_10sht_20"
+  },
+  {
+   "ingredientId": "eggs",
+   "productId": "1000246228",
+   "title": "Яйца Лето С1 коричневые 10шт",
+   "packSize": 10.0,
+   "packLabel": "10 шт",
+   "unit": "pcs",
+   "price": 119.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000246228-leto_yaytsa_kurinoe_kategoriya_pervaya_10_0_65_kg_kartonnaya_upakovka_ooo_belyanka_16"
   },
   {
    "ingredientId": "eggs",
@@ -1086,18 +1086,6 @@
   },
   {
    "ingredientId": "chicken_fillet",
-   "productId": "1999900058",
-   "title": "Филе грудки куриное для запекания",
-   "packSize": 1000.0,
-   "packLabel": "весовой, 1кг",
-   "unit": "g",
-   "price": 529.99,
-   "oldPrice": 699.99,
-   "discountPercent": 24,
-   "url": "https://magnit.ru/product/1999900058-pf_iz_myasa_ptitsy_natur_okhl_file_grudki_kurinoe_sp_gm"
-  },
-  {
-   "ingredientId": "chicken_fillet",
    "productId": "1000325074",
    "title": "Пельмени Агрокомплекс с куриным филе 800г",
    "packSize": 800.0,
@@ -1122,18 +1110,6 @@
   },
   {
    "ingredientId": "chicken_fillet",
-   "productId": "8000065661",
-   "title": "Филе куриное Огонёк",
-   "packSize": 300.0,
-   "packLabel": "весовой, 300г",
-   "unit": "g",
-   "price": 389.97,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000065661-file_kurinoe_ogonyek_ms_kulinariya"
-  },
-  {
-   "ingredientId": "chicken_fillet",
    "productId": "1000547739",
    "title": "Наггетсы Вязанка Сливушки с куриным филе и сыром 250г",
    "packSize": 250.0,
@@ -1143,18 +1119,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000547739-vyazanka_slivushki_naggetsy_s_kurinym_file_i_syrom_250g"
-  },
-  {
-   "ingredientId": "chicken_fillet",
-   "productId": "8000065663",
-   "title": "Филе куриное в кляре",
-   "packSize": 250.0,
-   "packLabel": "весовой, 250г",
-   "unit": "g",
-   "price": 399.97,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000065663-file_kurinoe_v_klyare_ms_kulinariya"
   },
   {
    "ingredientId": "chicken_fillet",
@@ -1215,6 +1179,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000090903-sukhaya_smes_maggi_na_vtoroe_dlya_nezhnogo_file_kurinoy_grudki_po_italyanski_30_6g"
+  },
+  {
+   "ingredientId": "chicken_fillet",
+   "productId": "1000144778",
+   "title": "Смесь на бумаге для нежного филе куриной грудки с томатами и базиликом Maggi На Второе 29.8г",
+   "packSize": 29.8,
+   "packLabel": "упаковка 29.8 г",
+   "unit": "g",
+   "price": 119.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000144778-maggi_nezhnaya_kurin_grudka_s_tom_bazil_29_8g_myag_u_nestle_28"
   }
  ],
  "chicken_thigh": [
@@ -1229,18 +1205,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000233458-bedro_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5"
-  },
-  {
-   "ingredientId": "chicken_thigh",
-   "productId": "1999900059",
-   "title": "Окорочка куриные для запекания",
-   "packSize": 1000.0,
-   "packLabel": "весовой, 1кг",
-   "unit": "g",
-   "price": 399.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1999900059-pf_iz_myasa_ptitsy_natur_okhl_okorochka_kurinye_sp_gm"
   },
   {
    "ingredientId": "chicken_thigh",
@@ -1267,18 +1231,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000448559-agrokompleks_farsh_kurinyy_500g_mgs_agrokompleks"
-  },
-  {
-   "ingredientId": "chicken_mince",
-   "productId": "1959990018",
-   "title": "Фарш из мяса курицы",
-   "packSize": 600.0,
-   "packLabel": "весовой, 600г",
-   "unit": "g",
-   "price": 353.99,
-   "oldPrice": 394.54,
-   "discountPercent": 10,
-   "url": "https://magnit.ru/product/1959990018-pf_farsh_iz_myasa_kur_okhl_sp_gm"
   },
   {
    "ingredientId": "chicken_mince",
@@ -1320,18 +1272,6 @@
   },
   {
    "ingredientId": "minced_meat",
-   "productId": "1000448701",
-   "title": "Фарш Домашний натуральный",
-   "packSize": 600.0,
-   "packLabel": "весовой, 600г",
-   "unit": "g",
-   "price": 328.73,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000448701-pf_farsh_domashniy_naturalnyy_p_kulinariya"
-  },
-  {
-   "ingredientId": "minced_meat",
    "productId": "1000226365",
    "title": "Фарш куриный Мираторг Домашний 750г",
    "packSize": 750.0,
@@ -1358,41 +1298,53 @@
  "pork_neck": [
   {
    "ingredientId": "pork_neck",
-   "productId": "1000558450",
-   "title": "Стейк из свиной шеи в маринаде",
-   "packSize": 500.0,
-   "packLabel": "весовой, 500г",
+   "productId": "1000297736",
+   "title": "Лопатка свиная крупнокусковая",
+   "packSize": 1200.0,
+   "packLabel": "весовой, 1.20кг",
    "unit": "g",
-   "price": 224.99,
-   "oldPrice": 319.99,
-   "discountPercent": 29,
-   "url": "https://magnit.ru/product/1000558450-p_f_m_k_steyk_iz_svinoy_shei_p_sp_gm"
+   "price": 383.98,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000297736-lopatka_svinaya_okhl_v_u"
   },
   {
    "ingredientId": "pork_neck",
-   "productId": "1000371370",
-   "title": "Стейк из свиной шеи в маринаде Грецкий орех",
-   "packSize": 500.0,
-   "packLabel": "весовой, 500г",
+   "productId": "1000542546",
+   "title": "Холодец из свинины и говядины 400г",
+   "packSize": 400.0,
+   "packLabel": "упаковка 400 г",
    "unit": "g",
-   "price": 299.99,
-   "oldPrice": 374.99,
-   "discountPercent": 20,
-   "url": "https://magnit.ru/product/1000371370-steyk-iz-svinoy-shei-v-marinade"
+   "price": 219.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000542546-remit_myasosoderzhashchee_izdelie_kholodets_iz_svininy_i_govyadiny_400g_myasopererabatyvayushchiy_za"
+  },
+  {
+   "ingredientId": "pork_neck",
+   "productId": "1000558855",
+   "title": "Тефтели Мираторг Любительские свино-говяжьи 240г",
+   "packSize": 240.0,
+   "packLabel": "упаковка 240 г",
+   "unit": "g",
+   "price": 99.99,
+   "oldPrice": 139.99,
+   "discountPercent": 28,
+   "url": "https://magnit.ru/product/1000558855-miratorg_tefteli_lyubitelskie_svin_gov_okhl_240g_lotok"
   }
  ],
  "beef_pulp": [
   {
    "ingredientId": "beef_pulp",
-   "productId": "1149990002",
-   "title": "Говядина лопаточная часть на кости крупнокусковая",
-   "packSize": 1000.0,
-   "packLabel": "весовой, 1кг",
+   "productId": "1000350167",
+   "title": "Мякоть бедра говяжья Мираторг 600г",
+   "packSize": 600.0,
+   "packLabel": "упаковка 600 г",
    "unit": "g",
-   "price": 1079.99,
-   "oldPrice": 1199.99,
-   "discountPercent": 10,
-   "url": "https://magnit.ru/product/1149990002-k_k_lopatochnaya_chast_govyadiny_n_k_okhl_sp_gm"
+   "price": 860.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000350167-miratorg_myakot_bedra_1010012125_govyazhya_okhl_0_6kg_vakuumnaya_upakovka_obshchestvo_s_ogranichenno"
   }
  ],
  "turkey_fillet": [
@@ -1431,18 +1383,6 @@
    "oldPrice": 339.99,
    "discountPercent": 17,
    "url": "https://magnit.ru/product/1000547279-indilayt_file_grudki_indeyki_obzharennoe_na_grile_300g"
-  },
-  {
-   "ingredientId": "turkey_fillet",
-   "productId": "8000065651",
-   "title": "Оладьи из филе индейки",
-   "packSize": 250.0,
-   "packLabel": "весовой, 250г",
-   "unit": "g",
-   "price": 299.97,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000065651-oladi_iz_file_indeyki_ms_kulinariya"
   }
  ],
  "sausages": [
@@ -1667,18 +1607,6 @@
    "oldPrice": 229.99,
    "discountPercent": 34,
    "url": "https://magnit.ru/product/1000484783-miratorg_kotlety_domashnie_0_3kg_fl_p"
-  },
-  {
-   "ingredientId": "cutlets_homemade",
-   "productId": "8000065642",
-   "title": "Котлеты Домашние",
-   "packSize": 300.0,
-   "packLabel": "весовой, 300г",
-   "unit": "g",
-   "price": 329.97,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000065642-kotlety_domashnie_ms_kulinariya"
   }
  ],
  "pollock": [
@@ -2045,9 +1973,9 @@
    "packSize": 300.0,
    "packLabel": "упаковка 300 г",
    "unit": "g",
-   "price": 524.99,
+   "price": 529.99,
    "oldPrice": 699.99,
-   "discountPercent": 25,
+   "discountPercent": 24,
    "url": "https://magnit.ru/product/1000164307-krevetki_70064200_ochishchennye_kokteylnye_v_m_300g_vakuumnyy_paket_ooo_agama_royal_grinland_5"
   },
   {
@@ -2064,6 +1992,30 @@
   }
  ],
  "potato": [
+  {
+   "ingredientId": "potato",
+   "productId": "1000187859",
+   "title": "Картофель 4 Сезона по-деревенски быстрозамороженный 700г",
+   "packSize": 700.0,
+   "packLabel": "упаковка 700 г",
+   "unit": "g",
+   "price": 359.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000187859-4_sezona_kartofel_po_derevenski_0_7kg_fl_p_zapadnyykhk_12"
+  },
+  {
+   "ingredientId": "potato",
+   "productId": "8000088688",
+   "title": "Картофельные стрипсы с луком и черным перцем We Fry 700г",
+   "packSize": 700.0,
+   "packLabel": "упаковка 700 г",
+   "unit": "g",
+   "price": 399.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/8000088688-we_fry_kartof_stripsy_s_lukom_i_chernym_pertsem_0_7kg"
+  },
   {
    "ingredientId": "potato",
    "productId": "9072651210",
@@ -2087,6 +2039,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000164855-kartofel_otvarnoy_v_vakuume_500g"
+  },
+  {
+   "ingredientId": "potato",
+   "productId": "1000306101",
+   "title": "Картофель Шарики пастеризованный 500г",
+   "packSize": 500.0,
+   "packLabel": "упаковка 500 г",
+   "unit": "g",
+   "price": 124.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000306101-kartofel_tselnyy_500g_vakuumnaya_upakovka_agrofirma_krimm_ooo_15"
   },
   {
    "ingredientId": "potato",
@@ -2135,18 +2099,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1445100062-kartofel_fasovannyy"
-  },
-  {
-   "ingredientId": "potato",
-   "productId": "1000527410",
-   "title": "Картофель Айдахо",
-   "packSize": 350.0,
-   "packLabel": "весовой, 350г",
-   "unit": "g",
-   "price": 122.46,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000527410-kartofel_aydakho_ms_kulinariya"
   },
   {
    "ingredientId": "potato",
@@ -2259,18 +2211,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000164853-morkov_otvarnaya_v_vakuume_0_5kg"
-  },
-  {
-   "ingredientId": "carrot",
-   "productId": "8000034309",
-   "title": "Нарезка овощная из сельдерея огурца и моркови 200г",
-   "packSize": 200.0,
-   "packLabel": "упаковка 200 г",
-   "unit": "g",
-   "price": 99.99,
-   "oldPrice": 179.99,
-   "discountPercent": 44,
-   "url": "https://magnit.ru/product/8000034309-narezka_ovoshchnaya_iz_seldereya_ogurtsa_morkovi_200g_kulinariya"
   }
  ],
  "cabbage": [
@@ -2455,9 +2395,9 @@
    "packSize": 500.0,
    "packLabel": "весовой, 500г",
    "unit": "g",
-   "price": 144.99,
-   "oldPrice": null,
-   "discountPercent": 0,
+   "price": 159.99,
+   "oldPrice": 179.99,
+   "discountPercent": 11,
    "url": "https://magnit.ru/product/3412110001-ogurtsy_gladkie"
   },
   {
@@ -2507,30 +2447,6 @@
    "oldPrice": 269.99,
    "discountPercent": 18,
    "url": "https://magnit.ru/product/3287180003-ogurtsy_6_sotok_khrustyashchie_680g"
-  },
-  {
-   "ingredientId": "cucumber",
-   "productId": "1000270222",
-   "title": "Огурцы Bonduelle По-дижонски с медом и семенами горчицы 680г",
-   "packSize": 680.0,
-   "packLabel": "упаковка 680 г",
-   "unit": "g",
-   "price": 249.99,
-   "oldPrice": 329.99,
-   "discountPercent": 24,
-   "url": "https://magnit.ru/product/1000270222-bondyuel_ogurtsy_marinovannye_po_dizhonski_s_medom_i_semenami_gorchitsy_680g_steklyannaya_banka_6"
-  },
-  {
-   "ingredientId": "cucumber",
-   "productId": "8000124978",
-   "title": "Огурцы резаные с чесноком и горчицей Iska 350г",
-   "packSize": 350.0,
-   "packLabel": "упаковка 350 г",
-   "unit": "g",
-   "price": 139.99,
-   "oldPrice": 179.99,
-   "discountPercent": 22,
-   "url": "https://magnit.ru/product/8000124978-iska_ogurchiki_rezanye_s_chesnokom_i_gorchitsey_350g_st_b_12"
   }
  ],
  "bell_pepper": [
@@ -2611,18 +2527,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000473340-ot_ilinoy_kotlety_iz_brokkoli_0_3kg"
-  },
-  {
-   "ingredientId": "broccoli",
-   "productId": "8000085024",
-   "title": "Котлета куриная с макаронами и брокколи 220г",
-   "packSize": 220.0,
-   "packLabel": "упаковка 220 г",
-   "unit": "g",
-   "price": 189.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000085024-cook_chart_kotleta_kurinaya_s_makaron_i_brokkoli_220g_pl_kon"
   }
  ],
  "pumpkin": [
@@ -2640,15 +2544,27 @@
   },
   {
    "ingredientId": "pumpkin",
-   "productId": "8000163655",
-   "title": "Пирог Осенний с тыквой и грецким орехом 400г",
-   "packSize": 400.0,
-   "packLabel": "упаковка 400 г",
+   "productId": "8000114115",
+   "title": "Паштет из печени индейки с фисташками и тыквой Primi Piatti 180г",
+   "packSize": 180.0,
+   "packLabel": "упаковка 180 г",
    "unit": "g",
-   "price": 249.99,
+   "price": 469.99,
    "oldPrice": null,
    "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000163655-pirog_osenniy_s_tykvoy_i_gretskim_orekhom_0_4kg_t_kulinariya_"
+   "url": "https://magnit.ru/product/8000114115-primi_piatti_pashtet_iz_pecheni_indeyk_s_fist_tykv_180g_st_ban"
+  },
+  {
+   "ingredientId": "pumpkin",
+   "productId": "1000244357",
+   "title": "Йогурт с лимоном Epica Crispy 8.6% 140г + Смесь из семян тыквы печенья и белого шоколада 140г",
+   "packSize": 140.0,
+   "packLabel": "упаковка 140 г",
+   "unit": "g",
+   "price": 79.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000244357-epica_crispy_yogurt_170002_s_limonom_0_086_140g_plastikovyy_stakan_ermann_ooo_6"
   },
   {
    "ingredientId": "pumpkin",
@@ -2673,33 +2589,21 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/8000059259-bowl_wow_korm_d_kosh_i_kotyat_vlazh_ryba_s_tykvoy_85g_pauch"
+  },
+  {
+   "ingredientId": "pumpkin",
+   "productId": "1000496016",
+   "title": "Смесь арахиса и кешью с тыквой Solonina 70г",
+   "packSize": 70.0,
+   "packLabel": "упаковка 70 г",
+   "unit": "g",
+   "price": 69.99,
+   "oldPrice": 89.99,
+   "discountPercent": 22,
+   "url": "https://magnit.ru/product/1000496016-solo_nina_smes_yader_arakhisa_keshyu_s_tykvoy_70g_fl_p"
   }
  ],
  "mushrooms": [
-  {
-   "ingredientId": "mushrooms",
-   "productId": "9019013117",
-   "title": "Шампиньоны М Свежесть 400г",
-   "packSize": 400.0,
-   "packLabel": "упаковка 400 г",
-   "unit": "g",
-   "price": 219.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g"
-  },
-  {
-   "ingredientId": "mushrooms",
-   "productId": "2400000000",
-   "title": "Шампиньоны Королевские",
-   "packSize": 500.0,
-   "packLabel": "весовой, 500г",
-   "unit": "g",
-   "price": 189.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/2400000000-shampinony_korolevskie_tsena_za_1_kg"
-  },
   {
    "ingredientId": "mushrooms",
    "productId": "2400000207",
@@ -2738,18 +2642,6 @@
   },
   {
    "ingredientId": "mushrooms",
-   "productId": "1000301537",
-   "title": "Шампиньоны семейный формат М Свежесть 800г",
-   "packSize": 800.0,
-   "packLabel": "упаковка 800 г",
-   "unit": "g",
-   "price": 339.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000301537-griby_shampinony_semeynyy_format_800g"
-  },
-  {
-   "ingredientId": "mushrooms",
    "productId": "1000374462",
    "title": "Паштет с шампиньонами Хаме 105г",
    "packSize": 105.0,
@@ -2785,6 +2677,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/3062160105-chesnok_3sht"
+  },
+  {
+   "ingredientId": "garlic",
+   "productId": "1000514526",
+   "title": "Зубчики чеснока Federici 100г",
+   "packSize": 100.0,
+   "packLabel": "упаковка 100 г",
+   "unit": "g",
+   "price": 199.99,
+   "oldPrice": 289.99,
+   "discountPercent": 31,
+   "url": "https://magnit.ru/product/1000514526-federici_zubchiki_chesnoka_100g_st_ban"
   },
   {
    "ingredientId": "garlic",
@@ -2878,51 +2782,27 @@
   },
   {
    "ingredientId": "banana",
-   "productId": "1000577115",
-   "title": "Продукт творожный голубика и банан Простоквашино 3.6% 110г",
-   "packSize": 110.0,
-   "packLabel": "упаковка 110 г",
+   "productId": "1000445892",
+   "title": "Подушечки с банановой начинкой Любятово 220г",
+   "packSize": 220.0,
+   "packLabel": "упаковка 220 г",
    "unit": "g",
-   "price": 52.49,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000577115-prostokvashino_prod_tvor_golub_banan_3_6_110g"
+   "price": 132.99,
+   "oldPrice": 169.99,
+   "discountPercent": 21,
+   "url": "https://magnit.ru/product/1000445892-lyubyatovo_podushechki_s_bananovoy_nach220g_fl_p_kellog_rus"
   },
   {
    "ingredientId": "banana",
-   "productId": "1000381717",
-   "title": "Продукт творожный ананас и банан Простоквашино 3.6% 110г",
-   "packSize": 110.0,
-   "packLabel": "упаковка 110 г",
+   "productId": "1000248942",
+   "title": "Фруктовые кусочки из яблока, клубники и банана Фрутоняня 15г",
+   "packSize": 15.0,
+   "packLabel": "упаковка 15 г",
    "unit": "g",
-   "price": 52.49,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000381717-danone_produkt_tvorozhnyy_massovaya_dolya_zhira_3_6_s_ananasom_i_bananom_115g_plastikovyy_stakan_ao_"
-  },
-  {
-   "ingredientId": "banana",
-   "productId": "1000455515",
-   "title": "Маршмэллоу Клубника-ваниль-банан Zerfer Trio 90г",
-   "packSize": 90.0,
-   "packLabel": "упаковка 90 г",
-   "unit": "g",
-   "price": 67.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000455515-zerfer_trio_marshmellou_klubnika_vanil_banan_90g_fl_up"
-  },
-  {
-   "ingredientId": "banana",
-   "productId": "1000576988",
-   "title": "Мультизлаковые фигурки Gipopo яблоко банан клубника 21г",
-   "packSize": 21.0,
-   "packLabel": "упаковка 21 г",
-   "unit": "g",
-   "price": 49.99,
-   "oldPrice": 59.99,
-   "discountPercent": 16,
-   "url": "https://magnit.ru/product/1000576988-gipopo_multizl_figurki_yabl_ban_klub_21g_fl_p_lyubyatovo"
+   "price": 47.99,
+   "oldPrice": 64.99,
+   "discountPercent": 26,
+   "url": "https://magnit.ru/product/1000248942-frutonyanya_frukt_kusochk_yabl_ban_klub_15g_sashet_progress_10_40"
   }
  ],
  "apple": [
@@ -3478,18 +3358,6 @@
   },
   {
    "ingredientId": "pasta",
-   "productId": "1000138123",
-   "title": "Макароны Makfa Рожки гладкие 450г",
-   "packSize": 450.0,
-   "packLabel": "упаковка 450 г",
-   "unit": "g",
-   "price": 66.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000138123-makfa_makarony_rozhki_gladkie_v_s_450g_p_u_makfa_20"
-  },
-  {
-   "ingredientId": "pasta",
    "productId": "1319600015",
    "title": "Макароны Makfa Рожки 450г",
    "packSize": 450.0,
@@ -3499,6 +3367,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1319600015-makfa_makarony_rozhki_v_s_450g_20"
+  },
+  {
+   "ingredientId": "pasta",
+   "productId": "1000138123",
+   "title": "Макароны Makfa Рожки гладкие 450г",
+   "packSize": 450.0,
+   "packLabel": "упаковка 450 г",
+   "unit": "g",
+   "price": 66.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000138123-makfa_makarony_rozhki_gladkie_v_s_450g_p_u_makfa_20"
   },
   {
    "ingredientId": "pasta",
@@ -3743,6 +3623,18 @@
    "oldPrice": 139.99,
    "discountPercent": 28,
    "url": "https://magnit.ru/product/1699920560-sakhar_pesok_chaykofskiy_rafinirovannyy_900g"
+  },
+  {
+   "ingredientId": "sugar",
+   "productId": "1000057976",
+   "title": "Сахар Чайкофский фигурный 500г",
+   "packSize": 500.0,
+   "packLabel": "упаковка 500 г",
+   "unit": "g",
+   "price": 139.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000057976-mon_cafe_sakhar_figurnyy_500g_k_up_rusagro_sakhar_12"
   },
   {
    "ingredientId": "sugar",
@@ -4016,15 +3908,15 @@
   },
   {
    "ingredientId": "veg_oil",
-   "productId": "1000297971",
-   "title": "Масло подсолнечное рафинированное дезодорированное с ароматом чеснока Almador 750мл",
-   "packSize": 750.0,
-   "packLabel": "упаковка 750 мл",
+   "productId": "1000278410",
+   "title": "Масло подсолнечное нерафинированное Благо 650мл",
+   "packSize": 650.0,
+   "packLabel": "упаковка 650 мл",
    "unit": "ml",
-   "price": 149.99,
-   "oldPrice": 169.99,
-   "discountPercent": 11,
-   "url": "https://magnit.ru/product/1000297971-almador_maslo_13263170_podsolnechnoe_rafinirovannoe_dezodorirovannoe_s_aromatom_chesnoka_0_79l_plast"
+   "price": 108.99,
+   "oldPrice": 139.99,
+   "discountPercent": 22,
+   "url": "https://magnit.ru/product/1000278410-maslo-podsolnechnoe-blago-rastitelnoe-nerafinirovannoe-650ml"
   }
  ],
  "tomato_paste": [
@@ -4248,18 +4140,6 @@
   },
   {
    "ingredientId": "canned_tomatoes",
-   "productId": "8000168162",
-   "title": "Томаты Южное солнце Premiere оf taste 350г",
-   "packSize": 350.0,
-   "packLabel": "упаковка 350 г",
-   "unit": "g",
-   "price": 239.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000168162-premiere_of_taste_tomaty_yuzhnoe_solntse_350g"
-  },
-  {
-   "ingredientId": "canned_tomatoes",
    "productId": "1000571971",
    "title": "Томаты коктейльные M Свежесть 350г",
    "packSize": 350.0,
@@ -4269,6 +4149,18 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000571971-tomaty_kokteylnye_350g"
+  },
+  {
+   "ingredientId": "canned_tomatoes",
+   "productId": "8000168162",
+   "title": "Томаты Южное солнце Premiere оf taste 350г",
+   "packSize": 350.0,
+   "packLabel": "упаковка 350 г",
+   "unit": "g",
+   "price": 239.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/8000168162-premiere_of_taste_tomaty_yuzhnoe_solntse_350g"
   },
   {
    "ingredientId": "canned_tomatoes",
@@ -4444,6 +4336,18 @@
  "mayonnaise": [
   {
    "ingredientId": "mayonnaise",
+   "productId": "1000566002",
+   "title": "Майонез Агрокомплекс Провансаль 67% 450мл",
+   "packSize": 450.0,
+   "packLabel": "упаковка 450 г",
+   "unit": "g",
+   "price": 99.99,
+   "oldPrice": 149.99,
+   "discountPercent": 33,
+   "url": "https://magnit.ru/product/1000566002-mayonez_provansal_67_450ml_pl_ved"
+  },
+  {
+   "ingredientId": "mayonnaise",
    "productId": "8000144366",
    "title": "Майонез Провансаль Кубаночка 67% 400г",
    "packSize": 400.0,
@@ -4468,15 +4372,15 @@
   },
   {
    "ingredientId": "mayonnaise",
-   "productId": "1000566002",
-   "title": "Майонез Агрокомплекс Провансаль 67% 450мл",
-   "packSize": 450.0,
-   "packLabel": "упаковка 450 г",
+   "productId": "1000572626",
+   "title": "Майонез Провансаль с горчицей Ряба 50.5% 330г",
+   "packSize": 330.0,
+   "packLabel": "упаковка 330 г",
    "unit": "g",
-   "price": 99.99,
-   "oldPrice": 149.99,
-   "discountPercent": 33,
-   "url": "https://magnit.ru/product/1000566002-mayonez_provansal_67_450ml_pl_ved"
+   "price": 159.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000572626-ryaba_mayonez_provansal_s_gorchitsey_50_5_330g_d_p"
   },
   {
    "ingredientId": "mayonnaise",
@@ -4561,18 +4465,6 @@
    "oldPrice": 259.99,
    "discountPercent": 19,
    "url": "https://magnit.ru/product/1728400030-mayonez_sloboda_provansal_67_800ml"
-  },
-  {
-   "ingredientId": "mayonnaise",
-   "productId": "1000022371",
-   "title": "Майонез Махеевъ Провансаль 50.5% 800г",
-   "packSize": 800.0,
-   "packLabel": "упаковка 800 г",
-   "unit": "g",
-   "price": 209.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000022371-mayonez_makheev_provansal_50_5_800g"
   },
   {
    "ingredientId": "mayonnaise",
@@ -4662,18 +4554,6 @@
   },
   {
    "ingredientId": "honey",
-   "productId": "8000050427",
-   "title": "Натуральный мёд Цветочный Разнотравье Premiere Of Taste 320г",
-   "packSize": 320.0,
-   "packLabel": "упаковка 320 г",
-   "unit": "g",
-   "price": 179.99,
-   "oldPrice": 219.99,
-   "discountPercent": 18,
-   "url": "https://magnit.ru/product/8000050427-premiere_of_taste_med_nat_tsvetochnyy_raznotrave_320g_st_ban"
-  },
-  {
-   "ingredientId": "honey",
    "productId": "8000109339",
    "title": "Мёд натуральный цветочный Иванова Пасека 900г",
    "packSize": 900.0,
@@ -4731,6 +4611,18 @@
    "oldPrice": 499.99,
    "discountPercent": 30,
    "url": "https://magnit.ru/product/8000034736-chastnaya_paseka_med_s_gretskim_orekhom_225g_st_ban"
+  },
+  {
+   "ingredientId": "honey",
+   "productId": "1000286011",
+   "title": "Мед Берестов Горный 200г",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 г",
+   "unit": "g",
+   "price": 255.99,
+   "oldPrice": 379.99,
+   "discountPercent": 32,
+   "url": "https://magnit.ru/product/1000286011-berestov_a_s_med_gornyy_200g_st_ban_6"
   }
  ],
  "walnuts": [
@@ -4786,15 +4678,15 @@
  "olives": [
   {
    "ingredientId": "olives",
-   "productId": "1000214727",
-   "title": "Оливки без косточки Lorado 280г",
+   "productId": "1000293448",
+   "title": "Оливки Моя цена зеленые без кости 280г",
    "packSize": 280.0,
    "packLabel": "упаковка 280 г",
    "unit": "g",
-   "price": 159.99,
-   "oldPrice": 189.99,
-   "discountPercent": 15,
-   "url": "https://magnit.ru/product/1000214727-olivki_zelenye_lorado_bez_kostochki_300g"
+   "price": 109.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000293448-olivki_zelenye_moya_tsena_bez_kosti_280g"
   },
   {
    "ingredientId": "olives",
@@ -4822,27 +4714,27 @@
   },
   {
    "ingredientId": "olives",
-   "productId": "8000091931",
-   "title": "Оливки гриль без косточки Бондюэль 300г",
+   "productId": "1000178556",
+   "title": "Оливки Магнит зеленые с креветкой 300мл",
    "packSize": 300.0,
    "packLabel": "упаковка 300 г",
    "unit": "g",
-   "price": 199.99,
-   "oldPrice": 249.99,
-   "discountPercent": 20,
-   "url": "https://magnit.ru/product/8000091931-bondyuel_olivki_gril_bez_kostochki_300g_zh_b_s_kl"
+   "price": 179.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000178556-olivki_zelenye_spainolli_s_krevetkoy_300ml"
   },
   {
    "ingredientId": "olives",
-   "productId": "8000124242",
-   "title": "Оливки без косточки Monini 300г",
-   "packSize": 300.0,
-   "packLabel": "упаковка 300 г",
+   "productId": "1000214727",
+   "title": "Оливки без косточки Lorado 280г",
+   "packSize": 280.0,
+   "packLabel": "упаковка 280 г",
    "unit": "g",
-   "price": 229.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000124242-monini_olivki_bez_kostochki_300g_zh_b_s_kl"
+   "price": 159.99,
+   "oldPrice": 189.99,
+   "discountPercent": 15,
+   "url": "https://magnit.ru/product/1000214727-olivki_zelenye_lorado_bez_kostochki_300g"
   },
   {
    "ingredientId": "olives",
@@ -4858,6 +4750,18 @@
   },
   {
    "ingredientId": "olives",
+   "productId": "1000178555",
+   "title": "Оливки Магнит зеленые с лососем 280г",
+   "packSize": 280.0,
+   "packLabel": "упаковка 280 г",
+   "unit": "g",
+   "price": 179.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000178555-olivki_zelenye_spainolli_s_lososem_280g"
+  },
+  {
+   "ingredientId": "olives",
    "productId": "1000081859",
    "title": "Оливки зелёные без косточки Premiere of Taste 330г",
    "packSize": 330.0,
@@ -4867,30 +4771,6 @@
    "oldPrice": 279.99,
    "discountPercent": 21,
    "url": "https://magnit.ru/product/1000081859-olivki_zelenye_premier_of_taste_bez_kostochki_340g"
-  },
-  {
-   "ingredientId": "olives",
-   "productId": "1000501576",
-   "title": "Оливки Federici Гигантские без косточки 400г",
-   "packSize": 400.0,
-   "packLabel": "упаковка 400 г",
-   "unit": "g",
-   "price": 429.99,
-   "oldPrice": 499.99,
-   "discountPercent": 14,
-   "url": "https://magnit.ru/product/1000501576-federici_olivki_gigantskie_b_k_400g"
-  },
-  {
-   "ingredientId": "olives",
-   "productId": "8000050175",
-   "title": "Оливки без косточки с мятой Бондюэль 200г",
-   "packSize": 200.0,
-   "packLabel": "упаковка 200 г",
-   "unit": "g",
-   "price": 239.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/8000050175-bondyuel_olivki_bez_kostochki_s_myatoy_350ml_st_ban"
   },
   {
    "ingredientId": "olives",
@@ -4915,18 +4795,6 @@
    "oldPrice": 139.99,
    "discountPercent": 14,
    "url": "https://magnit.ru/product/1000547191-premiere_of_taste_olivki_bez_kostochki_170g_d_p"
-  },
-  {
-   "ingredientId": "olives",
-   "productId": "1000395022",
-   "title": "Оливки Каламата с травами Premiere of Taste 150г",
-   "packSize": 150.0,
-   "packLabel": "упаковка 150 г",
-   "unit": "g",
-   "price": 219.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1000395022-premiere_of_taste_olivki_kalamata_s_trav_0_15kg"
   }
  ],
  "corn_canned": [
@@ -5642,18 +5510,6 @@
   },
   {
    "ingredientId": "tomato_sauce_homemade",
-   "productId": "8000063162",
-   "title": "Томатный соус Болоньезе Кубаночка 360г",
-   "packSize": 360.0,
-   "packLabel": "упаковка 360 г",
-   "unit": "g",
-   "price": 135.99,
-   "oldPrice": 159.99,
-   "discountPercent": 15,
-   "url": "https://magnit.ru/product/8000063162-kubanochka_sous_boloneze_tomat_360g_st_ban_grand_star"
-  },
-  {
-   "ingredientId": "tomato_sauce_homemade",
    "productId": "1000567407",
    "title": "Соус Bravente томатный Базилико 360мл",
    "packSize": 360.0,
@@ -5716,27 +5572,15 @@
  "bread_sliced": [
   {
    "ingredientId": "bread_sliced",
-   "productId": "5553339948",
-   "title": "Батон нарезной классический 350г",
-   "packSize": 350.0,
-   "packLabel": "упаковка 350 г",
+   "productId": "1391400234",
+   "title": "Батон Нарезной нарезанный Аютинский хлеб 380г",
+   "packSize": 380.0,
+   "packLabel": "упаковка 380 г",
    "unit": "g",
-   "price": 49.99,
-   "oldPrice": 79.99,
-   "discountPercent": 37,
-   "url": "https://magnit.ru/product/5553339948-baton_nareznoy_klassicheskiy_0_35kg_sp_gm"
-  },
-  {
-   "ingredientId": "bread_sliced",
-   "productId": "5555555502",
-   "title": "Батон Классический нарезанный 350г",
-   "packSize": 350.0,
-   "packLabel": "упаковка 350 г",
-   "unit": "g",
-   "price": 63.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/5555555502-baton_nareznoy_klassicheskiy_narezannyy_0_35kg_sp_gm"
+   "price": 62.99,
+   "oldPrice": 69.99,
+   "discountPercent": 10,
+   "url": "https://magnit.ru/product/1391400234-baton_nareznoy_narez_0_38kg_p_up_ayutinskiy_khleb"
   },
   {
    "ingredientId": "bread_sliced",
@@ -5761,18 +5605,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000027434-baton_letniy_narez_v_s_0_35kg_p_up_khlebozavod_6"
-  },
-  {
-   "ingredientId": "bread_sliced",
-   "productId": "1391400234",
-   "title": "Батон Нарезной нарезанный Аютинский хлеб 380г",
-   "packSize": 380.0,
-   "packLabel": "упаковка 380 г",
-   "unit": "g",
-   "price": 62.99,
-   "oldPrice": 69.99,
-   "discountPercent": 10,
-   "url": "https://magnit.ru/product/1391400234-baton_nareznoy_narez_0_38kg_p_up_ayutinskiy_khleb"
   },
   {
    "ingredientId": "bread_sliced",
@@ -5811,30 +5643,6 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000076773-khleb_borodinskiy_narez_rzhan_0_33kg_fl_p_gukovskaya_m_yu"
-  },
-  {
-   "ingredientId": "bread_borodinsky",
-   "productId": "1119990142",
-   "title": "Хлеб Бородинский классический 400г",
-   "packSize": 400.0,
-   "packLabel": "упаковка 400 г",
-   "unit": "g",
-   "price": 69.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/1119990142-khleb_borodinskiy_klassicheskiy_0_4kg_sp_gm"
-  },
-  {
-   "ingredientId": "bread_borodinsky",
-   "productId": "2112589927",
-   "title": "Хлеб Бородинский классический нарезанный 400г",
-   "packSize": 400.0,
-   "packLabel": "упаковка 400 г",
-   "unit": "g",
-   "price": 73.99,
-   "oldPrice": null,
-   "discountPercent": 0,
-   "url": "https://magnit.ru/product/2112589927-khleb_borodinskiy_klassicheskiy_narezannyy_0_4kg_sp_gm"
   },
   {
    "ingredientId": "bread_borodinsky",
@@ -6081,6 +5889,504 @@
    "oldPrice": null,
    "discountPercent": 0,
    "url": "https://magnit.ru/product/1000153471-chernaya_smorodina_v_k_up_10"
+  }
+ ],
+ "tortilla": [
+  {
+   "ingredientId": "tortilla",
+   "productId": "8000142801",
+   "title": "Тортилья пшеничная Premiere of taste 260г",
+   "packSize": 260.0,
+   "packLabel": "упаковка 260 г",
+   "unit": "g",
+   "price": 99.99,
+   "oldPrice": 129.99,
+   "discountPercent": 23,
+   "url": "https://magnit.ru/product/8000142801-premiere_of_taste_tortilya_pshenichnaya_260g_p_up"
+  },
+  {
+   "ingredientId": "tortilla",
+   "productId": "8000172321",
+   "title": "Тортилья пшеничная Mutlukal Tortillas 30см 340г",
+   "packSize": 340.0,
+   "packLabel": "упаковка 340 г",
+   "unit": "g",
+   "price": 169.99,
+   "oldPrice": 219.99,
+   "discountPercent": 22,
+   "url": "https://magnit.ru/product/8000172321-mutlukal_tortillas_tortilya_pshenichnaya_30sm_340g_p_up"
+  }
+ ],
+ "feta": [
+  {
+   "ingredientId": "feta",
+   "productId": "1000509084",
+   "title": "Сыр Беловежские сыры Белая фета 40% 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 159.99,
+   "oldPrice": 219.99,
+   "discountPercent": 27,
+   "url": "https://magnit.ru/product/1000509084-belovezhskie_syry_syr_belaya_feta_40_250g_pl_kon"
+  },
+  {
+   "ingredientId": "feta",
+   "productId": "8000115620",
+   "title": "Сыр Фета Sveza 40% 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 179.99,
+   "oldPrice": 229.99,
+   "discountPercent": 21,
+   "url": "https://magnit.ru/product/8000115620-sveza_syr_feta_nezhnaya_40_250g_pl_van"
+  },
+  {
+   "ingredientId": "feta",
+   "productId": "1000313498",
+   "title": "Сыр в рассоле Фетакса 45% 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 194.99,
+   "oldPrice": 299.99,
+   "discountPercent": 35,
+   "url": "https://magnit.ru/product/1000313498-fetaksa_syr_rassolnyy_45_200g_plastikovaya_vanna_khokhland_russland_ooo_9"
+  },
+  {
+   "ingredientId": "feta",
+   "productId": "8000061630",
+   "title": "Сыр Фета стик лёгкий с прованскими травами Burёnka Club 35% 125г",
+   "packSize": 125.0,
+   "packLabel": "упаковка 125 г",
+   "unit": "g",
+   "price": 134.99,
+   "oldPrice": 159.99,
+   "discountPercent": 15,
+   "url": "https://magnit.ru/product/8000061630-buryenka_club_syr_feta_stik_lyegkiy_s_prov_tr_35_125g_fl_p"
+  },
+  {
+   "ingredientId": "feta",
+   "productId": "1000270400",
+   "title": "Сыр Фетакса без рассола 45% 400г",
+   "packSize": 400.0,
+   "packLabel": "упаковка 400 г",
+   "unit": "g",
+   "price": 309.99,
+   "oldPrice": 459.99,
+   "discountPercent": 32,
+   "url": "https://magnit.ru/product/1000270400-produkt_syrnyy_hochland_fetaksa_60_400g"
+  }
+ ],
+ "mozzarella": [
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000523765",
+   "title": "Сыр Natura Моцарелла 45% 90г (220г)",
+   "packSize": 220.0,
+   "packLabel": "упаковка 220 г",
+   "unit": "g",
+   "price": 109.99,
+   "oldPrice": 144.99,
+   "discountPercent": 24,
+   "url": "https://magnit.ru/product/1000523765-natura_syr_motsarella_45_90g_220g_fl_p"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "8000163375",
+   "title": "Сыр Моцарелла Фиор ди латте в воде Pretto 45% 200г",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 г",
+   "unit": "g",
+   "price": 209.99,
+   "oldPrice": 299.99,
+   "discountPercent": 30,
+   "url": "https://magnit.ru/product/8000163375-pretto_syr_motsarella_v_vode_fior_di_latte_45_450g_200g_"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000397214",
+   "title": "Сыр Моцарелла Premiere of Taste 200г",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 г",
+   "unit": "g",
+   "price": 219.99,
+   "oldPrice": 269.99,
+   "discountPercent": 18,
+   "url": "https://magnit.ru/product/1000397214-premiere_of_taste_syr_motsarella_200g_v_u"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000225383",
+   "title": "Сыр Pretto Моцарелла для бутербродов 45% 200г",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 г",
+   "unit": "g",
+   "price": 229.99,
+   "oldPrice": 279.99,
+   "discountPercent": 17,
+   "url": "https://magnit.ru/product/1000225383-syr_pretto_motsarella_dlya_buterbrodov_45_200g"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "8000036545",
+   "title": "Моцарелла в воде Чильеджина без лактозы 32% Unagrande 180г",
+   "packSize": 180.0,
+   "packLabel": "упаковка 180 г",
+   "unit": "g",
+   "price": 129.99,
+   "oldPrice": 239.99,
+   "discountPercent": 45,
+   "url": "https://magnit.ru/product/8000036545-unagrande_syr_motsar_protein_chiledzh_b_l_32_180g_100g_fl_p"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000487823",
+   "title": "Сыр Моцарелла мини Sveza 45% 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 99.99,
+   "oldPrice": 139.99,
+   "discountPercent": 28,
+   "url": "https://magnit.ru/product/1000487823-1500290626"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000336344",
+   "title": "Сыр Николаевские сыроварни Моцарелла для пиццы 40% 300г",
+   "packSize": 300.0,
+   "packLabel": "упаковка 300 г",
+   "unit": "g",
+   "price": 299.99,
+   "oldPrice": 379.99,
+   "discountPercent": 21,
+   "url": "https://magnit.ru/product/1000336344-nikolaevskie_syrovarni_syr_23916_rassolnyy_pasterizovannoe_korove_moloko_45_300g_vakuumnaya_upakovka"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000212741",
+   "title": "Сыр Егорлык Моцарелла Катарина Classic 45% 125г",
+   "packSize": 125.0,
+   "packLabel": "упаковка 125 г",
+   "unit": "g",
+   "price": 134.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000212741-syr_motsarella_katarina_classic_45_125g_pl_ban_egorlyk_m_5"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000070528",
+   "title": "Сыр Моцарелла Galbani 45% 125г",
+   "packSize": 125.0,
+   "packLabel": "упаковка 125 г",
+   "unit": "g",
+   "price": 219.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000070528-syr_galbani_motsarella_45_125g"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "8000170523",
+   "title": "Сыр Моцарелла Felicita 45% 100г",
+   "packSize": 100.0,
+   "packLabel": "упаковка 100 г",
+   "unit": "g",
+   "price": 114.99,
+   "oldPrice": 139.99,
+   "discountPercent": 17,
+   "url": "https://magnit.ru/product/8000170523-felicita_syr_motsarella_45_100g"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000216597",
+   "title": "Сыр Моцарелла Чильеджина Pretto 45% 100г",
+   "packSize": 100.0,
+   "packLabel": "упаковка 100 г",
+   "unit": "g",
+   "price": 129.99,
+   "oldPrice": 179.99,
+   "discountPercent": 27,
+   "url": "https://magnit.ru/product/1000216597-syr_pretto_chiledzhina_v_vode_45_100g"
+  },
+  {
+   "ingredientId": "mozzarella",
+   "productId": "1000217960",
+   "title": "Сыр Фиор Ди Латте Моцарелла Pretto 45% 100г",
+   "packSize": 100.0,
+   "packLabel": "упаковка 100 г",
+   "unit": "g",
+   "price": 129.99,
+   "oldPrice": 179.99,
+   "discountPercent": 27,
+   "url": "https://magnit.ru/product/1000217960-pretto_syr_fior_di_latte_motsarella45_100g_f_up_umalat_8"
+  }
+ ],
+ "rice_noodles": [
+  {
+   "ingredientId": "rice_noodles",
+   "productId": "1000158616",
+   "title": "Лапша Sen Soy Fo-Kho рисовая 200г",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 г",
+   "unit": "g",
+   "price": 169.99,
+   "oldPrice": 229.99,
+   "discountPercent": 26,
+   "url": "https://magnit.ru/product/1000158616-lapsha_risovaya_sen_soy_200g"
+  },
+  {
+   "ingredientId": "rice_noodles",
+   "productId": "1179990014",
+   "title": "Лапша Sen Soy Premium Rice Vermicelli рисовая 300г",
+   "packSize": 300.0,
+   "packLabel": "упаковка 300 г",
+   "unit": "g",
+   "price": 129.99,
+   "oldPrice": 179.99,
+   "discountPercent": 27,
+   "url": "https://magnit.ru/product/1179990014-sen_soy_premium_lapsha_risovaya_300g_dzhiansi_ch_fuds_24"
+  },
+  {
+   "ingredientId": "rice_noodles",
+   "productId": "1000306097",
+   "title": "Рисовая лапша быстрого приготовления Vifon Pho 60г",
+   "packSize": 60.0,
+   "packLabel": "упаковка 60 г",
+   "unit": "g",
+   "price": 139.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000306097-vifon_lapsha_bystrogo_prigotovleniya_risovaya_pho_premium_60g_floupak_vifon_18"
+  }
+ ],
+ "coconut_milk": [
+  {
+   "ingredientId": "coconut_milk",
+   "productId": "1000389522",
+   "title": "Кокосовое молоко Thai Coco 5-7% 400мл",
+   "packSize": 400.0,
+   "packLabel": "упаковка 400 мл",
+   "unit": "ml",
+   "price": 124.99,
+   "oldPrice": 149.99,
+   "discountPercent": 16,
+   "url": "https://magnit.ru/product/1000389522-thai_coco_kokosovoe_moloko_5_7_400ml_zh_b"
+  },
+  {
+   "ingredientId": "coconut_milk",
+   "productId": "8000142106",
+   "title": "Молоко кокосовое Aroy-D 500мл",
+   "packSize": 500.0,
+   "packLabel": "упаковка 500 мл",
+   "unit": "ml",
+   "price": 272.99,
+   "oldPrice": 319.99,
+   "discountPercent": 14,
+   "url": "https://magnit.ru/product/8000142106-aroy_d_kokosovoe_moloko_500ml_t_pak"
+  },
+  {
+   "ingredientId": "coconut_milk",
+   "productId": "1000256655",
+   "title": "Кокосовое молоко Aroy-D 17-19% 250мл",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 мл",
+   "unit": "ml",
+   "price": 144.99,
+   "oldPrice": 209.99,
+   "discountPercent": 30,
+   "url": "https://magnit.ru/product/1000256655-kokosovoe_moloko_aroy_d_250ml"
+  },
+  {
+   "ingredientId": "coconut_milk",
+   "productId": "8000058674",
+   "title": "Кокосовое молоко Kara 17% 200мл",
+   "packSize": 200.0,
+   "packLabel": "упаковка 200 мл",
+   "unit": "ml",
+   "price": 114.99,
+   "oldPrice": 159.99,
+   "discountPercent": 28,
+   "url": "https://magnit.ru/product/8000058674-kara_kokosovoe_moloko_17_200ml_t_pak"
+  }
+ ],
+ "curry_powder": [
+  {
+   "ingredientId": "curry_powder",
+   "productId": "1000445048",
+   "title": "Приправа Индана Карри 15г",
+   "packSize": 15.0,
+   "packLabel": "упаковка 15 г",
+   "unit": "g",
+   "price": 34.99,
+   "oldPrice": 53.99,
+   "discountPercent": 35,
+   "url": "https://magnit.ru/product/1000445048-indana_priprava_karri_15g_sashet"
+  },
+  {
+   "ingredientId": "curry_powder",
+   "productId": "1000370118",
+   "title": "Приправа Восточный гость Карри 15г",
+   "packSize": 15.0,
+   "packLabel": "упаковка 15 г",
+   "unit": "g",
+   "price": 39.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000370118-vostochnyy_gost_priprava_karri_15g_sashet_ooo_td_kholding_15"
+  }
+ ],
+ "ginger": [
+  {
+   "ingredientId": "ginger",
+   "productId": "2400007443",
+   "title": "Корень имбиря",
+   "packSize": 150.0,
+   "packLabel": "весовой, 150г",
+   "unit": "g",
+   "price": 97.49,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/2400007443-koren_imbirya"
+  }
+ ],
+ "sesame": [
+  {
+   "ingredientId": "sesame",
+   "productId": "1000185722",
+   "title": "Кунжут Националь семена 150г",
+   "packSize": 150.0,
+   "packLabel": "упаковка 150 г",
+   "unit": "g",
+   "price": 109.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000185722-kunzhut_semena_natsional_150g"
+  },
+  {
+   "ingredientId": "sesame",
+   "productId": "1000537689",
+   "title": "Кунжут Восточный гость 20г",
+   "packSize": 20.0,
+   "packLabel": "упаковка 20 г",
+   "unit": "g",
+   "price": 39.99,
+   "oldPrice": null,
+   "discountPercent": 0,
+   "url": "https://magnit.ru/product/1000537689-vostochnyy_gost_kunzhut_20g"
+  }
+ ],
+ "bulgur": [
+  {
+   "ingredientId": "bulgur",
+   "productId": "1000390742",
+   "title": "Крупа Булгур Premiere of Taste 450г",
+   "packSize": 450.0,
+   "packLabel": "упаковка 450 г",
+   "unit": "g",
+   "price": 79.99,
+   "oldPrice": 89.99,
+   "discountPercent": 11,
+   "url": "https://magnit.ru/product/1000390742-magnit_bulgur_450g_poliet_up"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "8000050356",
+   "title": "Булгур из твердых сортов пшеницы Агро-Альянс 450г",
+   "packSize": 450.0,
+   "packLabel": "упаковка 450 г",
+   "unit": "g",
+   "price": 94.99,
+   "oldPrice": 109.99,
+   "discountPercent": 13,
+   "url": "https://magnit.ru/product/8000050356-agro_alyans_bulgur_iz_tvyerdykh_sortov_pshenitsy_450g"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "1000252272",
+   "title": "Крупа пшеничная Мистраль Булгур 500г",
+   "packSize": 500.0,
+   "packLabel": "упаковка 500 г",
+   "unit": "g",
+   "price": 109.99,
+   "oldPrice": 159.99,
+   "discountPercent": 31,
+   "url": "https://magnit.ru/product/1000252272-krupa_mistral_krupa_pshenichnaya_bulgur_11605_krupa_pshenichnaya_bulgur_500g_polietilenovaya_upakovk"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "8000118307",
+   "title": "Булгур красный цельнозерновой Мистраль 400г",
+   "packSize": 400.0,
+   "packLabel": "упаковка 400 г",
+   "unit": "g",
+   "price": 109.99,
+   "oldPrice": 209.99,
+   "discountPercent": 47,
+   "url": "https://magnit.ru/product/8000118307-mistral_bulgur_krasnyy_tselnozernovoy_400g_k_up"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "1000302951",
+   "title": "Булгур Увелка 5пак*80г",
+   "packSize": 400.0,
+   "packLabel": "упаковка 400 г",
+   "unit": "g",
+   "price": 114.99,
+   "oldPrice": 169.99,
+   "discountPercent": 32,
+   "url": "https://magnit.ru/product/1000302951-uvelka_krupa_pshenichnaya_918_pshenichnaya_400g_kartonnaya_upakovka_ooo_resurs_6"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "1000147851",
+   "title": "Булгур с овощами Готово! 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 139.99,
+   "oldPrice": 169.99,
+   "discountPercent": 17,
+   "url": "https://magnit.ru/product/1000147851-yarmarka_gotovo_bulgur_s_ovoshchami_250g_m_up_td_yarmarka_12"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "1000469368",
+   "title": "Булгур Националь томат киноа 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 169.99,
+   "oldPrice": 209.99,
+   "discountPercent": 19,
+   "url": "https://magnit.ru/product/1000469368-natsional_bulgur_tomat_kinoa_250g_k_up"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "1000468494",
+   "title": "Булгур Националь кунжут с семенами конопли 250г",
+   "packSize": 250.0,
+   "packLabel": "упаковка 250 г",
+   "unit": "g",
+   "price": 183.99,
+   "oldPrice": 209.99,
+   "discountPercent": 12,
+   "url": "https://magnit.ru/product/1000468494-natsional_bulgur_kunzhut_sem_konopli_250g_k_up"
+  },
+  {
+   "ingredientId": "bulgur",
+   "productId": "8000028552",
+   "title": "Скумбрия с булгуром фасолью и сладким перцем Рыбное меню 175г",
+   "packSize": 175.0,
+   "packLabel": "упаковка 175 г",
+   "unit": "g",
+   "price": 199.99,
+   "oldPrice": 269.99,
+   "discountPercent": 25,
+   "url": "https://magnit.ru/product/8000028552-rybnoe_menyu_skumbriya_s_bulgur_fasol_krasn_perts_175g_zh_b_s_kl"
   }
  ]
 }

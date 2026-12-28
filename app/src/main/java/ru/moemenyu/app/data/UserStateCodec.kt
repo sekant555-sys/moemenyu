@@ -27,6 +27,8 @@ object UserStateCodec {
             profile.put("checkUpdates", p.checkUpdates)
             profile.put("autoRefreshPrices", p.autoRefreshPrices)
             profile.put("analyticsEnabled", p.analyticsEnabled)
+            if (p.preferredCuisines.isNotEmpty()) profile.put("preferredCuisines", JSONArray(p.preferredCuisines.toList()))
+            profile.put("strictCuisines", p.strictCuisines)
             root.put("profile", profile)
         }
         state.plan?.let { plan ->
@@ -93,6 +95,8 @@ object UserStateCodec {
                     checkUpdates = p.optBoolean("checkUpdates", true),
                     autoRefreshPrices = p.optBoolean("autoRefreshPrices", true),
                     analyticsEnabled = p.optBoolean("analyticsEnabled", true),
+                    preferredCuisines = p.optJSONArray("preferredCuisines").stringSet(),
+                    strictCuisines = p.optBoolean("strictCuisines", false),
                 )
             }
             val plan = root.optJSONObject("plan")?.let { planObj ->

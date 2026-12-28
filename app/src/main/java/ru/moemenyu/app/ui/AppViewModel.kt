@@ -29,6 +29,7 @@ import ru.moemenyu.app.data.Appliances
 import ru.moemenyu.app.data.Cart
 import ru.moemenyu.app.data.Catalog
 import ru.moemenyu.app.data.CatalogLoader
+import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Dislikes
 import ru.moemenyu.app.data.Ingredient
@@ -548,6 +549,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             dislikes = p.dislikes.filter { it in dislikeIds }.toSet(),
             pantry = p.pantry.filter { it in pantryIds }.toSet(),
             stock = stock,
+            preferredCuisines = p.preferredCuisines.filter { it in Cuisines.ids }.toSet(),
         )
     }
 
