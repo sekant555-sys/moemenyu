@@ -3,7 +3,6 @@ package ru.moemenyu.app.ui.components
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.net.Uri
 
@@ -26,8 +25,11 @@ fun openInBrowser(context: Context, url: String): Boolean = runCatching {
     val uri = Uri.parse(url)
     val pm = context.packageManager
     val base = Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)
+    // Do NOT use MATCH_DEFAULT_ONLY here: for a verified App Link domain (magnit.ru)
+    // it filters the browser out when the link-owning app is not visible to us,
+    // returning 0 handlers and making the fallback open the native app instead.
     val handlers: List<ResolveInfo> = runCatching {
-        pm.queryIntentActivities(base, PackageManager.MATCH_DEFAULT_ONLY)
+        pm.queryIntentActivities(base, 0)
     }.getOrDefault(emptyList())
 
     fun isMagnitApp(info: ResolveInfo): Boolean {

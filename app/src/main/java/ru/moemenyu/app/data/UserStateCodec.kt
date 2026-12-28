@@ -26,6 +26,7 @@ object UserStateCodec {
             profile.put("favorFavorites", p.favorFavorites)
             profile.put("checkUpdates", p.checkUpdates)
             profile.put("autoRefreshPrices", p.autoRefreshPrices)
+            profile.put("analyticsEnabled", p.analyticsEnabled)
             root.put("profile", profile)
         }
         state.plan?.let { plan ->
@@ -79,6 +80,7 @@ object UserStateCodec {
                     favorFavorites = p.optBoolean("favorFavorites", true),
                     checkUpdates = p.optBoolean("checkUpdates", true),
                     autoRefreshPrices = p.optBoolean("autoRefreshPrices", true),
+                    analyticsEnabled = p.optBoolean("analyticsEnabled", true),
                 )
             }
             val plan = root.optJSONObject("plan")?.let { planObj ->

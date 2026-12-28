@@ -437,7 +437,7 @@ class CatalogAndEngineTest {
             appliances = setOf("stove", "oven"), diet = "vegetarian",
             allergens = setOf("nuts"), dislikes = setOf("onion", "spicy"),
             pantry = setOf("salt", "eggs"), stock = mapOf("broth_homemade" to 2000.0, "jam_homemade" to 500.0),
-            favorFavorites = false, checkUpdates = false, autoRefreshPrices = false,
+            favorFavorites = false, checkUpdates = false, autoRefreshPrices = false, analyticsEnabled = false,
         )
         val plan = WeekPlan(seed = 1234567890123L, withinBudget = false, slots = listOf(
             PlannedSlot(0, MealTypes.BREAKFAST, "oatmeal_banana", 4.0),
@@ -462,6 +462,7 @@ class CatalogAndEngineTest {
         val legacy = UserStateCodec.decode("""{"profile":{"adults":1,"kids":0,"mealsPerDay":2,"budget":5000,"appliances":["stove"],"diet":"any","allergens":[],"dislikes":[],"pantry":[],"stock":{},"favorFavorites":true},"favorites":[],"checked":[]}""")!!
         assertEquals(true, legacy.profile!!.checkUpdates)
         assertEquals(true, legacy.profile!!.autoRefreshPrices)
+        assertEquals("analytics is on by default for existing users", true, legacy.profile!!.analyticsEnabled)
         assertNull(legacy.skippedUpdateVersion)
         assertTrue("legacy state has no product choices", legacy.productChoices.isEmpty())
 

@@ -24,5 +24,8 @@ local.properties
 __pycache__/
 *.pyc
 
+# Firebase client config (build-time only; optional for local builds)
+/app/google-services.json
+
 # Local research / temporary files
 /tmp_magnit/

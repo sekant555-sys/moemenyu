@@ -165,6 +165,8 @@ data class Profile(
     val favorFavorites: Boolean = true,
     val checkUpdates: Boolean = true,
     val autoRefreshPrices: Boolean = true,
+    /** Anonymous Firebase Analytics events; on by default for everyone, can be turned off in Profile. */
+    val analyticsEnabled: Boolean = true,
 ) {
     /** One adult eats one portion, a child — half a portion. */
     val portionsPerMeal: Double get() = adults + 0.5 * kids

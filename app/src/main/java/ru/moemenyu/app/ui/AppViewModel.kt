@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.moemenyu.app.BuildConfig
 import ru.moemenyu.app.data.Allergens
+import ru.moemenyu.app.data.AnalyticsEvents
 import ru.moemenyu.app.data.Appliances
 import ru.moemenyu.app.data.Cart
 import ru.moemenyu.app.data.Catalog
@@ -28,6 +29,7 @@ import ru.moemenyu.app.data.MagnetRulesLoader
 import ru.moemenyu.app.data.MagnitClient
 import ru.moemenyu.app.data.MagnitItem
 import ru.moemenyu.app.data.MagnitPriceStore
+import ru.moemenyu.app.data.MoeAnalytics
 import ru.moemenyu.app.data.Pantry
 import ru.moemenyu.app.data.PersistedState
 import ru.moemenyu.app.data.PickedProduct
@@ -65,6 +67,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val rules: Map<String, RuleMatcher.Rule> = loadRules(app)
     private val store = UserStore(app)
     private val priceStore = MagnitPriceStore(app)
+    private val analytics = MoeAnalytics(app)
 
     /** Current catalog: bundled snapshot + last live prices from magnit.ru (if any). */
     var catalog by mutableStateOf(baseCatalog)
@@ -90,6 +93,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var screen by mutableStateOf<Screen>(Screen.Welcome)
         private set
     private val backStack = mutableStateListOf<Screen>()
+    private var lastTrackedScreen: String? = null
 
     // Onboarding / editing
     var editing by mutableStateOf(false)
@@ -138,10 +142,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         val persisted = store.load()
+        analytics.setEnabled(persisted.profile?.analyticsEnabled ?: true)
         productChoices = persisted.productChoices.filterKeys { it in baseCatalog.ingredientById }
         skippedUpdateVersion = persisted.skippedUpdateVersion
         applyInitialCatalog()
         restore(persisted)
+        analytics.track(AnalyticsEvents.appOpen())
         checkForUpdatesOnStart()
         maybeAutoRefreshMagnitPrices()
     }
@@ -218,6 +224,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         productChoices = newChoices
         applyCatalog(newCatalog)
         message = "Товар заменён: «${chosen.title}»"
+        analytics.track(AnalyticsEvents.productSwapped(ingredientId, options.size, restoredDefault = isDefault))
     }
 
     /** Returns the ingredient to its default product (the first option for the ingredient). */
@@ -226,6 +233,40 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val defaultProduct = options.firstOrNull() ?: return
         if (catalog.productByIngredient[ingredientId]?.productId == defaultProduct.productId) return
         chooseProduct(ingredientId, defaultProduct.productId)
+    }
+
+    // ------------------------------ Analytics -------------------------------
+
+    /** Turning analytics off shows a confirmation in Profile; here the choice is saved and applied at once. */
+    fun setAnalyticsEnabled(value: Boolean) {
+        val p = profile ?: return
+        if (p.analyticsEnabled == value) return
+        profile = p.copy(analyticsEnabled = value)
+        analytics.setEnabled(value)
+        persist()
+    }
+
+    /** Logs screen_view for the current screen once per transition (called from Compose root). */
+    fun trackScreen() {
+        val name = screenName(screen)
+        if (name == lastTrackedScreen) return
+        lastTrackedScreen = name
+        analytics.track(AnalyticsEvents.screenView(name))
+    }
+
+    private fun screenName(current: Screen): String = when (current) {
+        Screen.Welcome -> "welcome"
+        Screen.Onboarding -> "onboarding"
+        Screen.Budget -> "budget"
+        Screen.Stock -> "stock"
+        is Screen.Recipe -> "recipe"
+        is Screen.Main -> when (current.tab) {
+            Tabs.MENU -> "menu"
+            Tabs.CART -> "cart"
+            Tabs.FAVORITES -> "favorites"
+            Tabs.PROFILE -> "profile"
+            else -> "menu"
+        }
     }
 
     /** Switches to a new catalog (e.g. after price refresh) and recalculates the cart and recipe costs. */
@@ -246,9 +287,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Live refresh of names, pack sizes, prices, promos and product alternatives from magnit.ru. */
     fun refreshMagnitPrices(manual: Boolean = true) {
         if (magnitRefreshing || profile == null) return
+        val trigger = AnalyticsEvents.trigger(manual)
         if (rules.isEmpty()) {
             magnitRefreshError = "Правила подбора товаров не найдены"
             if (manual) message = "Не удалось обновить цены: нет правил подбора товаров"
+            analytics.track(AnalyticsEvents.priceRefresh(trigger, success = false, errorType = "no_rules"))
             return
         }
         val targets = catalog.ingredients.filter { !it.staple && it.id in rules }
@@ -262,7 +305,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val pickedDefaults = LinkedHashMap<String, Product>()
             val pickedAlternatives = LinkedHashMap<String, List<Product>>()
             var failure: String? = null
+            var failureKind: String? = null
             var applied = false
+            var appliedProducts = 0
+            var appliedVariants = 0
             try {
                 val client = withContext(Dispatchers.IO) { MagnitClient().also { it.bootstrap() } }
                 var consecutiveErrors = 0
@@ -317,6 +363,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         consecutiveErrors++
                         if (consecutiveErrors >= 4) {
                             failure = friendlyNetworkError(networkError)
+                            failureKind = AnalyticsEvents.errorType(networkError)
                             break
                         }
                     }
@@ -353,20 +400,40 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     magnitMeta = newMeta
                     withContext(Dispatchers.IO) { priceStore.save(newMeta, newCatalog.products, newAlternatives) }
                     applied = true
+                    appliedProducts = pickedDefaults.size
+                    appliedVariants = newMeta.alternativesCount
                     if (manual) {
                         message = "Цены обновлены из «Магнита»: ${pickedDefaults.size} ${productWord(pickedDefaults.size)}, " +
                             "${newMeta.alternativesCount} вариантов товаров"
                     }
                 } else if (failure == null) {
                     failure = "«Магнит» вернул слишком мало товаров — оставлены прежние цены"
+                    failureKind = "too_few"
                 }
             } catch (e: Exception) {
                 failure = friendlyNetworkError(e.message)
+                failureKind = AnalyticsEvents.errorType(e.message)
             }
             magnitRefreshing = false
-            if (!applied) {
+            if (applied) {
+                analytics.track(
+                    AnalyticsEvents.priceRefresh(
+                        trigger = trigger,
+                        success = true,
+                        productsCount = appliedProducts,
+                        variantsCount = appliedVariants,
+                    )
+                )
+            } else {
                 magnitRefreshError = failure
                 if (manual) message = "Не удалось обновить цены «Магнита». $failure"
+                analytics.track(
+                    AnalyticsEvents.priceRefresh(
+                        trigger = trigger,
+                        success = false,
+                        errorType = failureKind ?: "other",
+                    )
+                )
             }
         }
     }
@@ -549,6 +616,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         persist()
         screen = Screen.Main(if (wasEditing) Tabs.PROFILE else Tabs.MENU)
         message = if (wasEditing) "Меню пересобрано с новыми настройками" else null
+        if (!wasEditing) {
+            analytics.track(
+                AnalyticsEvents.onboardingCompleted(
+                    newProfile.adults, newProfile.kids, newProfile.mealsPerDay, newProfile.budget,
+                )
+            )
+        }
+        analytics.track(
+            AnalyticsEvents.menuGenerated(
+                adults = newProfile.adults,
+                kids = newProfile.kids,
+                mealsPerDay = newProfile.mealsPerDay,
+                withinBudget = result.cart.withinBudget,
+                source = if (wasEditing) "edit" else "onboarding",
+            )
+        )
         checkForUpdatesOnStart()
         maybeAutoRefreshMagnitPrices()
     }
@@ -573,6 +656,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         checked = emptySet()
         persist()
         message = if (result.cart.withinBudget) "Собрали новое меню на неделю" else "Новое меню готово, но оно выходит за бюджет"
+        analytics.track(
+            AnalyticsEvents.menuGenerated(
+                adults = p.adults,
+                kids = p.kids,
+                mealsPerDay = p.mealsPerDay,
+                withinBudget = result.cart.withinBudget,
+                source = "regenerate",
+            )
+        )
     }
 
     /** Replaces the dish in the given slot; returns the new recipe id or null. */
@@ -631,12 +723,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val result = withContext(Dispatchers.IO) { updateRepository.fetchLatest() }
             updateChecking = false
             result.onSuccess { info ->
-                if (UpdateChecker.isNewer(info.version, currentVersionName)) {
+                val available = UpdateChecker.isNewer(info.version, currentVersionName)
+                if (available) {
                     lastUpdateCheck = "Доступна версия ${info.version}"
                     if (info.version != skippedUpdateVersion) updateInfo = info
                 } else {
                     lastUpdateCheck = "Установлена последняя версия $currentVersionName"
                 }
+                analytics.track(AnalyticsEvents.updateChecked("start", success = true, updateAvailable = available))
+            }.onFailure {
+                analytics.track(AnalyticsEvents.updateChecked("start", success = false, updateAvailable = false))
             }
         }
     }
@@ -650,16 +746,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val result = withContext(Dispatchers.IO) { updateRepository.fetchLatest() }
             updateChecking = false
             result.onSuccess { info ->
-                if (UpdateChecker.isNewer(info.version, currentVersionName)) {
+                val available = UpdateChecker.isNewer(info.version, currentVersionName)
+                if (available) {
                     lastUpdateCheck = "Доступна версия ${info.version}"
                     updateInfo = info
                 } else {
                     lastUpdateCheck = "Установлена последняя версия $currentVersionName"
                     message = "У вас последняя версия — $currentVersionName"
                 }
+                analytics.track(AnalyticsEvents.updateChecked("manual", success = true, updateAvailable = available))
             }.onFailure {
                 lastUpdateCheck = "Не удалось проверить обновления"
                 message = "Не удалось проверить обновления. Проверьте интернет и попробуйте ещё раз."
+                analytics.track(AnalyticsEvents.updateChecked("manual", success = false, updateAvailable = false))
             }
         }
     }
@@ -736,6 +835,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         selectedDay = 0
         backStack.clear()
         store.clear()
+        analytics.setEnabled(true)
+        lastTrackedScreen = null
         updateInfo = null
         updateChecking = false
         lastUpdateCheck = null

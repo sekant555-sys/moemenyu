@@ -56,6 +56,11 @@ fun MoeMenuRoot(vm: AppViewModel) {
         }
     }
 
+    // Single-activity Compose app: log screen views manually, keyed by the current screen.
+    LaunchedEffect(vm.screen) {
+        vm.trackScreen()
+    }
+
     BackHandler(enabled = vm.canGoBack) { vm.back() }
 
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {

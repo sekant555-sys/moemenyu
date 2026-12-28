@@ -28,6 +28,10 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -147,6 +151,7 @@ fun ProfileScreen(vm: AppViewModel) {
     val colors = MaterialTheme.colorScheme
     val profile = vm.profile ?: return
     val catalog = vm.catalogData
+    var showAnalyticsOffDialog by remember { mutableStateOf(false) }
     val homemade = catalog.homemadeIngredients
     val stockCount = profile.stockCount(homemade)
     val favoriteCount = vm.favorites.size
@@ -373,7 +378,7 @@ fun ProfileScreen(vm: AppViewModel) {
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        "Неофициальное приложение-помощник для планирования покупок в сети «Магнит». Цены, акции, фасовка и названия товаров загружаются с magnit.ru и могут отличаться от ценников в вашем магазине — сверяйтесь при покупке. Меню, покупки и настройки хранятся только на вашем устройстве.",
+                        "Неофициальное приложение-помощник для планирования покупок в сети «Магнит». Цены, акции, фасовка и названия товаров загружаются с magnit.ru и могут отличаться от ценников в вашем магазине — сверяйтесь при покупке. Меню, покупки и настройки хранятся только на вашем устройстве. При включённой анонимной статистике обезличенные события использования отправляются в Google Analytics for Firebase.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -383,6 +388,27 @@ fun ProfileScreen(vm: AppViewModel) {
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Анонимная статистика", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "Помогает делать приложение лучше: обезличенные события использования, без имён, рецептов и списка покупок.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = profile.analyticsEnabled,
+                            onCheckedChange = { checked ->
+                                if (checked) vm.setAnalyticsEnabled(true) else showAnalyticsOffDialog = true
+                            },
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = colors.onPrimary,
+                                checkedTrackColor = colors.primary,
+                            ),
+                        )
+                    }
                     HorizontalDivider(Modifier.padding(vertical = 12.dp), color = colors.outlineVariant.copy(alpha = 0.6f))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -426,6 +452,35 @@ fun ProfileScreen(vm: AppViewModel) {
                     modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
                 )
             }
+        }
+
+        if (showAnalyticsOffDialog) {
+            AlertDialog(
+                onDismissRequest = { showAnalyticsOffDialog = false },
+                containerColor = colors.surfaceContainerLowest,
+                shape = RoundedCornerShape(28.dp),
+                title = { Text("Отключить статистику?") },
+                text = {
+                    Text(
+                        "Отключая статистику, вы перестанете помогать нам делать приложение лучше.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant,
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        showAnalyticsOffDialog = false
+                        vm.setAnalyticsEnabled(false)
+                    }) {
+                        Text("Отключить", color = colors.error, fontWeight = FontWeight.SemiBold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showAnalyticsOffDialog = false }) {
+                        Text("Отмена")
+                    }
+                },
+            )
         }
 
         if (vm.showResetDialog) {
