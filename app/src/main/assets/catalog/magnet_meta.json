@@ -2,7 +2,8 @@
  "storeCode": "992301",
  "storeVersion": "2026.12.28-14.1",
  "source": "magnit.ru webgate /v2/goods/search",
- "fetchedAt": 1798468863037,
+ "fetchedAt": 1798470639875,
  "productsCount": 72,
+ "alternativesCount": 495,
  "totalCount": 73
 }

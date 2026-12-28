@@ -5,7 +5,9 @@ package ru.moemenyu.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,18 +19,26 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +46,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -45,6 +56,7 @@ import ru.moemenyu.app.data.CartLine
 import ru.moemenyu.app.data.CartSection
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Pantry
+import ru.moemenyu.app.data.Product
 import ru.moemenyu.app.data.StockUse
 import ru.moemenyu.app.ui.AppViewModel
 import ru.moemenyu.app.ui.Tabs
@@ -66,6 +78,7 @@ fun CartScreen(vm: AppViewModel) {
     val profile = vm.profile ?: return
     val cart = vm.cart ?: return
     val checked = vm.checked
+    var replaceIngredientId by remember { mutableStateOf<String?>(null) }
 
     if (cart.lines.isEmpty() && cart.stockUsed.isEmpty() && cart.pantryUsed.isEmpty()) {
         Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
@@ -130,7 +143,9 @@ fun CartScreen(vm: AppViewModel) {
                         CartLineRow(
                             line = line,
                             checked = line.ingredientId in checked,
+                            alternativesCount = vm.catalogData.optionsFor(line.ingredientId).size,
                             onToggle = { vm.toggleChecked(line.ingredientId) },
+                            onChangeProduct = { replaceIngredientId = line.ingredientId },
                             onOpenProduct = {
                                 if (line.productUrl.isNotBlank() && !openInBrowser(context, line.productUrl)) {
                                     vm.message = "Не удалось открыть страницу товара на magnit.ru"
@@ -152,12 +167,16 @@ fun CartScreen(vm: AppViewModel) {
         }
         item {
             Text(
-                "Нажмите на товар, чтобы открыть его страницу на magnit.ru в браузере (не в приложении «Магнит»); галочка отмечает покупку. Цены, фасовка и акции — из поиска magnit.ru на дату обновления; в магазине они могут отличаться. Упаковки округляем вверх: остатки пригодятся на следующую неделю.",
+                "Нажмите на товар, чтобы открыть его страницу на magnit.ru в браузере (не в приложении «Магнит»); галочка отмечает покупку; кнопка ⇄ рядом с галочкой показывает все варианты этого товара для замены. Цены, фасовка и акции — из поиска magnit.ru на дату обновления; в магазине они могут отличаться. Упаковки округляем вверх: остатки пригодятся на следующую неделю.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
+    }
+
+    replaceIngredientId?.let { ingredientId ->
+        ReplaceProductDialog(vm = vm, ingredientId = ingredientId, onDismiss = { replaceIngredientId = null })
     }
 }
 
@@ -242,7 +261,9 @@ private fun DepartmentHeader(section: CartSection) {
 private fun CartLineRow(
     line: CartLine,
     checked: Boolean,
+    alternativesCount: Int,
     onToggle: () -> Unit,
+    onChangeProduct: () -> Unit,
     onOpenProduct: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -273,7 +294,34 @@ private fun CartLineRow(
                 }
             }
         }
-        Spacer(Modifier.width(4.dp))
+        if (alternativesCount > 1) {
+            // Product swap button right next to the checkbox.
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .clickable(role = Role.Button, onClick = onChangeProduct),
+                contentAlignment = Alignment.Center,
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = colors.secondaryContainer.copy(alpha = 0.7f),
+                    contentColor = colors.onSecondaryContainer,
+                    modifier = Modifier.size(32.dp),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_swap),
+                            contentDescription = "Заменить товар (${alternativesCount} ${variantWord(alternativesCount)})",
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+            }
+        } else {
+            Spacer(Modifier.width(36.dp))
+        }
+        Spacer(Modifier.width(2.dp))
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -286,7 +334,7 @@ private fun CartLineRow(
                 style = MaterialTheme.typography.titleSmall,
                 textDecoration = if (checked) TextDecoration.LineThrough else null,
                 color = if (checked) colors.onSurfaceVariant else colors.onSurface,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(2.dp))
@@ -403,6 +451,139 @@ private fun PantryUsedCard(pantryUsed: List<String>, vm: AppViewModel) {
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,
         )
+    }
+}
+
+private fun variantWord(n: Int): String = when {
+    n % 10 == 1 && n % 100 != 11 -> "вариант"
+    n % 10 in 2..4 && n % 100 !in 12..14 -> "варианта"
+    else -> "вариантов"
+}
+
+@Composable
+private fun ReplaceProductDialog(vm: AppViewModel, ingredientId: String, onDismiss: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val ingredient = vm.ingredient(ingredientId)
+    val options = vm.catalogData.optionsFor(ingredientId)
+    val current = vm.catalogData.productByIngredient[ingredientId]
+    val defaultOption = options.firstOrNull()
+    val isCustomChoice = current != null && defaultOption != null && current.productId != defaultOption.productId
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = colors.surfaceContainerLowest,
+        shape = RoundedCornerShape(28.dp),
+        title = {
+            Column {
+                Text("Заменить товар", style = MaterialTheme.typography.titleLarge)
+                if (ingredient != null) {
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        "${ingredient.emoji} ${ingredient.name} · ${options.size} ${variantWord(options.size)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 470.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                options.forEachIndexed { index, product ->
+                    val selected = current != null && product.productId == current.productId
+                    ProductOptionRow(
+                        product = product,
+                        selected = selected,
+                        isDefault = index == 0,
+                        onClick = {
+                            vm.chooseProduct(ingredientId, product.productId)
+                            onDismiss()
+                        },
+                    )
+                    if (index != options.lastIndex) {
+                        HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.5f))
+                    }
+                }
+                if (isCustomChoice) {
+                    Spacer(Modifier.height(6.dp))
+                    TextButton(
+                        onClick = {
+                            vm.resetProductChoice(ingredientId)
+                            onDismiss()
+                        },
+                    ) {
+                        Text("Вернуть лучший вариант", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Закрыть") }
+        },
+    )
+}
+
+@Composable
+private fun ProductOptionRow(product: Product, selected: Boolean, isDefault: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val oldPrice = product.oldPrice
+    val hasPromo = oldPrice != null && oldPrice > product.price && product.discountPercent > 0
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 4.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(22.dp)
+                .clip(CircleShape)
+                .border(2.dp, if (selected) colors.primary else colors.outline, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (selected) {
+                Box(Modifier.size(10.dp).clip(CircleShape).background(colors.primary))
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = product.title,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (selected) colors.primary else colors.onSurface,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            val details = buildString {
+                append(Fmt.quantity(product.packSize, product.unit))
+                if (hasPromo) append(" · −${product.discountPercent}%")
+                if (isDefault) append(" · лучший выбор")
+            }
+            Text(details, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+        Spacer(Modifier.width(8.dp))
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                Fmt.money(product.price),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = if (selected) colors.primary else colors.onSurface,
+            )
+            if (hasPromo && oldPrice != null) {
+                Text(
+                    Fmt.money(oldPrice),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.onSurfaceVariant,
+                    textDecoration = TextDecoration.LineThrough,
+                )
+            }
+        }
     }
 }
 

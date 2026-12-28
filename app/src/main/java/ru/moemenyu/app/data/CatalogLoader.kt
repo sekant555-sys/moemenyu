@@ -12,6 +12,7 @@ object CatalogLoader {
         productsJson: String,
         recipesJson: String,
         metaJson: String? = null,
+        alternativesJson: String? = null,
     ): Catalog {
         val departments = JSONArray(departmentsJson).objects().map {
             Department(
@@ -34,19 +35,8 @@ object CatalogLoader {
                 staple = it.optBoolean("staple", false),
             )
         }
-        val products = JSONArray(productsJson).objects().map {
-            Product(
-                ingredientId = it.getString("ingredientId"),
-                title = it.getString("title"),
-                packSize = it.getDouble("packSize"),
-                packLabel = it.getString("packLabel"),
-                unit = it.getString("unit"),
-                price = it.getDouble("price"),
-                oldPrice = if (it.isNull("oldPrice")) null else it.getDouble("oldPrice"),
-                discountPercent = it.optInt("discountPercent", 0),
-                url = it.optString("url", ""),
-            )
-        }
+        val products = JSONArray(productsJson).objects().map { parseProduct(it) }
+        val alternatives = parseAlternatives(alternativesJson)
         val meta = metaJson?.takeIf { it.isNotBlank() }?.let { text ->
             runCatching {
                 val o = JSONObject(text)
@@ -56,6 +46,7 @@ object CatalogLoader {
                     source = o.optString("source", "magnit.ru"),
                     fetchedAt = o.optLong("fetchedAt", 0L),
                     productsCount = o.optInt("productsCount", 0),
+                    alternativesCount = o.optInt("alternativesCount", 0),
                     totalCount = o.optInt("totalCount", products.size),
                     live = false,
                 )
@@ -95,13 +86,42 @@ object CatalogLoader {
             products = products,
             recipes = recipes,
             meta = meta,
+            alternatives = alternatives,
         )
         // Recipe costs are always derived from the current products (never trusted from JSON).
         return catalog.copy(recipes = catalog.recipes.map { it.copy(costPerServing = catalog.indicativeCost(it)) })
     }
+
+    fun parseProduct(o: JSONObject): Product = Product(
+        ingredientId = o.getString("ingredientId"),
+        productId = o.optString("productId", ""),
+        title = o.getString("title"),
+        packSize = o.getDouble("packSize"),
+        packLabel = o.optString("packLabel", ""),
+        unit = o.getString("unit"),
+        price = o.getDouble("price"),
+        oldPrice = if (o.isNull("oldPrice")) null else o.getDouble("oldPrice"),
+        discountPercent = o.optInt("discountPercent", 0),
+        url = o.optString("url", ""),
+    )
+
+    /** Parses product_alternatives.json: { ingredientId: [product, product, ...] } with the default first. */
+    fun parseAlternatives(json: String?): Map<String, List<Product>> {
+        if (json.isNullOrBlank()) return emptyMap()
+        return runCatching {
+            val root = JSONObject(json)
+            val result = LinkedHashMap<String, List<Product>>()
+            for (id in root.keys()) {
+                val arr = root.optJSONArray(id) ?: continue
+                val list = arr.objects().map { parseProduct(it) }
+                if (list.isNotEmpty()) result[id] = list
+            }
+            result
+        }.getOrDefault(emptyMap())
+    }
 }
 
-/** Loads «Магнит» matching rules (ingredient -> queries/require/forbid/targetPack) from assets JSON. */
+/** Loads «Магнит» matching rules (ingredient -> queries/require/forbid/targetPack/alternatives) from assets JSON. */
 object MagnetRulesLoader {
     fun parse(json: String): Map<String, RuleMatcher.Rule> {
         val root = JSONObject(json)
@@ -111,6 +131,9 @@ object MagnetRulesLoader {
             val o = ingredients.optJSONObject(id) ?: continue
             result[id] = RuleMatcher.Rule(
                 queries = o.optJSONArray("queries").strings(),
+                altQueries = o.optJSONArray("altQueries").strings(),
+                altLimit = o.optInt("altLimit", 24).coerceIn(1, 40),
+                maxAlternatives = o.optInt("maxAlternatives", 12).coerceIn(2, 24),
                 requireGroups = o.optJSONArray("require").groups(),
                 forbid = o.optJSONArray("forbid").strings(),
                 targetPack = o.optDouble("targetPack", 0.0).takeIf { v -> !v.isNaN() && v > 0.0 },
@@ -120,6 +143,13 @@ object MagnetRulesLoader {
         }
         return result
     }
+}
+
+private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
+
+private fun JSONObject.stringList(key: String): List<String> {
+    val arr = optJSONArray(key) ?: return emptyList()
+    return (0 until arr.length()).map { arr.getString(it) }
 }
 
 private fun JSONArray?.strings(): List<String> {
@@ -132,11 +162,4 @@ private fun JSONArray?.groups(): List<List<String>> {
     return (0 until length()).mapNotNull { i ->
         optJSONArray(i)?.strings()?.takeIf { it.isNotEmpty() }
     }
-}
-
-private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
-
-private fun JSONObject.stringList(key: String): List<String> {
-    val arr = optJSONArray(key) ?: return emptyList()
-    return (0 until arr.length()).map { arr.getString(it) }
 }

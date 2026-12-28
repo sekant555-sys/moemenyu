@@ -25,6 +25,7 @@ data class PickedProduct(
     val price: Double,
     val oldPrice: Double?,
     val discountPercent: Int,
+    val productId: String = "",
     val url: String = "",
 )
 
@@ -36,6 +37,10 @@ object RuleMatcher {
 
     data class Rule(
         val queries: List<String>,
+        /** Broad queries used only to collect alternatives (e.g. "молоко" for milk). */
+        val altQueries: List<String> = emptyList(),
+        val altLimit: Int = 24,
+        val maxAlternatives: Int = 12,
         val requireGroups: List<List<String>> = emptyList(),
         val forbid: List<String> = emptyList(),
         val targetPack: Double? = null,
@@ -131,6 +136,7 @@ object RuleMatcher {
             price = price,
             oldPrice = oldPrice,
             discountPercent = discount,
+            productId = item.id.trim(),
             url = productPageUrl(item),
         )
     }
@@ -139,8 +145,20 @@ object RuleMatcher {
      * Chooses the cheapest product among candidates whose pack size is comparable
      * (within ~22%) to the closest matching pack. Mirrors tools/fetch_magnit.py.
      */
-    fun pickOffer(ingredient: Ingredient, rule: Rule, items: List<MagnitItem>): PickedProduct? {
-        if (items.isEmpty()) return null
+    fun pickOffer(ingredient: Ingredient, rule: Rule, items: List<MagnitItem>): PickedProduct? =
+        pickOffers(ingredient, rule, items, 1).firstOrNull()
+
+    /**
+     * Returns the default product first (same choice as [pickOffer]), followed by all other
+     * matching products sorted by pack closeness and price (up to [limit]).
+     */
+    fun pickOffers(
+        ingredient: Ingredient,
+        rule: Rule,
+        items: List<MagnitItem>,
+        limit: Int = rule.maxAlternatives,
+    ): List<PickedProduct> {
+        if (items.isEmpty()) return emptyList()
         val target = rule.targetPack ?: 1000.0
         data class Candidate(val offer: PickedProduct, val dist: Double, val order: Int)
         val candidates = ArrayList<Candidate>(items.size)
@@ -148,16 +166,45 @@ object RuleMatcher {
             val offer = offerFromItem(ingredient, rule, item) ?: return@forEachIndexed
             candidates.add(Candidate(offer, abs(ln(offer.packSize / target)), index))
         }
-        if (candidates.isEmpty()) return null
+        if (candidates.isEmpty()) return emptyList()
         val bestDist = candidates.minOf { it.dist }
-        return candidates
+        val default = candidates
             .filter { it.dist <= bestDist + 0.2 + 1e-9 }
             .sortedWith(compareBy<Candidate> { it.offer.price }.thenBy { it.order })
-            .first().offer
+            .first()
+        val rest = candidates
+            .filter { it !== default }
+            .sortedWith(compareBy<Candidate> { it.dist }.thenBy { it.offer.price }.thenBy { it.order })
+        return (listOf(default) + rest).take(limit.coerceAtLeast(1)).map { it.offer }
+    }
+
+    private fun offerKey(offer: PickedProduct): String =
+        offer.productId.ifBlank { offer.title + "|" + offer.price }
+
+    /**
+     * Combines offers collected from the main query and the broad alternatives queries:
+     * keeps [default] first and sorts all other unique offers by pack closeness and price.
+     * Mirrors the ordering in tools/fetch_magnit.py.
+     */
+    fun orderOffers(
+        rule: Rule,
+        offers: List<PickedProduct>,
+        default: PickedProduct,
+        limit: Int = rule.maxAlternatives,
+    ): List<PickedProduct> {
+        val target = rule.targetPack ?: 1000.0
+        val unique = LinkedHashMap<String, PickedProduct>()
+        unique[offerKey(default)] = default
+        for (offer in offers) unique.putIfAbsent(offerKey(offer), offer)
+        val rest = unique.values
+            .filter { it !== default }
+            .sortedWith(compareBy<PickedProduct> { abs(ln(it.packSize / target)) }.thenBy { it.price })
+        return (listOf(default) + rest).take(limit.coerceAtLeast(1))
     }
 
     fun toProduct(ingredient: Ingredient, offer: PickedProduct): Product = Product(
         ingredientId = ingredient.id,
+        productId = offer.productId,
         title = offer.title,
         packSize = offer.packSize,
         packLabel = offer.packLabel,

@@ -36,9 +36,10 @@ class CatalogAndEngineTest {
                 .first { it.isDirectory }
             fun text(name: String) = File(dir, name).readText(Charsets.UTF_8)
             val meta = File(dir, "magnet_meta.json").takeIf { it.exists() }?.readText(Charsets.UTF_8)
+            val alternatives = File(dir, "product_alternatives.json").takeIf { it.exists() }?.readText(Charsets.UTF_8)
             return CatalogLoader.parse(
                 text("departments.json"), text("ingredients.json"),
-                text("products.json"), text("recipes.json"), meta,
+                text("products.json"), text("recipes.json"), meta, alternatives,
             )
         }
     }
@@ -443,7 +444,11 @@ class CatalogAndEngineTest {
             PlannedSlot(0, MealTypes.DINNER, "chicken_plov", 4.0),
             PlannedSlot(1, MealTypes.DINNER, "chicken_plov", 4.0, leftoverOfDay = 0),
         ))
-        val state = PersistedState(profile, plan, setOf("a", "b"), setOf("eggs"), skippedUpdateVersion = "1.2")
+        val state = PersistedState(
+            profile, plan, setOf("a", "b"), setOf("eggs"),
+            skippedUpdateVersion = "1.2",
+            productChoices = mapOf("milk" to "1000117012", "cheese" to "1000550859"),
+        )
         val json = UserStateCodec.encode(state)
         val restored = UserStateCodec.decode(json)!!
         assertEquals(profile, restored.profile)
@@ -451,12 +456,14 @@ class CatalogAndEngineTest {
         assertEquals(state.favorites, restored.favorites)
         assertEquals(state.checked, restored.checked)
         assertEquals("1.2", restored.skippedUpdateVersion)
+        assertEquals(mapOf("milk" to "1000117012", "cheese" to "1000550859"), restored.productChoices)
         assertTrue(restored.onboarded)
         // defaults for states saved by older versions / without optional fields
         val legacy = UserStateCodec.decode("""{"profile":{"adults":1,"kids":0,"mealsPerDay":2,"budget":5000,"appliances":["stove"],"diet":"any","allergens":[],"dislikes":[],"pantry":[],"stock":{},"favorFavorites":true},"favorites":[],"checked":[]}""")!!
         assertEquals(true, legacy.profile!!.checkUpdates)
         assertEquals(true, legacy.profile!!.autoRefreshPrices)
         assertNull(legacy.skippedUpdateVersion)
+        assertTrue("legacy state has no product choices", legacy.productChoices.isEmpty())
 
         val empty = UserStateCodec.decode(UserStateCodec.encode(PersistedState()))!!
         assertEquals(PersistedState(), empty)

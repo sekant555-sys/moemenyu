@@ -1,6 +1,7 @@
 [
  {
   "ingredientId": "milk",
+  "productId": "1000117012",
   "title": "Молоко Агрокомплекс пастеризованное 3.2% 900мл",
   "packSize": 900.0,
   "packLabel": "упаковка 900 мл",
@@ -12,6 +13,7 @@
  },
  {
   "ingredientId": "kefir",
+  "productId": "1000109162",
   "title": "Кефир Агрокомплекс 2.5% 900мл",
   "packSize": 900.0,
   "packLabel": "упаковка 900 мл",
@@ -23,17 +25,19 @@
  },
  {
   "ingredientId": "sour_cream",
-  "title": "Сметана Платье в Горошек 15% 300г",
+  "productId": "8000041321",
+  "title": "Сметана Платье в горошек термостатная 10% 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 мл",
   "unit": "ml",
-  "price": 79.99,
-  "oldPrice": 105.99,
-  "discountPercent": 24,
-  "url": "https://magnit.ru/product/8000099169-plate_v_goroshek_smetana_15_300g_pl_st"
+  "price": 74.99,
+  "oldPrice": null,
+  "discountPercent": 0,
+  "url": "https://magnit.ru/product/8000041321-plate_v_goroshek_smetana_termostatnaya_10_300g_pl_st"
  },
  {
   "ingredientId": "cottage_cheese",
+  "productId": "1000550859",
   "title": "Творог Савушкин 101 зерно + сливки 5% 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 г",
@@ -45,6 +49,7 @@
  },
  {
   "ingredientId": "cheese",
+  "productId": "1000531310",
   "title": "Сыр Николаевские сыроварни Российский 50% 180г",
   "packSize": 180.0,
   "packLabel": "упаковка 180 г",
@@ -56,6 +61,7 @@
  },
  {
   "ingredientId": "butter",
+  "productId": "1855599922",
   "title": "Масло сливочное Магнит Традиционное 82.5% 180г",
   "packSize": 180.0,
   "packLabel": "упаковка 180 г",
@@ -67,6 +73,7 @@
  },
  {
   "ingredientId": "yogurt",
+  "productId": "1000442317",
   "title": "Йогурт термостатный Коровка из Кореновки 4% 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 г",
@@ -78,6 +85,7 @@
  },
  {
   "ingredientId": "eggs",
+  "productId": "1000567215",
   "title": "Яйцо куриное Тульская С1 10шт",
   "packSize": 10.0,
   "packLabel": "10 шт",
@@ -89,6 +97,7 @@
  },
  {
   "ingredientId": "chicken_fillet",
+  "productId": "1000233462",
   "title": "Филе цыпленка-бройлера",
   "packSize": 1000.0,
   "packLabel": "весовой, 1кг",
@@ -100,6 +109,7 @@
  },
  {
   "ingredientId": "chicken_thigh",
+  "productId": "1000233458",
   "title": "Бедро c хребтом цыпленка-бройлера",
   "packSize": 950.0,
   "packLabel": "весовой, 950г",
@@ -111,6 +121,7 @@
  },
  {
   "ingredientId": "chicken_mince",
+  "productId": "1000448559",
   "title": "Фарш куриный Агрокомплекс 500г",
   "packSize": 500.0,
   "packLabel": "упаковка 500 г",
@@ -122,6 +133,7 @@
  },
  {
   "ingredientId": "minced_meat",
+  "productId": "8000069544",
   "title": "Фарш Домашний свино-говяжий Агроэко 600г",
   "packSize": 600.0,
   "packLabel": "упаковка 600 г",
@@ -133,6 +145,7 @@
  },
  {
   "ingredientId": "pork_neck",
+  "productId": "1000558450",
   "title": "Стейк из свиной шеи в маринаде",
   "packSize": 500.0,
   "packLabel": "весовой, 500г",
@@ -144,6 +157,7 @@
  },
  {
   "ingredientId": "beef_pulp",
+  "productId": "1149990002",
   "title": "Говядина лопаточная часть на кости крупнокусковая",
   "packSize": 1000.0,
   "packLabel": "весовой, 1кг",
@@ -155,6 +169,7 @@
  },
  {
   "ingredientId": "turkey_fillet",
+  "productId": "1000261026",
   "title": "Филе грудки индейки Индилайт 500г",
   "packSize": 500.0,
   "packLabel": "упаковка 500 г",
@@ -166,6 +181,7 @@
  },
  {
   "ingredientId": "sausages",
+  "productId": "8000168114",
   "title": "Сосиски Молочные Gutmann 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -177,6 +193,7 @@
  },
  {
   "ingredientId": "ham",
+  "productId": "3103540015",
   "title": "Ветчина Империя вкуса из индейки 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -188,6 +205,7 @@
  },
  {
   "ingredientId": "broth_homemade",
+  "productId": "1000498400",
   "title": "Бульон куриный Роллтон Домашний 90г",
   "packSize": 1000.0,
   "packLabel": "порошок 200 г (≈1 л бульона)",
@@ -199,6 +217,7 @@
  },
  {
   "ingredientId": "cutlets_homemade",
+  "productId": "1000484783",
   "title": "Котлеты Мираторг Домашние 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 г",
@@ -210,6 +229,7 @@
  },
  {
   "ingredientId": "pollock",
+  "productId": "1000360018",
   "title": "Минтай Доброфлот филе без кожи без костей 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -221,6 +241,7 @@
  },
  {
   "ingredientId": "cod",
+  "productId": "1000371918",
   "title": "Треска Borealis филе без кожи без кости 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 г",
@@ -232,6 +253,7 @@
  },
  {
   "ingredientId": "pink_salmon",
+  "productId": "1000239564",
   "title": "Кижуч стейк свежемороженый 500г",
   "packSize": 500.0,
   "packLabel": "упаковка 500 г",
@@ -243,6 +265,7 @@
  },
  {
   "ingredientId": "canned_tuna",
+  "productId": "8000020972",
   "title": "Тунец филе в собственном соку Северная Гавань 185г",
   "packSize": 185.0,
   "packLabel": "упаковка 185 г",
@@ -254,6 +277,7 @@
  },
  {
   "ingredientId": "shrimp",
+  "productId": "1000314676",
   "title": "Креветки очищенные Vici 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 г",
@@ -265,6 +289,7 @@
  },
  {
   "ingredientId": "potato",
+  "productId": "9072651210",
   "title": "Картофель",
   "packSize": 2000.0,
   "packLabel": "весовой, 2кг",
@@ -276,6 +301,7 @@
  },
  {
   "ingredientId": "onion",
+  "productId": "9072651204",
   "title": "Лук репчатый",
   "packSize": 700.0,
   "packLabel": "весовой, 700г",
@@ -287,6 +313,7 @@
  },
  {
   "ingredientId": "carrot",
+  "productId": "1445100176",
   "title": "Морковь мытая 1кг",
   "packSize": 1000.0,
   "packLabel": "упаковка 1 кг",
@@ -298,6 +325,7 @@
  },
  {
   "ingredientId": "cabbage",
+  "productId": "9072651205",
   "title": "Капуста белокочанная",
   "packSize": 3000.0,
   "packLabel": "весовой, 3кг",
@@ -309,6 +337,7 @@
  },
  {
   "ingredientId": "beetroot",
+  "productId": "3412070011",
   "title": "Свекла",
   "packSize": 600.0,
   "packLabel": "весовой, 600г",
@@ -320,6 +349,7 @@
  },
  {
   "ingredientId": "tomato",
+  "productId": "3412070012",
   "title": "Томаты",
   "packSize": 500.0,
   "packLabel": "весовой, 500г",
@@ -331,6 +361,7 @@
  },
  {
   "ingredientId": "cucumber",
+  "productId": "3412110001",
   "title": "Огурцы среднеплодные",
   "packSize": 500.0,
   "packLabel": "весовой, 500г",
@@ -342,6 +373,7 @@
  },
  {
   "ingredientId": "bell_pepper",
+  "productId": "1444282022",
   "title": "Перец сладкий оранжевый",
   "packSize": 300.0,
   "packLabel": "весовой, 300г",
@@ -353,6 +385,7 @@
  },
  {
   "ingredientId": "zucchini",
+  "productId": "3412080003",
   "title": "Кабачки",
   "packSize": 700.0,
   "packLabel": "весовой, 700г",
@@ -364,17 +397,19 @@
  },
  {
   "ingredientId": "eggplant",
-  "title": "Баклажаны 600г",
-  "packSize": 600.0,
-  "packLabel": "упаковка 600 г",
+  "productId": "8000013053",
+  "title": "Брускетта баклажан гриль Бондюэль 220г",
+  "packSize": 220.0,
+  "packLabel": "упаковка 220 г",
   "unit": "g",
-  "price": 289.99,
-  "oldPrice": null,
-  "discountPercent": 0,
-  "url": "https://magnit.ru/product/8000096252-baklazhany_fasovannye_600g"
+  "price": 179.99,
+  "oldPrice": 259.99,
+  "discountPercent": 30,
+  "url": "https://magnit.ru/product/8000013053-brusketta_bonduelle_baklazhan_gril_250ml_st_b"
  },
  {
   "ingredientId": "broccoli",
+  "productId": "1445100011",
   "title": "Капуста брокколи",
   "packSize": 700.0,
   "packLabel": "весовой, 700г",
@@ -386,6 +421,7 @@
  },
  {
   "ingredientId": "pumpkin",
+  "productId": "9072651208",
   "title": "Тыква Баттернат",
   "packSize": 2300.0,
   "packLabel": "весовой, 2.30кг",
@@ -397,17 +433,19 @@
  },
  {
   "ingredientId": "mushrooms",
-  "title": "Шампиньоны М Свежесть",
+  "productId": "9019013117",
+  "title": "Шампиньоны М Свежесть 400г",
   "packSize": 400.0,
-  "packLabel": "весовой, 400г",
+  "packLabel": "упаковка 400 г",
   "unit": "g",
-  "price": 123.96,
+  "price": 219.99,
   "oldPrice": null,
   "discountPercent": 0,
-  "url": "https://magnit.ru/product/3024150001-griby_shampinony_1kg"
+  "url": "https://magnit.ru/product/9019013117-griby_shampinony_400g"
  },
  {
   "ingredientId": "garlic",
+  "productId": "3412060011",
   "title": "Чеснок",
   "packSize": 100.0,
   "packLabel": "весовой, 100г",
@@ -419,6 +457,7 @@
  },
  {
   "ingredientId": "greens",
+  "productId": "8000017554",
   "title": "Укроп и петрушка М Свежесть 70г",
   "packSize": 70.0,
   "packLabel": "упаковка 70 г",
@@ -430,6 +469,7 @@
  },
  {
   "ingredientId": "avocado",
+  "productId": "8000076251",
   "title": "Авокадо Хасс 1шт",
   "packSize": 1.0,
   "packLabel": "1 шт",
@@ -441,6 +481,7 @@
  },
  {
   "ingredientId": "banana",
+  "productId": "9072651501",
   "title": "Бананы",
   "packSize": 1000.0,
   "packLabel": "весовой, 1кг",
@@ -452,6 +493,7 @@
  },
  {
   "ingredientId": "apple",
+  "productId": "1444500129",
   "title": "Яблоки фасованные",
   "packSize": 1000.0,
   "packLabel": "весовой, 1кг",
@@ -463,6 +505,7 @@
  },
  {
   "ingredientId": "rice",
+  "productId": "3152910003",
   "title": "Рис Круглый Фасованный 800г",
   "packSize": 800.0,
   "packLabel": "упаковка 800 г",
@@ -474,6 +517,7 @@
  },
  {
   "ingredientId": "buckwheat",
+  "productId": "1000303406",
   "title": "Крупа гречневая ядрица Семейные секреты/Магнит 800г в ассортименте",
   "packSize": 800.0,
   "packLabel": "упаковка 800 г",
@@ -485,6 +529,7 @@
  },
  {
   "ingredientId": "oatmeal",
+  "productId": "2199900177",
   "title": "Хлопья Геркулес овсяные Семейные Секреты 500г",
   "packSize": 500.0,
   "packLabel": "упаковка 500 г",
@@ -496,6 +541,7 @@
  },
  {
   "ingredientId": "pearl_barley",
+  "productId": "3139480002",
   "title": "Крупа Перловая 800г",
   "packSize": 800.0,
   "packLabel": "упаковка 800 г",
@@ -507,6 +553,7 @@
  },
  {
   "ingredientId": "pasta",
+  "productId": "1000167072",
   "title": "Макароны Моя цена Рожки 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -518,6 +565,7 @@
  },
  {
   "ingredientId": "flour",
+  "productId": "1042229921",
   "title": "Мука Пшеничная 2кг в ассортименте",
   "packSize": 2000.0,
   "packLabel": "упаковка 2 кг",
@@ -529,6 +577,7 @@
  },
  {
   "ingredientId": "sugar",
+  "productId": "8000095591",
   "title": "Сахар-песок Русский Сахар 1кг",
   "packSize": 1000.0,
   "packLabel": "упаковка 1 кг",
@@ -540,6 +589,7 @@
  },
  {
   "ingredientId": "salt",
+  "productId": "3367460002",
   "title": "Соль поваренная пищевая 1кг в ассортименте",
   "packSize": 1000.0,
   "packLabel": "упаковка 1 кг",
@@ -551,6 +601,7 @@
  },
  {
   "ingredientId": "black_pepper",
+  "productId": "1570400017",
   "title": "Перец Восточный гость черный молотый 50г",
   "packSize": 50.0,
   "packLabel": "упаковка 50 г",
@@ -562,6 +613,7 @@
  },
  {
   "ingredientId": "veg_oil",
+  "productId": "1000029331",
   "title": "Масло подсолнечное 900мл",
   "packSize": 900.0,
   "packLabel": "упаковка 900 мл",
@@ -573,6 +625,7 @@
  },
  {
   "ingredientId": "tomato_paste",
+  "productId": "8000051888",
   "title": "Томатная паста Ящик астраханских помидоров 370г",
   "packSize": 370.0,
   "packLabel": "упаковка 370 г",
@@ -584,6 +637,7 @@
  },
  {
   "ingredientId": "canned_tomatoes",
+  "productId": "8000062416",
   "title": "Томаты в собственном соку очищенные резанные Кубаночка 350г",
   "packSize": 350.0,
   "packLabel": "упаковка 350 г",
@@ -595,6 +649,7 @@
  },
  {
   "ingredientId": "soy_sauce",
+  "productId": "1000138864",
   "title": "Соевый соус Bao Son Классический 220мл",
   "packSize": 220.0,
   "packLabel": "упаковка 220 мл",
@@ -606,17 +661,19 @@
  },
  {
   "ingredientId": "mayonnaise",
-  "title": "Майонез Агрокомплекс Провансаль 67% 450мл",
-  "packSize": 450.0,
-  "packLabel": "упаковка 450 г",
+  "productId": "8000144366",
+  "title": "Майонез Провансаль Кубаночка 67% 400г",
+  "packSize": 400.0,
+  "packLabel": "упаковка 400 г",
   "unit": "g",
   "price": 99.99,
-  "oldPrice": 149.99,
-  "discountPercent": 33,
-  "url": "https://magnit.ru/product/1000566002-mayonez_provansal_67_450ml_pl_ved"
+  "oldPrice": null,
+  "discountPercent": 0,
+  "url": "https://magnit.ru/product/8000144366-kubanochka_mayonez_provansal_67_400g"
  },
  {
   "ingredientId": "honey",
+  "productId": "1000562587",
   "title": "Мёд Иванова Пасека натуральный цветочный 500г",
   "packSize": 500.0,
   "packLabel": "упаковка 500 г",
@@ -628,6 +685,7 @@
  },
  {
   "ingredientId": "walnuts",
+  "productId": "1000484953",
   "title": "Орехи грецкие очищенные",
   "packSize": 200.0,
   "packLabel": "весовой, 200г",
@@ -639,6 +697,7 @@
  },
  {
   "ingredientId": "olives",
+  "productId": "1000214727",
   "title": "Оливки без косточки Lorado 280г",
   "packSize": 280.0,
   "packLabel": "упаковка 280 г",
@@ -650,6 +709,7 @@
  },
  {
   "ingredientId": "corn_canned",
+  "productId": "1000293552",
   "title": "Кукуруза Моя цена Сахарная 340г",
   "packSize": 340.0,
   "packLabel": "упаковка 340 г",
@@ -661,6 +721,7 @@
  },
  {
   "ingredientId": "beans_canned",
+  "productId": "1000189502",
   "title": "Фасоль Моя цена красная натуральная 360г",
   "packSize": 360.0,
   "packLabel": "упаковка 360 г",
@@ -672,6 +733,7 @@
  },
  {
   "ingredientId": "lentils",
+  "productId": "1000292790",
   "title": "Чечевица Green Ray 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -683,6 +745,7 @@
  },
  {
   "ingredientId": "chickpeas",
+  "productId": "8000013399",
   "title": "Нут Green Ribbon 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -694,6 +757,7 @@
  },
  {
   "ingredientId": "jam_homemade",
+  "productId": "1000559780",
   "title": "Варенье черносмородиновое 330г",
   "packSize": 330.0,
   "packLabel": "упаковка 330 г",
@@ -705,6 +769,7 @@
  },
  {
   "ingredientId": "pickles_homemade",
+  "productId": "1000530496",
   "title": "Огурцы соленые 1кг",
   "packSize": 1000.0,
   "packLabel": "упаковка 1 кг",
@@ -716,6 +781,7 @@
  },
  {
   "ingredientId": "sauerkraut_homemade",
+  "productId": "1000297780",
   "title": "Капуста квашеная с хреном 500г",
   "packSize": 500.0,
   "packLabel": "упаковка 500 г",
@@ -727,14 +793,15 @@
  },
  {
   "ingredientId": "tomato_sauce_homemade",
-  "title": "Томатный соус Болоньезе Кубаночка 360г",
-  "packSize": 360.0,
-  "packLabel": "упаковка 360 г",
+  "productId": "8000011518",
+  "title": "Соус Магнит томатный Хреновина 350г",
+  "packSize": 350.0,
+  "packLabel": "упаковка 350 г",
   "unit": "g",
-  "price": 135.99,
-  "oldPrice": 159.99,
-  "discountPercent": 15,
-  "url": "https://magnit.ru/product/8000063162-kubanochka_sous_boloneze_tomat_360g_st_ban_grand_star"
+  "price": 112.99,
+  "oldPrice": 139.99,
+  "discountPercent": 19,
+  "url": "https://magnit.ru/product/8000011518-sous_tomatnyy_khrenovina_magnit_350g"
  },
  {
   "ingredientId": "water",
@@ -748,6 +815,7 @@
  },
  {
   "ingredientId": "bread_sliced",
+  "productId": "5553339948",
   "title": "Батон нарезной классический 350г",
   "packSize": 350.0,
   "packLabel": "упаковка 350 г",
@@ -759,6 +827,7 @@
  },
  {
   "ingredientId": "bread_borodinsky",
+  "productId": "1000076773",
   "title": "Хлеб Бородинский ржаной нарезанный 330г",
   "packSize": 330.0,
   "packLabel": "упаковка 330 г",
@@ -770,6 +839,7 @@
  },
  {
   "ingredientId": "lavash",
+  "productId": "1000317473",
   "title": "Лаваш тонкий Хлеб Продукт 320г",
   "packSize": 320.0,
   "packLabel": "упаковка 320 г",
@@ -781,6 +851,7 @@
  },
  {
   "ingredientId": "frozen_veg",
+  "productId": "1499900432",
   "title": "Смесь овощная 4 Сезона Мексиканская быстрозамороженная 400г",
   "packSize": 400.0,
   "packLabel": "упаковка 400 г",
@@ -792,6 +863,7 @@
  },
  {
   "ingredientId": "frozen_berries",
+  "productId": "1000543024",
   "title": "Клубника Green Ribbon быстрозамороженная 300г",
   "packSize": 300.0,
   "packLabel": "упаковка 300 г",

@@ -3,8 +3,10 @@ package ru.moemenyu.app
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import ru.moemenyu.app.data.Catalog
@@ -28,9 +30,10 @@ class MagnetDataTest {
             .first { it.isDirectory }
         private fun text(name: String) = File(dir, name).readText(Charsets.UTF_8)
         val catalog: Catalog by lazy {
+            val alternatives = File(dir, "product_alternatives.json").takeIf { it.exists() }?.readText(Charsets.UTF_8)
             CatalogLoader.parse(
                 text("departments.json"), text("ingredients.json"),
-                text("products.json"), text("recipes.json"), text("magnet_meta.json"),
+                text("products.json"), text("recipes.json"), text("magnet_meta.json"), alternatives,
             )
         }
         val rules: Map<String, RuleMatcher.Rule> by lazy { MagnetRulesLoader.parse(text("magnit_rules.json")) }
@@ -209,5 +212,168 @@ class MagnetDataTest {
             assertEquals(catalog.product(line.ingredientId).url, line.productUrl)
             assertTrue("product page link expected for ${line.ingredientId}", line.productUrl.startsWith("https://magnit.ru/product/"))
         }
+    }
+
+    @Test
+    fun snapshotContainsProductAlternativesForEveryIngredient() {
+        val meta = catalog.meta!!
+        val alternatives = catalog.alternatives
+        val productUrlPattern = Regex("^https://magnit\\.ru/product/\\d+(-[A-Za-z0-9_%.\\-]+)?$")
+        assertTrue("expected at least 60 ingredients with alternatives, got ${alternatives.size}", alternatives.size >= 60)
+        var total = 0
+        var withMultiple = 0
+        for (ingredient in catalog.ingredients) {
+            if (ingredient.staple) continue
+            val options = alternatives[ingredient.id]
+            assertNotNull("no alternatives for ${ingredient.id}", options)
+            assertTrue("${ingredient.id}: at least one option expected", options!!.isNotEmpty())
+            if (options.size >= 2) withMultiple++
+            total += options.size
+            val defaultProduct = catalog.product(ingredient.id)
+            assertEquals("${ingredient.id}: default product must be first", defaultProduct.productId, options[0].productId)
+            assertEquals("${ingredient.id}: default title must match products.json", defaultProduct.title, options[0].title)
+            assertEquals("${ingredient.id}: default price must match products.json", defaultProduct.price, options[0].price, 1e-9)
+            val ids = options.map { it.productId }.toSet()
+            assertEquals("${ingredient.id}: productId must be unique and non-blank", options.size, ids.size)
+            assertFalse("${ingredient.id}: blank productId", ids.contains(""))
+            for (option in options) {
+                assertEquals("${ingredient.id}: option ingredientId", ingredient.id, option.ingredientId)
+                assertEquals("${ingredient.id}: option unit", ingredient.unit, option.unit)
+                assertTrue("${ingredient.id}: option price must be positive", option.price > 0.0)
+                assertTrue("${ingredient.id}: option pack must be positive", option.packSize > 0.0)
+                assertTrue("${ingredient.id}: numeric magnit productId expected, got '${option.productId}'", option.productId.matches(Regex("\\d+")))
+                assertTrue("${ingredient.id}: option url '${option.url}'", productUrlPattern.matches(option.url))
+            }
+        }
+        assertEquals("meta.alternativesCount", total, meta.alternativesCount)
+        assertTrue("alternativesCount in meta must be positive", meta.alternativesCount > 0)
+        assertTrue("expected at least 30 ingredients with 2+ options, got $withMultiple", withMultiple >= 30)
+        assertTrue("expected at least 250 product variants, got $total", total >= 250)
+
+        val milk = alternatives["milk"]!!
+        assertTrue("milk should offer many drinking milk kinds, got ${milk.size}", milk.size >= 10)
+        val forbiddenMilk = listOf("сгущ", "сух", "кокос", "миндал", "овсян", "соев", "кефир", "йогурт", "сливк", "смесь", "какао")
+        for (option in milk) {
+            val name = option.title.lowercase()
+            assertTrue("milk: unexpected product '${option.title}'", name.contains("молоко") && forbiddenMilk.none { name.contains(it) })
+        }
+    }
+
+    @Test
+    fun pickOffersReturnsBestFirstAndAllAlternatives() {
+        val rule = RuleMatcher.Rule(
+            queries = listOf("молоко 3,2% 900мл"),
+            requireGroups = listOf(listOf("молоко")),
+            forbid = listOf("сгущ"),
+            targetPack = 900.0,
+            maxAlternatives = 12,
+        )
+        val items = listOf(
+            MagnitItem("Молоко 500мл", 5000, null, 0, false, null, null, id = "1"),
+            MagnitItem("Молоко 900мл", 8999, null, 0, false, null, null, id = "2"),
+            MagnitItem("Молоко 930мл", 10499, null, 0, false, null, null, id = "3"),
+            MagnitItem("Молоко 1л", 9500, null, 0, false, null, null, id = "4"),
+            MagnitItem("Молоко 1,4л", 14000, null, 0, false, null, null, id = "5"),
+            MagnitItem("Молоко сгущённое 900г", 6000, null, 0, false, null, null, id = "6"),
+            MagnitItem("Кефир 900мл", 7000, null, 0, false, null, null, id = "7"),
+        )
+        val offers = RuleMatcher.pickOffers(milkIngredient, rule, items)
+        assertEquals(5, offers.size)
+        assertEquals("Молоко 900мл", offers[0].title)
+        assertEquals(offers[0], RuleMatcher.pickOffer(milkIngredient, rule, items))
+        assertEquals("2", offers[0].productId)
+        // after the default, closest pack sizes come first: 900, 930, 1000, 1400, 500 мл
+        assertEquals(listOf("2", "3", "4", "5", "1"), offers.map { it.productId })
+        assertTrue(offers.all { it.productId != "6" && it.productId != "7" })
+
+        // limit is respected
+        assertEquals(2, RuleMatcher.pickOffers(milkIngredient, rule, items, limit = 2).size)
+        // empty input
+        assertTrue(RuleMatcher.pickOffers(milkIngredient, rule, emptyList()).isEmpty())
+    }
+
+    @Test
+    fun orderOffersCombinesQueriesWithDefaultFirst() {
+        val rule = RuleMatcher.Rule(
+            queries = listOf("молоко"), requireGroups = listOf(listOf("молоко")),
+            targetPack = 900.0, maxAlternatives = 4,
+        )
+        fun offer(id: String, title: String, pack: Double, price: Double) =
+            ru.moemenyu.app.data.PickedProduct(title, pack, "упаковка $pack мл", price, null, 0, id, "https://magnit.ru/product/$id")
+        val default = offer("1", "Молоко 900мл", 900.0, 89.99)
+        val collected = listOf(
+            offer("3", "Молоко 500мл", 500.0, 50.0),
+            default,
+            offer("2", "Молоко 1л", 1000.0, 95.0),
+            offer("4", "Молоко 930мл", 930.0, 104.99),
+            offer("5", "Молоко 1,4л", 1400.0, 140.0),
+            offer("1", "Молоко 900мл (дубль)", 900.0, 89.99),
+        )
+        val ordered = RuleMatcher.orderOffers(rule, collected, default, rule.maxAlternatives)
+        assertEquals(4, ordered.size)
+        // 930 мл, 1 л, 1.4 л — ближе всего к целевым 900 мл; 500 мл не помещается в лимит 4
+        assertEquals(listOf("1", "4", "2", "5"), ordered.map { it.productId })
+        assertEquals(default, ordered[0])
+    }
+
+    @Test
+    fun selectingAlternativeProductUpdatesCartAndRecipeCosts() {
+        val options = catalog.alternatives["milk"]!!
+        assertTrue("milk needs alternatives", options.size >= 2)
+        val current = catalog.product("milk")
+        val alternative = options.firstOrNull { it.productId != current.productId && it.price != current.price }
+            ?: options.first { it.productId != current.productId }
+        val updated = catalog.selectProduct("milk", alternative.productId)
+        assertEquals(alternative.productId, updated.product("milk").productId)
+        assertEquals(alternative.title, updated.product("milk").title)
+        assertEquals(alternative.url, updated.product("milk").url)
+        assertEquals(alternative.price, updated.product("milk").price, 1e-9)
+        assertEquals(options, updated.optionsFor("milk"))
+
+        // unknown product or ingredient does not change anything
+        assertSame(catalog, catalog.selectProduct("milk", "no-such-id"))
+        assertSame(catalog, catalog.selectProduct("no-such-ingredient", alternative.productId))
+
+        // recipe cost follows the new product
+        val recipeBefore = catalog.recipe("oatmeal_jam")
+        val recipeAfter = updated.recipe("oatmeal_jam")
+        assertEquals(updated.indicativeCost(recipeAfter), recipeAfter.costPerServing, 1e-9)
+        val milkAmount = recipeAfter.ingredients.first { it.ingredientId == "milk" }.amount
+        val expectedDelta = (alternative.price / alternative.packSize - current.price / current.packSize) * milkAmount / recipeAfter.servings
+        assertEquals(expectedDelta, recipeAfter.costPerServing - recipeBefore.costPerServing, 0.02)
+
+        // cart line, packs and totals follow the new product
+        val profile = Profile(adults = 2, kids = 1, mealsPerDay = 2, budget = 20000, autoRefreshPrices = false)
+        val plan = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.BREAKFAST, "oatmeal_jam", 1.0)))
+        val cartBefore = MenuGenerator(catalog).buildCart(profile, plan)
+        val cartAfter = MenuGenerator(updated).buildCart(profile, plan)
+        val lineBefore = cartBefore.lines.first { it.ingredientId == "milk" }
+        val lineAfter = cartAfter.lines.first { it.ingredientId == "milk" }
+        assertEquals(alternative.title, lineAfter.productTitle)
+        assertEquals(alternative.url, lineAfter.productUrl)
+        assertEquals(alternative.price, lineAfter.price, 1e-9)
+        assertEquals(lineBefore.needAmount, lineAfter.needAmount, 1e-9)
+        assertEquals(Math.ceil(lineAfter.needAmount / alternative.packSize - 1e-9).toInt().coerceAtLeast(1), lineAfter.packs)
+        assertEquals(roundMoney(lineAfter.packs * alternative.price), lineAfter.lineTotal, 0.01)
+        assertEquals(roundMoney(cartBefore.total - lineBefore.lineTotal + lineAfter.lineTotal), cartAfter.total, 0.02)
+        // the original catalog is untouched
+        assertEquals(current.productId, catalog.product("milk").productId)
+        assertNotEquals(alternative.productId, catalog.product("milk").productId)
+
+        // default option restores the best product
+        val restored = updated.selectProduct("milk", options[0].productId)
+        assertEquals(options[0].productId, restored.product("milk").productId)
+        assertEquals(catalog.product("milk").price, restored.product("milk").price, 1e-9)
+    }
+
+    @Test
+    fun legacyCatalogWithoutAlternativesStillWorks() {
+        val legacy = CatalogLoader.parse(
+            text("departments.json"), text("ingredients.json"),
+            text("products.json"), text("recipes.json"), text("magnet_meta.json"), null,
+        )
+        assertTrue(legacy.alternatives.isEmpty())
+        assertEquals(listOf(legacy.product("milk")), legacy.optionsFor("milk"))
+        assertSame(legacy, legacy.selectProduct("milk", "123"))
     }
 }

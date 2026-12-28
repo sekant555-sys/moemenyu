@@ -23,6 +23,8 @@ data class Ingredient(
 
 data class Product(
     val ingredientId: String,
+    /** Magnit product id (used to remember the user's product choice). */
+    val productId: String = "",
     val title: String,
     val packSize: Double,
     val packLabel: String,
@@ -41,6 +43,8 @@ data class MagnetMeta(
     val source: String = "magnit.ru",
     val fetchedAt: Long = 0L,
     val productsCount: Int = 0,
+    /** Total number of product variants across all ingredients. */
+    val alternativesCount: Int = 0,
     val totalCount: Int = 0,
     /** true when prices were loaded from the network (live snapshot) rather than bundled at build time. */
     val live: Boolean = false,
@@ -81,9 +85,12 @@ data class Recipe(
 data class Catalog(
     val departments: List<Department>,
     val ingredients: List<Ingredient>,
+    /** Currently selected product per ingredient (one per ingredient, including staples). */
     val products: List<Product>,
     val recipes: List<Recipe>,
     val meta: MagnetMeta? = null,
+    /** All matching products per ingredient (default first) for the «Заменить товар» dialog. */
+    val alternatives: Map<String, List<Product>> = emptyMap(),
 ) {
     val departmentById: Map<String, Department> = departments.associateBy { it.id }
     val ingredientById: Map<String, Ingredient> = ingredients.associateBy { it.id }
@@ -110,9 +117,32 @@ data class Catalog(
     }
 
     /** Returns a copy with new products and recipe costs recomputed from them. */
-    fun withProducts(newProducts: List<Product>, newMeta: MagnetMeta? = meta): Catalog {
-        val updated = copy(products = newProducts, meta = newMeta)
+    fun withProducts(
+        newProducts: List<Product>,
+        newMeta: MagnetMeta? = meta,
+        newAlternatives: Map<String, List<Product>> = alternatives,
+    ): Catalog {
+        val updated = copy(products = newProducts, meta = newMeta, alternatives = newAlternatives)
         return updated.copy(recipes = updated.recipes.map { it.copy(costPerServing = updated.indicativeCost(it)) })
+    }
+
+    /**
+     * Replaces the product of one ingredient with an alternative from [alternatives]
+     * and recalculates recipe costs. Returns the same catalog when nothing matches.
+     */
+    fun selectProduct(ingredientId: String, productId: String): Catalog {
+        val options = alternatives[ingredientId] ?: return this
+        val chosen = options.firstOrNull { it.productId == productId } ?: return this
+        val newProducts = products.map { if (it.ingredientId == ingredientId) chosen else it }
+        return withProducts(newProducts, meta, alternatives)
+    }
+
+    /** Products for the replace dialog: all options for the ingredient (at least the current product). */
+    fun optionsFor(ingredientId: String): List<Product> {
+        val options = alternatives[ingredientId]
+        if (!options.isNullOrEmpty()) return options
+        val current = productByIngredient[ingredientId]
+        return if (current != null) listOf(current) else emptyList()
     }
 }
 
@@ -259,6 +289,8 @@ data class PersistedState(
     val checked: Set<String> = emptySet(),
     /** Version the user chose to skip in the "update available" dialog. */
     val skippedUpdateVersion: String? = null,
+    /** User's product choices in the shopping list: ingredientId -> productId. */
+    val productChoices: Map<String, String> = emptyMap(),
 ) {
     val onboarded: Boolean get() = profile != null
 }

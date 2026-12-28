@@ -6,6 +6,7 @@ import org.junit.Test
 import ru.moemenyu.app.data.CatalogLoader
 import ru.moemenyu.app.data.MagnetRulesLoader
 import ru.moemenyu.app.data.MagnitClient
+import ru.moemenyu.app.data.PickedProduct
 import ru.moemenyu.app.data.Product
 import ru.moemenyu.app.data.RuleMatcher
 import java.io.File
@@ -27,6 +28,7 @@ class LiveMagnitIntegrationTest {
         val catalog = CatalogLoader.parse(
             text("departments.json"), text("ingredients.json"),
             text("products.json"), text("recipes.json"), text("magnet_meta.json"),
+            runCatching { text("product_alternatives.json") }.getOrNull(),
         )
         val rules = MagnetRulesLoader.parse(text("magnit_rules.json"))
         val client = MagnitClient()
@@ -34,28 +36,48 @@ class LiveMagnitIntegrationTest {
         assertTrue("store code must be numeric: ${client.storeCode}", client.storeCode.matches(Regex("\\d+")))
 
         val picked = LinkedHashMap<String, Product>()
+        val pickedAlternatives = LinkedHashMap<String, List<Product>>()
         val missing = ArrayList<String>()
         val targets = catalog.ingredients.filter { !it.staple }
         for (ingredient in targets) {
             val rule = rules[ingredient.id] ?: run { missing.add(ingredient.id); continue }
-            var product: Product? = null
+            var defaultOffer: PickedProduct? = null
+            val collected = ArrayList<PickedProduct>()
             for (query in rule.queries) {
                 val items = client.search(query)
-                val offer = RuleMatcher.pickOffer(ingredient, rule, items)
-                if (offer != null) {
-                    product = RuleMatcher.toProduct(ingredient, offer)
+                val offers = RuleMatcher.pickOffers(ingredient, rule, items, rule.altLimit)
+                if (offers.isNotEmpty()) {
+                    defaultOffer = offers.first()
+                    collected.addAll(offers)
                     break
                 }
             }
-            if (product != null) picked[ingredient.id] = product else missing.add(ingredient.id)
+            if (defaultOffer == null) {
+                missing.add(ingredient.id)
+                continue
+            }
+            for (query in rule.altQueries) {
+                val items = client.search(query, limit = rule.altLimit)
+                collected.addAll(RuleMatcher.pickOffers(ingredient, rule, items, rule.altLimit))
+            }
+            val ordered = RuleMatcher.orderOffers(rule, collected, defaultOffer, rule.maxAlternatives)
+            val products = ordered.map { RuleMatcher.toProduct(ingredient, it) }
+            picked[ingredient.id] = products.first()
+            pickedAlternatives[ingredient.id] = products
         }
-        println("LIVE magnit.ru: store=${client.storeCode} siteVersion=${client.siteVersion} picked=${picked.size}/${targets.size} missing=$missing")
+        val total = pickedAlternatives.values.sumOf { it.size }
+        val multi = pickedAlternatives.values.count { it.size >= 2 }
+        println("LIVE magnit.ru: store=${client.storeCode} siteVersion=${client.siteVersion} picked=${picked.size}/${targets.size} " +
+            "alternatives=$total multi=$multi milk=${pickedAlternatives["milk"]?.size} missing=$missing")
         picked.values.take(10).forEach { p ->
             println("  LIVE ${p.ingredientId}: ${p.title} — ${p.price} ₽ (${p.packSize} ${p.unit}, ${p.packLabel}) old=${p.oldPrice}")
         }
         assertTrue("at least 66 of 72 products expected, got ${picked.size}", picked.size >= 66)
         assertTrue("real promos expected", picked.values.count { it.oldPrice != null } >= 10)
         assertTrue("real prices must contain kopecks", picked.values.any { it.price % 1.0 != 0.0 })
+        assertTrue("alternatives expected for most ingredients, got $multi", multi >= 50)
+        assertTrue("at least 350 product variants expected, got $total", total >= 350)
+        assertTrue("milk should have many options, got ${pickedAlternatives["milk"]?.size}", (pickedAlternatives["milk"]?.size ?: 0) >= 10)
 
         val merged = catalog.products.map { picked[it.ingredientId] ?: it }
         val refreshed = catalog.withProducts(merged, catalog.meta?.copy(storeCode = client.storeCode))

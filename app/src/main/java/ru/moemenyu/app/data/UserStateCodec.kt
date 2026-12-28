@@ -48,6 +48,11 @@ object UserStateCodec {
         root.put("favorites", JSONArray(state.favorites.toList()))
         root.put("checked", JSONArray(state.checked.toList()))
         if (state.skippedUpdateVersion != null) root.put("skippedUpdate", state.skippedUpdateVersion)
+        if (state.productChoices.isNotEmpty()) {
+            val choices = JSONObject()
+            state.productChoices.forEach { (ingredientId, productId) -> choices.put(ingredientId, productId) }
+            root.put("productChoices", choices)
+        }
         return root.toString()
     }
 
@@ -100,6 +105,14 @@ object UserStateCodec {
                 skippedUpdateVersion = if (root.has("skippedUpdate") && !root.isNull("skippedUpdate")) {
                     root.optString("skippedUpdate", "").takeIf { it.isNotBlank() }
                 } else null,
+                productChoices = root.optJSONObject("productChoices")?.let { obj ->
+                    val map = LinkedHashMap<String, String>()
+                    for (key in obj.keys()) {
+                        val value = obj.optString(key, "")
+                        if (value.isNotBlank()) map[key] = value
+                    }
+                    map
+                } ?: emptyMap(),
             )
         }.getOrNull()
     }
