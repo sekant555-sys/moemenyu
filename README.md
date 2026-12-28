@@ -4,6 +4,7 @@ Android-приложение — аналог «Лёгкости» только 
 
 - **Репозиторий:** <https://github.com/sekant555-sys/moemenyu>
 - **Последний релиз и APK:** <https://github.com/sekant555-sys/moemenyu/releases/latest>
+- **Релиз 1.4.1 (починена Firebase Analytics):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.4.1>
 - **Релиз 1.4 (исправлен клик по товару + анонимная статистика):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.4>
 - **Релиз 1.3 (замена товара в списке покупок):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.3>
 - **Релиз 1.2 (клик по товару открывает magnit.ru в браузере):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.2>
@@ -16,7 +17,7 @@ Android-приложение — аналог «Лёгкости» только 
 |---|---|
 | Название | МоеМеню |
 | Пакет | `ru.moemenyu.app` |
-| Версия | 1.4 (versionCode 5) |
+| Версия | 1.4.1 (versionCode 6) |
 | minSdk / targetSdk | 26 (Android 8.0) / 37 |
 | Стек | Kotlin 2.2.10, Jetpack Compose (BOM 2025.12.00), Material 3, AGP 9.5.1, Gradle 9.6 |
 | Хранилище | `user_state.json` (профиль, план, избранное, отметки, пропущенное обновление, выбранные товары, настройка статистики), `magnit_prices.json` (последний живой снимок цен и вариантов товаров), каталог в `assets` |
@@ -77,7 +78,8 @@ Android-приложение — аналог «Лёгкости» только 
 - **Переключатель в профиле:** «Анонимная статистика». При попытке выключить показывается диалог «Отключить статистику?» с текстом «Отключая статистику, вы перестанете помогать нам делать приложение лучше.»; только после «Отключить» сбор прекращается (`setAnalyticsCollectionEnabled(false)`) и сохраняется в `user_state.json`. Включение обратно — без диалога.
 - **События:** `app_open` (холодный старт; `first_open`/`session_start`/`user_engagement` Firebase шлёт сам), `screen_view` (ручная разметка экранов Compose: `welcome`, `onboarding`, `menu`, `recipe`, `cart`, `budget`, `favorites`, `profile`, `stock`), `onboarding_completed` (`adults`, `kids`, `meals_per_day`, `budget`), `menu_generated` (`adults`, `kids`, `meals_per_day`, `within_budget`, `source`), `product_swapped` (`ingredient_id`, `variants_count`, `restored_default`), `price_refresh` (`trigger`, `success`, `products_count`, `variants_count`, `error_type`), `update_checked` (`trigger`, `success`, `update_available`).
 - **Без рекламного ID и персонализации:** разрешения `AD_ID`/`ACCESS_ADSERVICES_*` удалены из итогового манифеста, рекламная персонализация и автоматическая разметка экранов отключены; в событиях нет персональных данных, текстов рецептов, названий товаров и состава покупок.
-- **Сборка с конфигом и без:** `app/google-services.json` читается при сборке и превращается в `BuildConfig`-поля; Firebase инициализируется вручную в `MoeAnalytics`. Файл добавлен в `.gitignore` (в публичном репозитории его нет). Без него проект всё равно собирается и работает, просто события не отправляются; на устройствах без Google Play Services аналитика тоже тихо отключается и не мешает работе приложения.
+- **Сборка с конфигом и без:** `app/google-services.json` добавлен в `.gitignore` (в публичном репозитории его нет). Если файл есть, при сборке применяется официальный плагин `com.google.gms.google-services` (генерирует `google_app_id`, `google_api_key` и другие ресурсы, без которых Firebase Analytics отключается), а значения также попадают в `BuildConfig`-поля. Без файла проект всё равно собирается и работает, просто события не отправляются; на устройствах без Google Play Services аналитика тихо отключается и не мешает приложению.
+- **Инициализация до Activity:** `MoeMenuApp.onCreate()` подготавливает Firebase до старта `MainActivity`, иначе SDK не получает lifecycle-события и первый `screen_view` отбрасывается как фоновый. В 1.4.1 это исправлено вместе с отсутствовавшим `google_app_id`.
 
 ## Как работает проверка обновлений приложения
 
@@ -95,14 +97,14 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk` (готовая копия — `dist/MoeMenu-1.4.apk`, debug-подпись). Для сборки с Firebase Analytics положите `google-services.json` от проекта `moemenyu-app` в `app/`; без него APK собирается с отключённой аналитикой.
+APK: `app/build/outputs/apk/debug/app-debug.apk` (готовая копия — `dist/MoeMenu-1.4.1.apk`, debug-подпись). Для сборки с Firebase Analytics положите `google-services.json` от проекта `moemenyu-app` в `app/`; без него APK собирается с отключённой аналитикой.
 
 Установка на телефон по Wi-Fi (отладка по Wi-Fi должна быть включена):
 
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb connect <IP_ТЕЛЕФОНА>:<ПОРТ>
-& $adb -s <IP_ТЕЛЕФОНА>:<ПОРТ> install -r dist\MoeMenu-1.4.apk
+& $adb -s <IP_ТЕЛЕФОНА>:<ПОРТ> install -r dist\MoeMenu-1.4.1.apk
 ```
 
 ## Тесты
@@ -124,7 +126,7 @@ $env:MAGNIT_LIVE_TEST = "1"
 
 ```
 app/src/main/java/ru/moemenyu/app/
-  MainActivity.kt
+  MainActivity.kt, MoeMenuApp.kt (Application: ранняя инициализация Firebase)
   data/        Models.kt, CatalogLoader.kt, UserStateCodec.kt, UserStore.kt,
                UpdateChecker.kt, UpdateRepository.kt,
                RuleMatcher.kt (правила + выбор товара), MagnitClient.kt (webgate magnit.ru),
@@ -150,7 +152,7 @@ tools/
   make_icons.py     — векторные иконки
   ui.py             — ручной QA-помощник (adb: тексты, тапы, свайпы, скриншоты)
 docs/screenshots/   — скриншоты с реального устройства
-dist/MoeMenu-1.4.apk
+dist/MoeMenu-1.4.1.apk
 ```
 
 ## Как менять контент и обновлять цены
@@ -181,7 +183,7 @@ python tools\fetch_magnit.py --store 123456       # другой код мага
 
 ## Как выпустить новую версию
 
-1. Обновите версию в `gradle.properties` (`APP_VERSION_NAME=1.5`, `APP_VERSION_CODE=6`) — или переопределите при сборке (в PowerShell аргументы с `=` берите в кавычки): `.\gradlew.bat assembleDebug "-PAPP_VERSION_NAME=1.5" "-PAPP_VERSION_CODE=6"`.
+1. Обновите версию в `gradle.properties` (`APP_VERSION_NAME=1.5`, `APP_VERSION_CODE=7`) — или переопределите при сборке (в PowerShell аргументы с `=` берите в кавычки): `.\gradlew.bat assembleDebug "-PAPP_VERSION_NAME=1.5" "-PAPP_VERSION_CODE=7"`.
 2. Соберите APK, положите копию в `dist/MoeMenu-1.5.apk`, закоммитьте изменения и поставьте тег `v1.5`.
 3. Создайте GitHub Release с тегом `v1.5` и прикрепите APK:
 
@@ -208,7 +210,8 @@ gh release create v1.5 dist/MoeMenu-1.5.apk --title "МоеМеню 1.5" --notes
 - **Версия 1.0 на устройстве** (Xiaomi Redmi 15, Android 15, Wi-Fi adb): установка, запуск и ручной прогон — онбординг, генерация меню, выбор дня, рецепт, замена блюда, бюджет (включая перерасход), список покупок с чекбоксами, акции, продукты дома, заготовки, избранное, редактирование профиля, сброс данных, сохранение состояния после перезапуска и переустановки, проверка обновлений (окно новой версии).
 - **Версии 1.1–1.2:** 30 JVM-тестов; живой интеграционный тест `LiveMagnitIntegrationTest` против настоящего magnit.ru (тот же Kotlin-код, что в приложении): 72/72 товара, акции и цены с копейками, пересчёт стоимости рецептов; все 72 ссылки на страницы товаров из снимка 1.2 отвечают HTTP 200. Установка APK 1.2 и проверка клика по товару на самом телефоне — после восстановления adb-подключения (порт беспроводной отладки сменился).
 - **Версия 1.3:** 35 JVM-тестов (включая проверки альтернатив, `pickOffers`/`orderOffers`, замены товара с пересчётом корзины и стоимости рецепта, сохранение выбора и совместимость со старыми данными); снимок пересобран с полным списком вариантов товаров для каждого ингредиента. Установка APK 1.3 и проверка окна «Заменить товар» на устройстве — после восстановления adb-подключения.
-- **Версия 1.4:** 42 JVM-теста (добавлены проверки событий и параметров аналитики, значения `analyticsEnabled` по умолчанию для старых профилей); причина бага с кликом по товару воспроизведена на Redmi 15 через adb (для `https://magnit.ru/product/...` запрос обработчиков с `MATCH_DEFAULT_ONLY` возвращал 0 результатов, и система открывала приложение «Магнит» как App Link; без флага находится Яндекс Браузер). Firebase-проект `moemenyu-app` создан, Android-приложение `ru.moemenyu.app` зарегистрировано, Google Analytics подключён; установка и проверка событий в DebugView на устройстве не выполнялись (по просьбе не проверять adb).
+- **Версия 1.4:** 42 JVM-теста (добавлены проверки событий и параметров аналитики, значения `analyticsEnabled` по умолчанию для старых профилей); причина бага с кликом по товару воспроизведена на Redmi 15 через adb (для `https://magnit.ru/product/...` запрос обработчиков с `MATCH_DEFAULT_ONLY` возвращал 0 результатов, и система открывала приложение «Магнит» как App Link; без флага находится Яндекс Браузер).
+- **Версия 1.4.1:** Firebase Analytics проверена на Redmi 15 через adb/logcat: после подключения плагина `google-services` (ресурс `google_app_id`) и ранней инициализации в `Application` события `app_open`, `screen_view` (`menu`, затем `cart`), `update_checked` логируются и успешно загружаются (HTTP 204). Клик по товару в списке покупок открывает `com.yandex.browser/.YandexBrowserActivity` (а не приложение «Магнит»). 42 JVM-теста проходят.
 
 ## Что можно добавить дальше
 

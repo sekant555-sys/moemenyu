@@ -15,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.moemenyu.app.BuildConfig
+import ru.moemenyu.app.MoeMenuApp
 import ru.moemenyu.app.data.Allergens
 import ru.moemenyu.app.data.AnalyticsEvents
 import ru.moemenyu.app.data.Appliances
@@ -67,7 +68,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val rules: Map<String, RuleMatcher.Rule> = loadRules(app)
     private val store = UserStore(app)
     private val priceStore = MagnitPriceStore(app)
-    private val analytics = MoeAnalytics(app)
+    private val analytics = (app as? MoeMenuApp)?.analytics ?: MoeAnalytics(app)
 
     /** Current catalog: bundled snapshot + last live prices from magnit.ru (if any). */
     var catalog by mutableStateOf(baseCatalog)
@@ -94,6 +95,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     private val backStack = mutableStateListOf<Screen>()
     private var lastTrackedScreen: String? = null
+    private var activityResumed = false
 
     // Onboarding / editing
     var editing by mutableStateOf(false)
@@ -246,8 +248,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         persist()
     }
 
+    /** Called from MainActivity so the first screen_view is logged only once the UI is in foreground. */
+    fun onActivityResumed() {
+        activityResumed = true
+        trackScreen()
+    }
+
+    fun onActivityPaused() {
+        activityResumed = false
+    }
+
     /** Logs screen_view for the current screen once per transition (called from Compose root). */
     fun trackScreen() {
+        if (!activityResumed) return
         val name = screenName(screen)
         if (name == lastTrackedScreen) return
         lastTrackedScreen = name

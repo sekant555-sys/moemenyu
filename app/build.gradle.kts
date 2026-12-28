@@ -5,6 +5,13 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// google-services.json is optional (gitignored). When present, the official plugin generates
+// the google_app_id / google_api_key resources required by Firebase Analytics; otherwise the
+// app still builds and analytics stays inactive.
+if (file("google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 val appVersionName = providers.gradleProperty("APP_VERSION_NAME").orElse("1.0")
 val appVersionCode = providers.gradleProperty("APP_VERSION_CODE").orElse("1").map { it.toInt() }
 val appId = "ru.moemenyu.app"

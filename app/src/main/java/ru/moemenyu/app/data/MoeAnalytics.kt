@@ -46,6 +46,16 @@ class MoeAnalytics(context: Context) {
         FirebaseAnalytics.getInstance(appContext)
     }.getOrNull()
 
+    /**
+     * Called from Application.onCreate(): initialize Firebase before any Activity starts so the
+     * SDK receives its lifecycle callbacks (otherwise the first screen_view is treated as
+     * background and dropped). Collection stays off until setEnabled(enabled) is applied.
+     */
+    fun prepareForLifecycle() {
+        if (!firebaseReady) firebase()
+        runCatching { firebaseInstance?.setAnalyticsCollectionEnabled(false) }
+    }
+
     fun setEnabled(value: Boolean) {
         enabled = value
         // Don't even initialize Firebase when analytics is off and has never been used.
