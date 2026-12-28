@@ -20,8 +20,10 @@ import ru.moemenyu.app.data.PlannedSlot
 import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.UserStateCodec
 import ru.moemenyu.app.data.WeekPlan
+import ru.moemenyu.app.data.roundMoney
 import ru.moemenyu.app.domain.MenuGenerator
 import java.io.File
+import kotlin.math.ceil
 
 class CatalogAndEngineTest {
 
@@ -33,9 +35,10 @@ class CatalogAndEngineTest {
             val dir = listOf(File("src/main/assets/catalog"), File("app/src/main/assets/catalog"))
                 .first { it.isDirectory }
             fun text(name: String) = File(dir, name).readText(Charsets.UTF_8)
+            val meta = File(dir, "magnet_meta.json").takeIf { it.exists() }?.readText(Charsets.UTF_8)
             return CatalogLoader.parse(
                 text("departments.json"), text("ingredients.json"),
-                text("products.json"), text("recipes.json"),
+                text("products.json"), text("recipes.json"), meta,
             )
         }
     }
@@ -70,13 +73,31 @@ class CatalogAndEngineTest {
         assertTrue(catalog.homemadeIngredients.size >= 5)
         assertTrue("promo products expected", catalog.products.count { it.oldPrice != null } >= 20)
 
+        val meta = catalog.meta
+        assertNotNull("magnet_meta.json expected (real magnit.ru snapshot)", meta)
+        assertTrue("store code expected", meta!!.storeCode.matches(Regex("\\d+")))
+        assertTrue("snapshot must cover >= 60 products, got ${meta.productsCount}", meta.productsCount >= 60)
+        assertTrue("snapshot fetch time expected", meta.fetchedAt > 0L)
+
         for (product in catalog.products) {
             val ing = catalog.ingredientById[product.ingredientId]
             assertNotNull("product without ingredient: ${product.ingredientId}", ing)
             assertEquals("product/ingredient unit mismatch: ${product.ingredientId}", ing!!.unit, product.unit)
             assertTrue("pack size must be positive: ${product.ingredientId}", product.packSize > 0.0)
             assertNotNull("missing department for ${ing.id}", catalog.departmentById[ing.department])
+            if (!ing.staple) {
+                assertTrue("price must be positive: ${product.ingredientId}", product.price > 0.0)
+                assertTrue("product title must come from magnit.ru: ${product.ingredientId}", product.title.length >= 3)
+            }
+            product.oldPrice?.let { old ->
+                assertTrue("old price must exceed current price: ${product.ingredientId}", old > product.price)
+                assertTrue("promo must have a discount percent: ${product.ingredientId}", product.discountPercent > 0)
+            }
         }
+        assertTrue(
+            "real promos expected in the snapshot",
+            catalog.products.count { it.oldPrice != null && it.oldPrice!! > it.price } >= 10,
+        )
         for (ing in catalog.ingredients) {
             if (!ing.homemade) continue
             assertTrue("homemade ${ing.id} needs stock step", ing.stockStep > 0.0)
@@ -167,9 +188,9 @@ class CatalogAndEngineTest {
             assertTrue("plan must fit budget 9000, got ${cart.total}", plan.withinBudget)
             assertTrue(cart.total <= p.budget)
             assertEquals(p.portionsPerMeal * 21, cart.portionsTotal, 1e-6)
-            assertEquals(cart.lines.sumOf { it.lineTotal }, cart.total)
-            assertEquals(cart.oldTotal - cart.total, cart.savings)
-            assertTrue(cart.savings >= 0)
+            assertEquals(cart.lines.sumOf { it.lineTotal }, cart.total, 1e-6)
+            assertEquals(cart.oldTotal - cart.total, cart.savings, 1e-6)
+            assertTrue(cart.savings >= 0.0)
         }
     }
 
@@ -315,18 +336,23 @@ class CatalogAndEngineTest {
     @Test
     fun packRoundingUsesWholePacks() {
         val p = profile(adults = 2, kids = 0, meals = 2, budget = 20000)
-        // chicken_cream_sauce uses 450 г филе на 3 порции, упаковка 900 г
+        // chicken_cream_sauce uses 450 г филе на 3 порции; упаковка — реальная фасовка из каталога «Магнита»
+        val product = catalog.product("chicken_fillet")
+        val pack = product.packSize
         val six = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.DINNER, "chicken_cream_sauce", 6.0)))
         val line6 = generator.buildCart(p, six).lines.first { it.ingredientId == "chicken_fillet" }
         assertEquals(900.0, line6.needAmount, 1e-6)
-        assertEquals(1, line6.packs)
-        assertEquals(289, line6.lineTotal)
+        val packs6 = ceil(900.0 / pack - 1e-9).toInt()
+        assertEquals(packs6, line6.packs)
+        assertEquals(roundMoney(packs6 * product.price), line6.lineTotal, 1e-9)
 
         val ten = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.DINNER, "chicken_cream_sauce", 10.0)))
         val line10 = generator.buildCart(p, ten).lines.first { it.ingredientId == "chicken_fillet" }
         assertEquals(1500.0, line10.needAmount, 1e-6)
-        assertEquals(2, line10.packs)
-        assertEquals(578, line10.lineTotal)
+        val packs10 = ceil(1500.0 / pack - 1e-9).toInt()
+        assertEquals(packs10, line10.packs)
+        assertEquals(roundMoney(packs10 * product.price), line10.lineTotal, 1e-9)
+        assertTrue("rounding must always buy whole packs", packs10 >= packs6)
     }
 
     @Test
@@ -337,7 +363,7 @@ class CatalogAndEngineTest {
         val plan = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.BREAKFAST, recipe.id, recipe.servings.toDouble())))
         val cart = generator.buildCart(p, plan)
         assertTrue(cart.lines.isEmpty())
-        assertEquals(0, cart.total)
+        assertEquals(0.0, cart.total, 1e-9)
         assertEquals(nonStaple.toSet(), cart.pantryUsed.toSet())
     }
 
@@ -347,13 +373,15 @@ class CatalogAndEngineTest {
         val p = profile(adults = 4, kids = 0, meals = 2, budget = 5000, stock = mapOf("broth_homemade" to 2500.0))
         val plan = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.LUNCH, "chicken_noodle_soup", 8.0)))
         val cart = generator.buildCart(p, plan)
-        // нужно 3000 мл, из заготовок 2500 мл, докупить 500 мл = 1 упаковка 1 л
+        // нужно 3000 мл, из заготовок 2500 мл, докупить 500 мл = 1 упаковка (бульонный порошок ≈1 л)
+        val brothProduct = catalog.product("broth_homemade")
         val brothLine = cart.lines.first { it.ingredientId == "broth_homemade" }
         assertEquals(3000.0, brothLine.needAmount, 1e-6)
         assertEquals(2500.0, brothLine.coveredByStock, 1e-6)
         assertEquals(500.0, brothLine.buyAmount, 1e-6)
-        assertEquals(1, brothLine.packs)
-        assertEquals(149, brothLine.lineTotal)
+        val expectedPacks = ceil(500.0 / brothProduct.packSize - 1e-9).toInt()
+        assertEquals(expectedPacks, brothLine.packs)
+        assertEquals(roundMoney(expectedPacks * brothProduct.price), brothLine.lineTotal, 1e-9)
         assertTrue(brothLine.partialHomemade)
         assertEquals(2500.0, cart.stockUsed.first { it.ingredientId == "broth_homemade" }.used, 1e-6)
 
@@ -382,14 +410,21 @@ class CatalogAndEngineTest {
     @Test
     fun promoPricesCountAsSavings() {
         val p = profile(adults = 2, kids = 0, meals = 2, budget = 5000)
-        // гречка со скидкой 89 вместо 109; 1 упаковка
-        val plan = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.DINNER, "buckwheat_mushrooms", 3.0)))
-        val line = generator.buildCart(p, plan).lines.first { it.ingredientId == "buckwheat" }
-        assertTrue(line.hasPromo)
-        assertEquals(89, line.price)
-        assertEquals(109, line.oldPrice)
-        assertEquals(20, line.lineSavings)
-        assertEquals(18, line.discountPercent)
+        // any real promo product from the «Магнит» snapshot that is used by a recipe
+        val promo = catalog.products.first { it.oldPrice != null && it.oldPrice!! > it.price && it.discountPercent > 0 }
+        val recipe = catalog.recipes.first { r -> r.ingredients.any { it.ingredientId == promo.ingredientId } }
+        val amount = recipe.ingredients.first { it.ingredientId == promo.ingredientId }.amount
+        val plan = WeekPlan(1, true, listOf(PlannedSlot(0, MealTypes.DINNER, recipe.id, recipe.servings.toDouble())))
+        val line = generator.buildCart(p, plan).lines.first { it.ingredientId == promo.ingredientId }
+        val packs = ceil(amount / promo.packSize - 1e-9).toInt()
+        assertTrue("${promo.ingredientId} must keep its promo in the cart", line.hasPromo)
+        assertEquals(packs, line.packs)
+        assertEquals(promo.price, line.price, 1e-9)
+        assertEquals(promo.oldPrice!!, line.oldPrice!!, 1e-9)
+        assertEquals(promo.discountPercent, line.discountPercent)
+        assertEquals(roundMoney(packs * promo.price), line.lineTotal, 1e-9)
+        assertEquals(roundMoney(packs * (promo.oldPrice!! - promo.price)), line.lineSavings, 1e-9)
+        assertTrue("promo must give positive savings", line.lineSavings > 0.0)
     }
 
     // --------------------------- Persistence & Fmt ---------------------------
@@ -401,7 +436,7 @@ class CatalogAndEngineTest {
             appliances = setOf("stove", "oven"), diet = "vegetarian",
             allergens = setOf("nuts"), dislikes = setOf("onion", "spicy"),
             pantry = setOf("salt", "eggs"), stock = mapOf("broth_homemade" to 2000.0, "jam_homemade" to 500.0),
-            favorFavorites = false, checkUpdates = false,
+            favorFavorites = false, checkUpdates = false, autoRefreshPrices = false,
         )
         val plan = WeekPlan(seed = 1234567890123L, withinBudget = false, slots = listOf(
             PlannedSlot(0, MealTypes.BREAKFAST, "oatmeal_banana", 4.0),
@@ -420,6 +455,7 @@ class CatalogAndEngineTest {
         // defaults for states saved by older versions / without optional fields
         val legacy = UserStateCodec.decode("""{"profile":{"adults":1,"kids":0,"mealsPerDay":2,"budget":5000,"appliances":["stove"],"diet":"any","allergens":[],"dislikes":[],"pantry":[],"stock":{},"favorFavorites":true},"favorites":[],"checked":[]}""")!!
         assertEquals(true, legacy.profile!!.checkUpdates)
+        assertEquals(true, legacy.profile!!.autoRefreshPrices)
         assertNull(legacy.skippedUpdateVersion)
 
         val empty = UserStateCodec.decode(UserStateCodec.encode(PersistedState()))!!
@@ -432,6 +468,12 @@ class CatalogAndEngineTest {
     fun formattingIsHumanFriendly() {
         assertEquals("12 345 ₽", Fmt.money(12345))
         assertEquals("0 ₽", Fmt.money(0))
+        assertEquals("82,99 ₽", Fmt.money(82.99))
+        assertEquals("7 000 ₽", Fmt.money(7000.0))
+        assertEquals("12 345,67 ₽", Fmt.money(12345.67))
+        assertEquals("4 634,58 ₽", Fmt.money(4634.58))
+        assertEquals("0,50 ₽", Fmt.money(0.5))
+        assertEquals("−1 234,05 ₽", Fmt.money(-1234.05))
         assertEquals("1,5 кг", Fmt.quantity(1500.0, "g"))
         assertEquals("900 г", Fmt.quantity(900.0, "g"))
         assertEquals("120 г", Fmt.quantity(120.0, "g"))

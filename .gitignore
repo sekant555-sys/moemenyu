@@ -23,3 +23,6 @@ local.properties
 # Python tools
 __pycache__/
 *.pyc
+
+# Local research / temporary files
+/tmp_magnit/

@@ -11,6 +11,7 @@ object CatalogLoader {
         ingredientsJson: String,
         productsJson: String,
         recipesJson: String,
+        metaJson: String? = null,
     ): Catalog {
         val departments = JSONArray(departmentsJson).objects().map {
             Department(
@@ -40,10 +41,24 @@ object CatalogLoader {
                 packSize = it.getDouble("packSize"),
                 packLabel = it.getString("packLabel"),
                 unit = it.getString("unit"),
-                price = it.getInt("price"),
-                oldPrice = if (it.isNull("oldPrice")) null else it.getInt("oldPrice"),
+                price = it.getDouble("price"),
+                oldPrice = if (it.isNull("oldPrice")) null else it.getDouble("oldPrice"),
                 discountPercent = it.optInt("discountPercent", 0),
             )
+        }
+        val meta = metaJson?.takeIf { it.isNotBlank() }?.let { text ->
+            runCatching {
+                val o = JSONObject(text)
+                MagnetMeta(
+                    storeCode = o.optString("storeCode", ""),
+                    storeVersion = o.optString("storeVersion", ""),
+                    source = o.optString("source", "magnit.ru"),
+                    fetchedAt = o.optLong("fetchedAt", 0L),
+                    productsCount = o.optInt("productsCount", 0),
+                    totalCount = o.optInt("totalCount", products.size),
+                    live = false,
+                )
+            }.getOrNull()
         }
         val recipes = JSONArray(recipesJson).objects().map { o ->
             val kbju = o.getJSONObject("kbju")
@@ -69,16 +84,52 @@ object CatalogLoader {
                     fat = kbju.getDouble("fat"),
                     carbs = kbju.getDouble("carbs"),
                 ),
-                costPerServing = o.optInt("costPerServing", 0),
+                costPerServing = o.optDouble("costPerServing", 0.0).takeIf { v -> !v.isNaN() } ?: 0.0,
                 description = o.optString("description", ""),
             )
         }
-        return Catalog(
+        val catalog = Catalog(
             departments = departments,
             ingredients = ingredients,
             products = products,
             recipes = recipes,
+            meta = meta,
         )
+        // Recipe costs are always derived from the current products (never trusted from JSON).
+        return catalog.copy(recipes = catalog.recipes.map { it.copy(costPerServing = catalog.indicativeCost(it)) })
+    }
+}
+
+/** Loads «Магнит» matching rules (ingredient -> queries/require/forbid/targetPack) from assets JSON. */
+object MagnetRulesLoader {
+    fun parse(json: String): Map<String, RuleMatcher.Rule> {
+        val root = JSONObject(json)
+        val ingredients = root.optJSONObject("ingredients") ?: return emptyMap()
+        val result = LinkedHashMap<String, RuleMatcher.Rule>()
+        for (id in ingredients.keys()) {
+            val o = ingredients.optJSONObject(id) ?: continue
+            result[id] = RuleMatcher.Rule(
+                queries = o.optJSONArray("queries").strings(),
+                requireGroups = o.optJSONArray("require").groups(),
+                forbid = o.optJSONArray("forbid").strings(),
+                targetPack = o.optDouble("targetPack", 0.0).takeIf { v -> !v.isNaN() && v > 0.0 },
+                packSizeOverride = o.optDouble("packSize", 0.0).takeIf { v -> !v.isNaN() && v > 0.0 },
+                packLabelOverride = o.optString("packLabel", "").takeIf { it.isNotBlank() },
+            )
+        }
+        return result
+    }
+}
+
+private fun JSONArray?.strings(): List<String> {
+    if (this == null) return emptyList()
+    return (0 until length()).mapNotNull { i -> optString(i, "").takeIf { it.isNotBlank() } }
+}
+
+private fun JSONArray?.groups(): List<List<String>> {
+    if (this == null) return emptyList()
+    return (0 until length()).mapNotNull { i ->
+        optJSONArray(i)?.strings()?.takeIf { it.isNotEmpty() }
     }
 }
 

@@ -27,9 +27,21 @@ data class Product(
     val packSize: Double,
     val packLabel: String,
     val unit: String,
-    val price: Int,
-    val oldPrice: Int?,
+    /** Price in rubles with kopecks, e.g. 82.99. */
+    val price: Double,
+    val oldPrice: Double?,
     val discountPercent: Int,
+)
+
+data class MagnetMeta(
+    val storeCode: String = "",
+    val storeVersion: String = "",
+    val source: String = "magnit.ru",
+    val fetchedAt: Long = 0L,
+    val productsCount: Int = 0,
+    val totalCount: Int = 0,
+    /** true when prices were loaded from the network (live snapshot) rather than bundled at build time. */
+    val live: Boolean = false,
 )
 
 data class RecipeIngredient(val ingredientId: String, val amount: Double)
@@ -51,7 +63,8 @@ data class Recipe(
     val ingredients: List<RecipeIngredient>,
     val steps: List<String>,
     val kbju: Kbju,
-    val costPerServing: Int,
+    /** Indicative cost of one serving in rubles (recomputed from current product prices). */
+    val costPerServing: Double,
     val description: String,
 ) {
     val isMealPrep: Boolean get() = "mealPrep" in tags
@@ -68,6 +81,7 @@ data class Catalog(
     val ingredients: List<Ingredient>,
     val products: List<Product>,
     val recipes: List<Recipe>,
+    val meta: MagnetMeta? = null,
 ) {
     val departmentById: Map<String, Department> = departments.associateBy { it.id }
     val ingredientById: Map<String, Ingredient> = ingredients.associateBy { it.id }
@@ -79,7 +93,29 @@ data class Catalog(
     fun recipe(id: String): Recipe = recipeById.getValue(id)
     fun product(id: String): Product = productByIngredient.getValue(id)
     fun departmentOrder(id: String): Int = departments.indexOfFirst { it.id == id }.let { if (it < 0) Int.MAX_VALUE else it }
+
+    /** Indicative cost of a serving: proportional share of each product's pack price. */
+    fun indicativeCost(recipe: Recipe): Double {
+        var sum = 0.0
+        for (ri in recipe.ingredients) {
+            val ingredient = ingredientById[ri.ingredientId] ?: continue
+            if (ingredient.staple) continue
+            val product = productByIngredient[ri.ingredientId] ?: continue
+            if (product.packSize <= 0.0) continue
+            sum += ri.amount / product.packSize * product.price
+        }
+        return roundMoney(sum / recipe.servings.coerceAtLeast(1))
+    }
+
+    /** Returns a copy with new products and recipe costs recomputed from them. */
+    fun withProducts(newProducts: List<Product>, newMeta: MagnetMeta? = meta): Catalog {
+        val updated = copy(products = newProducts, meta = newMeta)
+        return updated.copy(recipes = updated.recipes.map { it.copy(costPerServing = updated.indicativeCost(it)) })
+    }
 }
+
+/** Rounds a ruble amount to kopecks. */
+fun roundMoney(value: Double): Double = Math.round(value * 100.0) / 100.0
 
 // ------------------------------ User models --------------------------------
 
@@ -96,6 +132,7 @@ data class Profile(
     val stock: Map<String, Double> = emptyMap(),
     val favorFavorites: Boolean = true,
     val checkUpdates: Boolean = true,
+    val autoRefreshPrices: Boolean = true,
 ) {
     /** One adult eats one portion, a child — half a portion. */
     val portionsPerMeal: Double get() = adults + 0.5 * kids
@@ -158,15 +195,15 @@ data class CartLine(
     val needAmount: Double,
     val coveredByStock: Double,
     val buyAmount: Double,
-    val price: Int,
-    val oldPrice: Int?,
-    val lineTotal: Int,
-    val lineOldTotal: Int,
+    val price: Double,
+    val oldPrice: Double?,
+    val lineTotal: Double,
+    val lineOldTotal: Double,
     val departmentId: String,
     val discountPercent: Int,
 ) {
     val hasPromo: Boolean get() = discountPercent > 0 && oldPrice != null && oldPrice > price
-    val lineSavings: Int get() = lineOldTotal - lineTotal
+    val lineSavings: Double get() = roundMoney(lineOldTotal - lineTotal)
     val partialHomemade: Boolean get() = coveredByStock > 0.01
 }
 
@@ -182,7 +219,7 @@ data class StockUse(
 data class CartSection(
     val department: Department,
     val lines: List<CartLine>,
-    val total: Int,
+    val total: Double,
 )
 
 data class Cart(
@@ -190,22 +227,22 @@ data class Cart(
     val sections: List<CartSection>,
     val stockUsed: List<StockUse>,
     val pantryUsed: List<String>,
-    val total: Int,
-    val oldTotal: Int,
-    val savings: Int,
+    val total: Double,
+    val oldTotal: Double,
+    val savings: Double,
     val portionsTotal: Double,
     val budget: Int,
 ) {
-    val budgetLeft: Int get() = budget - total
-    val withinBudget: Boolean get() = total <= budget
-    val costPerPortion: Int
-        get() = if (portionsTotal > 0) (total / portionsTotal).roundToInt() else 0
+    val budgetLeft: Double get() = roundMoney(budget - total)
+    val withinBudget: Boolean get() = total <= budget.toDouble()
+    val costPerPortion: Double
+        get() = if (portionsTotal > 0) roundMoney(total / portionsTotal) else 0.0
 
     /** Total cost of lines that are not checked yet. */
-    fun uncheckedTotal(checked: Set<String>): Int =
-        lines.filter { it.ingredientId !in checked }.sumOf { it.lineTotal }
+    fun uncheckedTotal(checked: Set<String>): Double =
+        roundMoney(lines.filter { it.ingredientId !in checked }.sumOf { it.lineTotal })
 
-    fun departmentTotals(): List<Pair<Department, Int>> =
+    fun departmentTotals(): List<Pair<Department, Double>> =
         sections.map { it.department to it.total }
 }
 
@@ -225,10 +262,18 @@ data class PersistedState(
 // ------------------------------- Formatting --------------------------------
 
 object Fmt {
-    fun money(amount: Int): String {
-        val sign = if (amount < 0) "−" else ""
-        val grouped = String.format(Locale.US, "%,d", abs(amount)).replace(',', ' ')
-        return "$sign$grouped ₽"
+    fun money(amount: Int): String = money(amount.toDouble())
+
+    /** Formats rubles: "7 000 ₽" for whole amounts, "82,99 ₽" when kopecks are present. */
+    fun money(amount: Double): String {
+        val kopecks = Math.round(amount * 100.0)
+        val sign = if (kopecks < 0) "−" else ""
+        val absolute = abs(kopecks)
+        val rubles = absolute / 100
+        val rest = (absolute % 100).toInt()
+        val grouped = String.format(Locale.US, "%,d", rubles).replace(',', ' ')
+        val body = if (rest == 0) grouped else "$grouped,${String.format(Locale.US, "%02d", rest)}"
+        return "$sign$body ₽"
     }
 
     fun decimal(value: Double, decimals: Int = 2): String {

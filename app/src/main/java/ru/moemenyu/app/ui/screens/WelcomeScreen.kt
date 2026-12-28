@@ -112,7 +112,7 @@ fun WelcomeScreen(onStart: () -> Unit) {
         }
 
         Spacer(Modifier.height(18.dp))
-        FeatureRow("🛒", "Только «Магнит»", "Цены, скидки недели и отделы как в вашем магазине")
+        FeatureRow("🛒", "Только «Магнит»", "Реальные цены, скидки и фасовка из поиска magnit.ru")
         Spacer(Modifier.height(10.dp))
         FeatureRow("🍳", "Под вашу кухню и вкусы", "Учитываем технику, аллергии, нелюбимые продукты и заготовки")
         Spacer(Modifier.height(10.dp))

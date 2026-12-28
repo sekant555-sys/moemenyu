@@ -25,6 +25,7 @@ object UserStateCodec {
             profile.put("stock", stock)
             profile.put("favorFavorites", p.favorFavorites)
             profile.put("checkUpdates", p.checkUpdates)
+            profile.put("autoRefreshPrices", p.autoRefreshPrices)
             root.put("profile", profile)
         }
         state.plan?.let { plan ->
@@ -72,6 +73,7 @@ object UserStateCodec {
                     stock = stock,
                     favorFavorites = p.optBoolean("favorFavorites", true),
                     checkUpdates = p.optBoolean("checkUpdates", true),
+                    autoRefreshPrices = p.optBoolean("autoRefreshPrices", true),
                 )
             }
             val plan = root.optJSONObject("plan")?.let { planObj ->

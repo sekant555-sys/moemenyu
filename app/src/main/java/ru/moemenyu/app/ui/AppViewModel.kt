@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.moemenyu.app.BuildConfig
@@ -22,10 +23,17 @@ import ru.moemenyu.app.data.CatalogLoader
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Dislikes
 import ru.moemenyu.app.data.Ingredient
+import ru.moemenyu.app.data.MagnetMeta
+import ru.moemenyu.app.data.MagnetRulesLoader
+import ru.moemenyu.app.data.MagnitClient
+import ru.moemenyu.app.data.MagnitItem
+import ru.moemenyu.app.data.MagnitPriceStore
 import ru.moemenyu.app.data.Pantry
 import ru.moemenyu.app.data.PersistedState
+import ru.moemenyu.app.data.Product
 import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.Recipe
+import ru.moemenyu.app.data.RuleMatcher
 import ru.moemenyu.app.data.UpdateChecker
 import ru.moemenyu.app.data.UpdateInfo
 import ru.moemenyu.app.data.UpdateRepository
@@ -52,10 +60,15 @@ object Tabs {
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val catalog: Catalog = loadCatalog(app)
+    private val baseCatalog: Catalog = loadCatalog(app)
+    private val rules: Map<String, RuleMatcher.Rule> = loadRules(app)
     private val store = UserStore(app)
-    private val generator = MenuGenerator(catalog)
+    private val priceStore = MagnitPriceStore(app)
 
+    /** Current catalog: bundled snapshot + last live prices from magnit.ru (if any). */
+    var catalog by mutableStateOf(baseCatalog)
+        private set
+    private var generator = MenuGenerator(baseCatalog)
     val catalogData: Catalog get() = catalog
 
     var profile by mutableStateOf<Profile?>(null)
@@ -99,6 +112,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     val currentVersionName: String get() = BuildConfig.VERSION_NAME
 
+    // Live prices & promos from magnit.ru (webgate API)
+    var magnitMeta by mutableStateOf<MagnetMeta?>(baseCatalog.meta)
+        private set
+    var magnitRefreshing by mutableStateOf(false)
+        private set
+    var magnitProgress by mutableStateOf(0)
+        private set
+    var magnitTotal by mutableStateOf(0)
+        private set
+    var magnitRefreshError by mutableStateOf<String?>(null)
+        private set
+    private var autoRefreshTried = false
+
     private val rng = Random(System.currentTimeMillis())
     private val allergenIds = Allergens.options.map { it.id }.toSet()
     private val dislikeIds = Dislikes.options.map { it.id }.toSet()
@@ -106,8 +132,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val pantryIds = Pantry.ids.toSet()
 
     init {
+        loadLivePriceSnapshot()
         restore()
         checkForUpdatesOnStart()
+        maybeAutoRefreshMagnitPrices()
     }
 
     // ------------------------------ Bootstrap -------------------------------
@@ -115,10 +143,149 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun loadCatalog(context: Context): Catalog {
         val assets = context.assets
         fun read(name: String): String = assets.open("catalog/$name").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val meta = runCatching { read("magnet_meta.json") }.getOrNull()
         return CatalogLoader.parse(
             read("departments.json"), read("ingredients.json"),
-            read("products.json"), read("recipes.json"),
+            read("products.json"), read("recipes.json"), meta,
         )
+    }
+
+    private fun loadRules(context: Context): Map<String, RuleMatcher.Rule> = runCatching {
+        val text = context.assets.open("catalog/magnit_rules.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        MagnetRulesLoader.parse(text)
+    }.getOrDefault(emptyMap())
+
+    /** Applies the last live snapshot (if it exists) before restoring the user's plan and cart. */
+    private fun loadLivePriceSnapshot() {
+        val saved = priceStore.load() ?: return
+        val (meta, products) = saved
+        val known = products.filter { it.ingredientId in baseCatalog.ingredientById && it.price > 0.0 }
+        if (known.size < 30) return
+        val merged = mergeProducts(baseCatalog.products, known)
+        val newMeta = meta.copy(live = true, totalCount = merged.size)
+        catalog = baseCatalog.withProducts(merged, newMeta)
+        generator = MenuGenerator(catalog)
+        magnitMeta = newMeta
+    }
+
+    private fun mergeProducts(base: List<Product>, overlay: List<Product>): List<Product> {
+        val byId = overlay.associateBy { it.ingredientId }
+        return base.map { byId[it.ingredientId] ?: it }
+    }
+
+    /** Switches to a new catalog (e.g. after price refresh) and recalculates the cart and recipe costs. */
+    private fun applyCatalog(newCatalog: Catalog) {
+        catalog = newCatalog
+        generator = MenuGenerator(newCatalog)
+        val p = profile
+        val currentPlan = plan
+        if (p != null && currentPlan != null) {
+            val newCart = generator.buildCart(p, currentPlan)
+            cart = newCart
+            plan = currentPlan.copy(withinBudget = newCart.withinBudget)
+            checked = checked.filter { id -> newCart.lines.any { it.ingredientId == id } }.toSet()
+        }
+        persist()
+    }
+
+    /** Live refresh of names, pack sizes, prices and promos from magnit.ru. */
+    fun refreshMagnitPrices(manual: Boolean = true) {
+        if (magnitRefreshing || profile == null) return
+        if (rules.isEmpty()) {
+            magnitRefreshError = "Правила подбора товаров не найдены"
+            if (manual) message = "Не удалось обновить цены: нет правил подбора товаров"
+            return
+        }
+        val targets = catalog.ingredients.filter { !it.staple && it.id in rules }
+        if (targets.isEmpty()) return
+        magnitRefreshing = true
+        magnitRefreshError = null
+        magnitProgress = 0
+        magnitTotal = targets.size
+        viewModelScope.launch {
+            val picked = LinkedHashMap<String, Product>()
+            var failure: String? = null
+            var applied = false
+            try {
+                val client = withContext(Dispatchers.IO) { MagnitClient().also { it.bootstrap() } }
+                var consecutiveErrors = 0
+                for ((index, ingredient) in targets.withIndex()) {
+                    val rule = rules.getValue(ingredient.id)
+                    var product: Product? = null
+                    var networkError: String? = null
+                    for (query in rule.queries) {
+                        val items: List<MagnitItem>? = try {
+                            withContext(Dispatchers.IO) { client.search(query) }
+                        } catch (e: Exception) {
+                            networkError = e.message ?: "network error"
+                            null
+                        }
+                        if (items == null) break
+                        val offer = RuleMatcher.pickOffer(ingredient, rule, items)
+                        if (offer != null) {
+                            product = RuleMatcher.toProduct(ingredient, offer)
+                            break
+                        }
+                    }
+                    if (product != null) {
+                        picked[ingredient.id] = product
+                        consecutiveErrors = 0
+                    } else if (networkError != null) {
+                        consecutiveErrors++
+                        if (consecutiveErrors >= 4) {
+                            failure = "Нет связи с magnit.ru"
+                            break
+                        }
+                    }
+                    magnitProgress = index + 1
+                    delay(60)
+                }
+                if (failure == null && picked.size >= 30) {
+                    val merged = mergeProducts(catalog.products, picked.values.toList())
+                    val newMeta = MagnetMeta(
+                        storeCode = client.storeCode,
+                        storeVersion = client.siteVersion,
+                        source = "magnit.ru webgate /v2/goods/search",
+                        fetchedAt = System.currentTimeMillis(),
+                        productsCount = picked.size,
+                        totalCount = merged.size,
+                        live = true,
+                    )
+                    val newCatalog = baseCatalog.withProducts(merged, newMeta)
+                    applyCatalog(newCatalog)
+                    magnitMeta = newMeta
+                    withContext(Dispatchers.IO) { priceStore.save(newMeta, merged) }
+                    applied = true
+                    if (manual) message = "Цены и акции обновлены из «Магнита»: ${picked.size} ${productWord(picked.size)}"
+                } else if (failure == null) {
+                    failure = "«Магнит» вернул слишком мало товаров — оставлены прежние цены"
+                }
+            } catch (e: Exception) {
+                failure = "Нет связи с magnit.ru"
+            }
+            magnitRefreshing = false
+            if (!applied) {
+                magnitRefreshError = failure
+                if (manual) message = "Не удалось обновить цены «Магнита». Проверьте интернет и попробуйте ещё раз."
+            }
+        }
+    }
+
+    private fun maybeAutoRefreshMagnitPrices(force: Boolean = false) {
+        val p = profile ?: return
+        if (!p.autoRefreshPrices) return
+        if (autoRefreshTried && !force) return
+        autoRefreshTried = true
+        val meta = magnitMeta ?: return
+        val age = System.currentTimeMillis() - meta.fetchedAt
+        if (age > STALE_PRICES_MS || force) refreshMagnitPrices(manual = false)
+    }
+
+    fun setAutoRefreshPrices(value: Boolean) {
+        val p = profile ?: return
+        profile = p.copy(autoRefreshPrices = value)
+        persist()
+        if (value) maybeAutoRefreshMagnitPrices(force = true)
     }
 
     private fun restore() {
@@ -278,6 +445,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Main(if (wasEditing) Tabs.PROFILE else Tabs.MENU)
         message = if (wasEditing) "Меню пересобрано с новыми настройками" else null
         checkForUpdatesOnStart()
+        maybeAutoRefreshMagnitPrices()
     }
 
     // ------------------------------- Generation -----------------------------
@@ -484,6 +652,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun pantryIngredients(): List<Ingredient> = pantryIds.mapNotNull { catalog.ingredientById[it] }
 
     companion object {
+        private const val STALE_PRICES_MS = 24 * 60 * 60 * 1000L
+
         fun factory(app: Application): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = AppViewModel(app) as T

@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -46,11 +47,15 @@ import ru.moemenyu.app.ui.Tabs
 import ru.moemenyu.app.ui.components.EmojiTile
 import ru.moemenyu.app.ui.components.GradientSurface
 import ru.moemenyu.app.ui.components.HomemadeStockRows
+import ru.moemenyu.app.ui.components.PrimaryButton
 import ru.moemenyu.app.ui.components.ScreenHeader
 import ru.moemenyu.app.ui.components.SoftCard
 import ru.moemenyu.app.ui.components.openExternalUrl
 import ru.moemenyu.app.ui.mealWord
 import ru.moemenyu.app.ui.productWord
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun StockScreen(vm: AppViewModel) {
@@ -280,6 +285,77 @@ fun ProfileScreen(vm: AppViewModel) {
                 }
             }
 
+            // ------------------------ Magnit prices -------------------------
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        EmojiTile(
+                            emoji = "🛒",
+                            size = 42.dp,
+                            emojiSize = 21,
+                            background = colors.primaryContainer.copy(alpha = 0.6f),
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Цены и акции «Магнита»", style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                priceSourceText(vm),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    PrimaryButton(
+                        text = if (vm.magnitRefreshing) "Обновляем… ${vm.magnitProgress} из ${vm.magnitTotal}"
+                        else "Обновить цены из «Магнита»",
+                        onClick = { vm.refreshMagnitPrices(manual = true) },
+                        enabled = !vm.magnitRefreshing,
+                        modifier = Modifier.fillMaxWidth(),
+                        iconRes = R.drawable.ic_refresh,
+                        height = 50.dp,
+                    )
+                    if (vm.magnitRefreshing && vm.magnitTotal > 0) {
+                        Spacer(Modifier.height(8.dp))
+                        LinearProgressIndicator(
+                            progress = { vm.magnitProgress.toFloat() / vm.magnitTotal },
+                            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(6.dp)),
+                            color = colors.primary,
+                            trackColor = colors.surfaceVariant,
+                        )
+                    }
+                    vm.magnitRefreshError?.let { error ->
+                        Spacer(Modifier.height(6.dp))
+                        Text(error, style = MaterialTheme.typography.bodySmall, color = colors.error)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Обновлять при запуске", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "Если данным больше суток, цены и акции подтянутся с magnit.ru",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = profile.autoRefreshPrices,
+                            onCheckedChange = vm::setAutoRefreshPrices,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = colors.onPrimary,
+                                checkedTrackColor = colors.primary,
+                            ),
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Названия, фасовка, цены и скидки берутся из поиска magnit.ru для магазина, который сайт определяет по вашему подключению. Без интернета используются последние загруженные данные.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
+
             // ----------------------------- About -----------------------------
             item {
                 SoftCard(modifier = Modifier.fillMaxWidth(), color = colors.surfaceContainerLow) {
@@ -297,7 +373,7 @@ fun ProfileScreen(vm: AppViewModel) {
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        "Неофициальное приложение-помощник для планирования покупок в сети «Магнит». Цены, акции и состав товаров ориентировочные — уточняйте в магазине. Меню, покупки и настройки хранятся только на вашем устройстве.",
+                        "Неофициальное приложение-помощник для планирования покупок в сети «Магнит». Цены, акции, фасовка и названия товаров загружаются с magnit.ru и могут отличаться от ценников в вашем магазине — сверяйтесь при покупке. Меню, покупки и настройки хранятся только на вашем устройстве.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -378,6 +454,19 @@ fun ProfileScreen(vm: AppViewModel) {
             )
         }
     }
+}
+
+private fun priceSourceText(vm: AppViewModel): String {
+    val meta = vm.magnitMeta ?: return "Каталог без данных «Магнита»"
+    val origin = if (meta.live) "загружено с magnit.ru" else "снимок magnit.ru"
+    val whenText = formatFetchedAt(meta.fetchedAt)
+    val tail = if (whenText.isNotEmpty()) " · обновлено $whenText" else ""
+    return "Магазин ${meta.storeCode} · $origin$tail"
+}
+
+private fun formatFetchedAt(millis: Long): String {
+    if (millis <= 0L) return ""
+    return runCatching { SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale("ru")).format(Date(millis)) }.getOrDefault("")
 }
 
 private fun updateStatusText(vm: AppViewModel, checkUpdates: Boolean): String = when {

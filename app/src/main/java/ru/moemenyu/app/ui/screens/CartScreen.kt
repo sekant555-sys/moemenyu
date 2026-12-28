@@ -142,7 +142,7 @@ fun CartScreen(vm: AppViewModel) {
         }
         item {
             Text(
-                "Цены и акции ориентировочные — уточняйте на ценниках. Упаковки округляем вверх: остатки пригодятся на следующую неделю.",
+                "Цены, фасовка и акции — из поиска magnit.ru на дату обновления; в магазине они могут отличаться. Упаковки округляем вверх: остатки пригодятся на следующую неделю.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
@@ -174,7 +174,7 @@ private fun CartSummaryCard(cart: Cart, checked: Set<String>) {
         }
         Spacer(Modifier.height(10.dp))
         BudgetBar(
-            fraction = cart.total / cart.budget.coerceAtLeast(1).toFloat(),
+            fraction = (cart.total / cart.budget.coerceAtLeast(1)).toFloat(),
             withinBudget = cart.withinBudget,
             trackColor = colors.surfaceVariant,
             fillColor = if (cart.withinBudget) colors.tertiary else colors.error,

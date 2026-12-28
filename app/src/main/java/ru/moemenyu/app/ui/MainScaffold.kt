@@ -200,7 +200,7 @@ fun MenuScreen(vm: AppViewModel) {
         }
         item {
             Text(
-                "Цены и акции — ориентировочные, как в примере. Перед покупкой сверяйтесь с ценниками в «Магните».",
+                "Цены, фасовка и акции загружаются с magnit.ru; перед покупкой сверяйтесь с ценниками в «Магните». Обновить цены можно в профиле.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
@@ -251,7 +251,7 @@ private fun MenuBudgetCard(cart: Cart, onClick: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            BudgetBar(fraction = cart.total / cart.budget.coerceAtLeast(1).toFloat(), withinBudget = cart.withinBudget)
+            BudgetBar(fraction = (cart.total / cart.budget.coerceAtLeast(1)).toFloat(), withinBudget = cart.withinBudget)
             Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(

@@ -11,6 +11,7 @@ import ru.moemenyu.app.data.Profile
 import ru.moemenyu.app.data.Recipe
 import ru.moemenyu.app.data.StockUse
 import ru.moemenyu.app.data.WeekPlan
+import ru.moemenyu.app.data.roundMoney
 import java.util.Random
 import kotlin.math.ceil
 import kotlin.math.max
@@ -352,8 +353,8 @@ class MenuGenerator(private val catalog: Catalog) {
                     buyAmount = remainder,
                     price = product.price,
                     oldPrice = product.oldPrice,
-                    lineTotal = packs * product.price,
-                    lineOldTotal = packs * oldPrice,
+                    lineTotal = roundMoney(packs * product.price),
+                    lineOldTotal = roundMoney(packs * oldPrice),
                     departmentId = ingredient.department,
                     discountPercent = product.discountPercent,
                 )
@@ -363,10 +364,10 @@ class MenuGenerator(private val catalog: Catalog) {
         lines.sortWith(compareBy<CartLine> { catalog.departmentOrder(it.departmentId) }.thenBy { it.name })
         val sections = catalog.departments.mapNotNull { dept ->
             val deptLines = lines.filter { it.departmentId == dept.id }
-            if (deptLines.isEmpty()) null else CartSection(dept, deptLines, deptLines.sumOf { it.lineTotal })
+            if (deptLines.isEmpty()) null else CartSection(dept, deptLines, roundMoney(deptLines.sumOf { it.lineTotal }))
         }
-        val total = lines.sumOf { it.lineTotal }
-        val oldTotal = lines.sumOf { it.lineOldTotal }
+        val total = roundMoney(lines.sumOf { it.lineTotal })
+        val oldTotal = roundMoney(lines.sumOf { it.lineOldTotal })
         return Cart(
             lines = lines,
             sections = sections,
@@ -374,7 +375,7 @@ class MenuGenerator(private val catalog: Catalog) {
             pantryUsed = pantryUsed.toList(),
             total = total,
             oldTotal = oldTotal,
-            savings = oldTotal - total,
+            savings = roundMoney(oldTotal - total),
             portionsTotal = portionsTotal,
             budget = profile.budget,
         )

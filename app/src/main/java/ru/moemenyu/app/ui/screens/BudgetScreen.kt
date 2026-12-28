@@ -69,7 +69,7 @@ fun BudgetScreen(vm: AppViewModel) {
         item {
             SoftCard(modifier = Modifier.fillMaxWidth(), color = colors.surfaceContainerLow) {
                 val lines = listOf(
-                    "Берём цены и акции недели из каталога «Магнита».",
+                    "Берём названия, фасовку, цены и акции из поиска magnit.ru (обновляются в профиле).",
                     "Округляем количество до целых упаковок — остатки останутся на следующую неделю.",
                     "Вычитаем продукты «есть дома» и домашние заготовки.",
                     "Считаем порции: взрослый — 1, ребёнок — 0,5.",
@@ -87,7 +87,7 @@ fun BudgetScreen(vm: AppViewModel) {
         }
         item {
             Text(
-                "Цены и акции ориентировочные. Перед покупкой сверяйтесь с ценниками в «Магните».",
+                "Цены и акции — из magnit.ru на дату обновления; в магазине они могут отличаться.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )
@@ -104,7 +104,7 @@ private fun BudgetSummaryCard(cart: Cart) {
         Text(Fmt.money(cart.total), style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(12.dp))
         BudgetBar(
-            fraction = cart.total / cart.budget.coerceAtLeast(1).toFloat(),
+            fraction = (cart.total / cart.budget.coerceAtLeast(1)).toFloat(),
             withinBudget = cart.withinBudget,
             trackColor = colors.surfaceVariant,
             fillColor = if (cart.withinBudget) colors.tertiary else colors.error,
@@ -246,9 +246,9 @@ private fun DepartmentBreakdown(cart: Cart) {
                 Text(Fmt.money(section.total), style = MaterialTheme.typography.titleSmall)
             }
             Spacer(Modifier.height(6.dp))
-            val fraction = if (cart.total > 0) section.total / cart.total.toFloat() else 0f
+            val ratio = if (cart.total > 0.0) section.total / cart.total else 0.0
             BudgetBar(
-                fraction = fraction,
+                fraction = ratio.toFloat(),
                 withinBudget = true,
                 trackColor = colors.surfaceVariant,
                 fillColor = colors.primary,
@@ -256,7 +256,7 @@ private fun DepartmentBreakdown(cart: Cart) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                "${(fraction * 100).toInt()}% от суммы · ${section.lines.size} ${ru.moemenyu.app.ui.productWord(section.lines.size)}",
+                "${(ratio * 100).toInt()}% от суммы · ${section.lines.size} ${ru.moemenyu.app.ui.productWord(section.lines.size)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )

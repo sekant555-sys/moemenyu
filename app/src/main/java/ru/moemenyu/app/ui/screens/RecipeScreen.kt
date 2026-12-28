@@ -202,7 +202,7 @@ fun RecipeScreen(vm: AppViewModel, recipeId: String, day: Int?, mealType: String
             }
             item {
                 Text(
-                    "Стоимость порции ориентировочная: считаем по ценам и акциям «Магнита» пропорционально количеству продуктов. В списке покупок упаковки округляются вверх и делятся на все блюда недели.",
+                    "Стоимость порции — по ценам magnit.ru пропорционально количеству продуктов. В списке покупок упаковки округляются вверх и делятся на все блюда недели.",
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                 )
