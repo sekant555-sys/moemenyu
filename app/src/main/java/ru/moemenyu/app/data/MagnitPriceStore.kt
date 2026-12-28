@@ -25,6 +25,7 @@ class MagnitPriceStore(context: Context) {
                     price = o.getDouble("price"),
                     oldPrice = if (o.isNull("oldPrice")) null else o.getDouble("oldPrice"),
                     discountPercent = o.optInt("discountPercent", 0),
+                    url = o.optString("url", ""),
                 )
             }
             if (products.isEmpty()) return null
@@ -61,6 +62,7 @@ class MagnitPriceStore(context: Context) {
                 o.put("price", p.price)
                 if (p.oldPrice != null) o.put("oldPrice", p.oldPrice) else o.put("oldPrice", JSONObject.NULL)
                 o.put("discountPercent", p.discountPercent)
+                o.put("url", p.url)
                 arr.put(o)
             }
             root.put("products", arr)

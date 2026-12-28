@@ -5,6 +5,7 @@ package ru.moemenyu.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -51,6 +54,7 @@ import ru.moemenyu.app.ui.components.Pill
 import ru.moemenyu.app.ui.components.PrimaryButton
 import ru.moemenyu.app.ui.components.ScreenHeader
 import ru.moemenyu.app.ui.components.SoftCard
+import ru.moemenyu.app.ui.components.openInBrowser
 import ru.moemenyu.app.ui.components.pantryLabel
 import ru.moemenyu.app.ui.productWord
 import kotlin.math.abs
@@ -58,6 +62,7 @@ import kotlin.math.abs
 @Composable
 fun CartScreen(vm: AppViewModel) {
     val colors = MaterialTheme.colorScheme
+    val context = LocalContext.current
     val profile = vm.profile ?: return
     val cart = vm.cart ?: return
     val checked = vm.checked
@@ -126,6 +131,11 @@ fun CartScreen(vm: AppViewModel) {
                             line = line,
                             checked = line.ingredientId in checked,
                             onToggle = { vm.toggleChecked(line.ingredientId) },
+                            onOpenProduct = {
+                                if (line.productUrl.isNotBlank() && !openInBrowser(context, line.productUrl)) {
+                                    vm.message = "Не удалось открыть страницу товара на magnit.ru"
+                                }
+                            },
                         )
                         if (index != section.lines.lastIndex) {
                             HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.6f))
@@ -142,7 +152,7 @@ fun CartScreen(vm: AppViewModel) {
         }
         item {
             Text(
-                "Цены, фасовка и акции — из поиска magnit.ru на дату обновления; в магазине они могут отличаться. Упаковки округляем вверх: остатки пригодятся на следующую неделю.",
+                "Нажмите на товар, чтобы открыть его страницу на magnit.ru в браузере (не в приложении «Магнит»); галочка отмечает покупку. Цены, фасовка и акции — из поиска magnit.ru на дату обновления; в магазине они могут отличаться. Упаковки округляем вверх: остатки пригодятся на следующую неделю.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp),
@@ -229,29 +239,48 @@ private fun DepartmentHeader(section: CartSection) {
 }
 
 @Composable
-private fun CartLineRow(line: CartLine, checked: Boolean, onToggle: () -> Unit) {
+private fun CartLineRow(
+    line: CartLine,
+    checked: Boolean,
+    onToggle: () -> Unit,
+    onOpenProduct: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
+    val hasLink = line.productUrl.isNotBlank()
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         verticalAlignment = Alignment.Top,
     ) {
         val boxShape = RoundedCornerShape(8.dp)
+        // Checkbox area: tapping here marks the product as bought (the row itself opens the product page).
         Box(
             modifier = Modifier
-                .padding(top = 2.dp)
-                .size(24.dp)
-                .clip(boxShape)
-                .background(if (checked) colors.primary else colors.surfaceContainerLow)
-                .border(1.5.dp, if (checked) colors.primary else colors.outline, boxShape)
-                .clickable(onClick = onToggle),
+                .size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() }),
             contentAlignment = Alignment.Center,
         ) {
-            if (checked) {
-                Icon(painterResource(R.drawable.ic_check), contentDescription = "Куплено", tint = colors.onPrimary, modifier = Modifier.size(16.dp))
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .clip(boxShape)
+                    .background(if (checked) colors.primary else colors.surfaceContainerLow)
+                    .border(1.5.dp, if (checked) colors.primary else colors.outline, boxShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (checked) {
+                    Icon(painterResource(R.drawable.ic_check), contentDescription = "Куплено", tint = colors.onPrimary, modifier = Modifier.size(16.dp))
+                }
             }
         }
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
+        Spacer(Modifier.width(4.dp))
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .clip(RoundedCornerShape(12.dp))
+                .then(if (hasLink) Modifier.clickable(role = Role.Button, onClick = onOpenProduct) else Modifier)
+                .padding(vertical = 4.dp),
+        ) {
             Text(
                 text = line.productTitle,
                 style = MaterialTheme.typography.titleSmall,
@@ -286,9 +315,17 @@ private fun CartLineRow(line: CartLine, checked: Boolean, onToggle: () -> Unit) 
                     )
                 }
             }
+            if (hasLink) {
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    "Открыть на magnit.ru ↗",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.primary,
+                )
+            }
         }
         Spacer(Modifier.width(8.dp))
-        Column(horizontalAlignment = Alignment.End) {
+        Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(top = 4.dp)) {
             Text(
                 Fmt.money(line.lineTotal),
                 style = MaterialTheme.typography.titleMedium,

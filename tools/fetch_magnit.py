@@ -17,6 +17,7 @@ import re
 import shutil
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
@@ -115,6 +116,14 @@ def offer_from_item(ingredient, rule, item, index):
         discount = int(discount)
         if discount <= 0:
             old_price, discount = None, 0
+    # canonical magnit.ru product page: /product/<id>-<seoCode> (redirects from /product/<id>)
+    item_id = str(item.get("id") or item.get("productId") or "").strip()
+    seo_code = str(item.get("seoCode") or "").strip()
+    product_url = ""
+    if item_id.isdigit():
+        product_url = "https://magnit.ru/product/" + item_id
+        if seo_code:
+            product_url += "-" + urllib.parse.quote(seo_code, safe="-_~")
     return {
         "ingredientId": ingredient["id"],
         "title": name,
@@ -124,6 +133,7 @@ def offer_from_item(ingredient, rule, item, index):
         "price": rub(round(price_kop)),
         "oldPrice": old_price,
         "discountPercent": discount,
+        "url": product_url,
         "_dist": 0.0,
         "_order": index,
     }

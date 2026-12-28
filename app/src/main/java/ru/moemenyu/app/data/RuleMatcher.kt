@@ -14,6 +14,8 @@ data class MagnitItem(
     val weighted: Boolean,
     val shelfWeight: Double?,
     val shelfLabel: String?,
+    val id: String = "",
+    val seoCode: String = "",
 )
 
 data class PickedProduct(
@@ -23,6 +25,7 @@ data class PickedProduct(
     val price: Double,
     val oldPrice: Double?,
     val discountPercent: Int,
+    val url: String = "",
 )
 
 /**
@@ -80,6 +83,16 @@ object RuleMatcher {
         else -> "упаковка " + Fmt.quantity(pack, unit)
     }
 
+    /** Canonical product page on magnit.ru: /product/<id>-<seoCode> (redirects from /product/<id>). */
+    fun productPageUrl(item: MagnitItem): String {
+        val id = item.id.trim()
+        if (id.isEmpty() || !id.all { it.isDigit() }) return ""
+        val seo = item.seoCode.trim()
+        if (seo.isEmpty()) return "https://magnit.ru/product/$id"
+        val encoded = java.net.URLEncoder.encode(seo, "UTF-8").replace("+", "%20")
+        return "https://magnit.ru/product/$id-$encoded"
+    }
+
     fun offerFromItem(ingredient: Ingredient, rule: Rule, item: MagnitItem): PickedProduct? {
         val name = item.name.trim()
         if (name.isEmpty()) return null
@@ -118,6 +131,7 @@ object RuleMatcher {
             price = price,
             oldPrice = oldPrice,
             discountPercent = discount,
+            url = productPageUrl(item),
         )
     }
 
@@ -151,6 +165,7 @@ object RuleMatcher {
         price = offer.price,
         oldPrice = offer.oldPrice,
         discountPercent = offer.discountPercent,
+        url = offer.url,
     )
 
     /** Parses one item of /webgate/v2/goods/search response. */
@@ -171,6 +186,8 @@ object RuleMatcher {
             weighted = weighted?.optBoolean("isWeighted", false) == true,
             shelfWeight = shelfWeight,
             shelfLabel = shelfLabel,
+            id = json.optString("id", "").ifBlank { json.optString("productId", "") },
+            seoCode = json.optString("seoCode", ""),
         )
     }
 }

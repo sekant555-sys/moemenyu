@@ -31,6 +31,8 @@ data class Product(
     val price: Double,
     val oldPrice: Double?,
     val discountPercent: Int,
+    /** Product page on magnit.ru, e.g. https://magnit.ru/product/1000117012-agrokompleks_... */
+    val url: String = "",
 )
 
 data class MagnetMeta(
@@ -201,6 +203,8 @@ data class CartLine(
     val lineOldTotal: Double,
     val departmentId: String,
     val discountPercent: Int,
+    /** Product page on magnit.ru (opened in the browser when the product is tapped). */
+    val productUrl: String = "",
 ) {
     val hasPromo: Boolean get() = discountPercent > 0 && oldPrice != null && oldPrice > price
     val lineSavings: Double get() = roundMoney(lineOldTotal - lineTotal)

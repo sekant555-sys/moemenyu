@@ -357,6 +357,7 @@ class MenuGenerator(private val catalog: Catalog) {
                     lineOldTotal = roundMoney(packs * oldPrice),
                     departmentId = ingredient.department,
                     discountPercent = product.discountPercent,
+                    productUrl = product.url,
                 )
             )
         }

@@ -4,6 +4,15 @@
     <!-- The only network use: checking GitHub Releases for a newer app version. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Lets us see browsers / app-link handlers to open product pages strictly in a browser. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

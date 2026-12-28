@@ -44,6 +44,7 @@ object CatalogLoader {
                 price = it.getDouble("price"),
                 oldPrice = if (it.isNull("oldPrice")) null else it.getDouble("oldPrice"),
                 discountPercent = it.optInt("discountPercent", 0),
+                url = it.optString("url", ""),
             )
         }
         val meta = metaJson?.takeIf { it.isNotBlank() }?.let { text ->

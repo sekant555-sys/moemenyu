@@ -72,12 +72,17 @@ class MagnetDataTest {
 
         val promos = catalog.products.filter { it.oldPrice != null && it.oldPrice!! > it.price && it.discountPercent > 0 }
         assertTrue("expected at least 10 real promo products, got ${promos.size}", promos.size >= 10)
+        val productUrlPattern = Regex("^https://magnit\\.ru/product/\\d+(-[A-Za-z0-9_%.\\-]+)?$")
         for (p in catalog.products) {
             val ingredient = catalog.ingredientById.getValue(p.ingredientId)
             assertEquals("unit mismatch for ${p.ingredientId}", ingredient.unit, p.unit)
             assertTrue("pack must be positive for ${p.ingredientId}", p.packSize > 0.0)
-            if (!ingredient.staple) assertTrue("price must be positive for ${p.ingredientId}", p.price > 0.0)
+            if (!ingredient.staple) {
+                assertTrue("price must be positive for ${p.ingredientId}", p.price > 0.0)
+                assertTrue("product page url expected for ${p.ingredientId}: '${p.url}'", productUrlPattern.matches(p.url))
+            }
         }
+        assertTrue("at least 70 products with magnit.ru links expected", catalog.products.count { it.url.startsWith("https://magnit.ru/product/") } >= 70)
         // every non-staple ingredient has a product sourced from the rules
         for (ingredient in catalog.ingredients.filter { !it.staple }) {
             val product = catalog.productByIngredient[ingredient.id]
@@ -117,7 +122,7 @@ class MagnetDataTest {
             MagnitItem("Молоко 900мл", 8999, null, 0, false, null, null),
             MagnitItem("Молоко 930мл", 10499, null, 0, false, null, null),
             MagnitItem("Молоко 1л", 9500, null, 0, false, null, null),
-            MagnitItem("Молоко 900мл акция", 7999, 9999, 20, false, null, null),
+            MagnitItem("Молоко 900мл акция", 7999, 9999, 20, false, null, null, id = "123456", seoCode = "milk_900_akciya"),
             MagnitItem("Сыр 200г", 10000, null, 0, false, null, null), // wrong product
         )
         val picked = RuleMatcher.pickOffer(milkIngredient, rule, items)
@@ -129,11 +134,18 @@ class MagnetDataTest {
         assertEquals(79.99, picked.price, 1e-9)
         assertEquals(99.99, picked.oldPrice!!, 1e-9)
         assertEquals(20, picked.discountPercent)
+        assertEquals("https://magnit.ru/product/123456-milk_900_akciya", picked.url)
 
         val product = RuleMatcher.toProduct(milkIngredient, picked)
         assertEquals("milk", product.ingredientId)
         assertEquals("ml", product.unit)
         assertEquals(79.99, product.price, 1e-9)
+        assertEquals("https://magnit.ru/product/123456-milk_900_akciya", product.url)
+
+        // url construction edge cases
+        assertEquals("", RuleMatcher.productPageUrl(MagnitItem("Без id", 100, null, 0, false, null, null)))
+        assertEquals("https://magnit.ru/product/123", RuleMatcher.productPageUrl(MagnitItem("Без seo", 100, null, 0, false, null, null, id = "123")))
+        assertEquals("https://magnit.ru/product/123-abc_def", RuleMatcher.productPageUrl(MagnitItem("seo", 100, null, 0, false, null, null, id = "123", seoCode = "abc_def")))
 
         assertNull("no matching products", RuleMatcher.pickOffer(milkIngredient, rule, items.filter { it.name.contains("Сыр") }))
         assertNull("no items", RuleMatcher.pickOffer(milkIngredient, rule, emptyList()))
@@ -142,13 +154,17 @@ class MagnetDataTest {
     @Test
     fun weightedAndPromoItemsAreParsedFromApiJson() {
         val sourCream = RuleMatcher.parseItem(JSONObject("""
-            {"name":"Сметана Платье в Горошек 15% 300г","price":7999,
+            {"id":"8000099169","seoCode":"plate_v_goroshek_smetana_15_300g_pl_st",
+             "name":"Сметана Платье в Горошек 15% 300г","price":7999,
              "promotion":{"discountPercent":24,"oldPrice":10599,"isPromotion":true},
              "weighted":{"isWeighted":false,"shelfWeight":null,"shelfLabel":null}}
         """.trimIndent()))
         assertEquals(7999, sourCream.priceKopecks)
         assertEquals(10599, sourCream.oldPriceKopecks)
         assertEquals(24, sourCream.discountPercent)
+        assertEquals("8000099169", sourCream.id)
+        assertEquals("plate_v_goroshek_smetana_15_300g_pl_st", sourCream.seoCode)
+        assertEquals("https://magnit.ru/product/8000099169-plate_v_goroshek_smetana_15_300g_pl_st", RuleMatcher.productPageUrl(sourCream))
         assertFalse(sourCream.weighted)
 
         val potato = RuleMatcher.parseItem(JSONObject("""
@@ -188,5 +204,10 @@ class MagnetDataTest {
         val baseCart = MenuGenerator(catalog).buildCart(profile, plan)
         val doubledCart = MenuGenerator(doubled).buildCart(profile, plan)
         assertEquals(roundMoney(baseCart.total * 2), doubledCart.total, 0.05)
+        // cart lines carry the magnit.ru product page for tap-to-open
+        for (line in baseCart.lines) {
+            assertEquals(catalog.product(line.ingredientId).url, line.productUrl)
+            assertTrue("product page link expected for ${line.ingredientId}", line.productUrl.startsWith("https://magnit.ru/product/"))
+        }
     }
 }
