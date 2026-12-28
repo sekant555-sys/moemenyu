@@ -73,21 +73,23 @@ class ShoppingListShareTest {
     @Test
     fun markdownContainsSectionsTotalsAndCheckboxes() {
         val md = ShoppingListShare.toMarkdown(cart, checked = setOf("milk"), profile = profile)
-        assertTrue(md.startsWith("# Список покупок на неделю"))
-        assertTrue(md.contains("«Магнит» · 2 взрослых · 2 приёма пищи в день"))
+        assertTrue(md.startsWith("Список покупок на неделю"))
+        assertTrue(md.contains("Магнит · 2 взрослых · 2 приёма пищи в день"))
+        assertFalse("no quote marks", md.contains("«") || md.contains("»") || md.contains("\""))
+        assertFalse("no markdown markers", md.contains("*") || md.contains("#") || md.contains("["))
         assertTrue(md.contains("Куплено: 1 из 2 · Итого: 221,47 ₽ · Выгода: 34 ₽"))
-        assertTrue(md.contains("## 🥛 Молочная продукция — 165,98 ₽"))
-        assertTrue(md.contains("## 🍞 Хлеб и выпечка — 55,49 ₽"))
+        assertTrue(md.contains("🥛 Молочная продукция — 165,98 ₽"))
+        assertTrue(md.contains("🍞 Хлеб и выпечка — 55,49 ₽"))
         assertTrue(
             md.contains(
-                "- [x] **Молоко Агрокомплекс пастеризованное 3.2% 900мл** — 2 × 900 мл (нужно 1,5 л) — " +
+                "☑ Молоко Агрокомплекс пастеризованное 3.2% 900мл — 2 × 900 мл (нужно 1,5 л) — " +
                     "82,99 ₽ × 2 = 165,98 ₽ (−17%, было 99,99 ₽, выгода 34 ₽)"
             )
         )
         assertTrue(
-            md.contains("- [ ] **Батон нарезной 350г** — 350 г (нужно 300 г) — 55,49 ₽")
+            md.contains("☐ Батон нарезной 350г — 350 г (нужно 300 г) — 55,49 ₽")
         )
-        assertTrue(md.contains("**Итого: 221,47 ₽** · выгода по акциям: 34 ₽"))
+        assertTrue(md.contains("Итого: 221,47 ₽ · выгода по акциям: 34 ₽"))
         assertTrue(md.contains("Бюджет: 7 000 ₽ · остаток 6 778,53 ₽"))
         assertFalse("no HTML", md.contains("<"))
         assertFalse("no personal data", md.contains("https://"))
@@ -98,18 +100,20 @@ class ShoppingListShareTest {
         val over = cart.copy(total = 7500.0, savings = 0.0, budget = 7000)
         val md = ShoppingListShare.toMarkdown(over, checked = emptySet(), profile = profile)
         assertTrue(md.contains("Куплено: 0 из 2 · Итого: 7 500 ₽"))
-        assertTrue(md.contains("- [ ] **Молоко"))
+        assertTrue(md.contains("☐ Молоко"))
         assertFalse(md.contains("выгода по акциям"))
         assertTrue(md.contains("Бюджет: 7 000 ₽ · перерасход 500 ₽"))
-        assertFalse(md.contains("- [x]"))
+        assertFalse(md.contains("☑"))
+        assertFalse("no markdown markers", md.contains("*") || md.contains("#") || md.contains("["))
     }
 
     @Test
     fun emptyCartStillProducesHeader() {
         val empty = Cart(emptyList(), emptyList(), emptyList(), emptyList(), 0.0, 0.0, 0.0, 0.0, 7000)
         val md = ShoppingListShare.toMarkdown(empty, checked = emptySet(), profile = profile)
-        assertTrue(md.startsWith("# Список покупок на неделю"))
+        assertTrue(md.startsWith("Список покупок на неделю"))
         assertTrue(md.contains("Куплено: 0 из 0"))
-        assertTrue(md.contains("**Итого: 0 ₽**"))
+        assertTrue(md.contains("Итого: 0 ₽"))
+        assertFalse("no markdown markers", md.contains("*") || md.contains("#") || md.contains("["))
     }
 }

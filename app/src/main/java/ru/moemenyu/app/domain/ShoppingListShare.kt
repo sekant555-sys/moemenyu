@@ -5,29 +5,32 @@ import ru.moemenyu.app.data.CartLine
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Profile
 
-/** Builds a shareable Markdown checklist of the shopping list (no personal data or links). */
+/**
+ * Builds a clean shareable text checklist of the shopping list.
+ * Plain text (no Markdown markers, quotes or links) so messengers and notes show it nicely.
+ */
 object ShoppingListShare {
 
     fun toMarkdown(cart: Cart, checked: Set<String>, profile: Profile): String {
         val sb = StringBuilder()
-        sb.appendLine("# Список покупок на неделю")
+        sb.appendLine("Список покупок на неделю")
         sb.appendLine()
-        sb.appendLine("«Магнит» · ${profile.peopleLabel} · ${profile.mealsPerDay} ${mealWord(profile.mealsPerDay)} в день")
+        sb.appendLine("Магнит · ${profile.peopleLabel} · ${profile.mealsPerDay} ${mealWord(profile.mealsPerDay)} в день")
         val bought = cart.lines.count { it.ingredientId in checked }
         val savingsPart = if (cart.savings > 0.0) " · Выгода: ${Fmt.money(cart.savings)}" else ""
         sb.appendLine("Куплено: $bought из ${cart.lines.size} · Итого: ${Fmt.money(cart.total)}$savingsPart")
 
         for (section in cart.sections) {
             sb.appendLine()
-            sb.appendLine("## ${section.department.emoji} ${section.department.title} — ${Fmt.money(section.total)}")
+            sb.appendLine("${section.department.emoji} ${section.department.title} — ${Fmt.money(section.total)}")
             for (line in section.lines) {
-                sb.appendLine(lineMarkdown(line, line.ingredientId in checked))
+                sb.appendLine(lineText(line, line.ingredientId in checked))
             }
         }
 
         sb.appendLine()
         val totalSavings = if (cart.savings > 0.0) " · выгода по акциям: ${Fmt.money(cart.savings)}" else ""
-        sb.appendLine("**Итого: ${Fmt.money(cart.total)}**$totalSavings")
+        sb.appendLine("Итого: ${Fmt.money(cart.total)}$totalSavings")
         val budgetTail = if (cart.withinBudget) {
             "остаток ${Fmt.money(cart.budgetLeft)}"
         } else {
@@ -37,8 +40,8 @@ object ShoppingListShare {
         return sb.toString().trimEnd()
     }
 
-    private fun lineMarkdown(line: CartLine, checked: Boolean): String {
-        val box = if (checked) "[x]" else "[ ]"
+    private fun lineText(line: CartLine, checked: Boolean): String {
+        val box = if (checked) "☑" else "☐"
         val pack = if (line.packs > 1) {
             "${line.packs} × ${Fmt.quantity(line.packSize, line.unit)}"
         } else {
@@ -55,7 +58,7 @@ object ShoppingListShare {
         } else {
             ""
         }
-        return "- $box **${line.productTitle}** — $pack (нужно $need) — $price$promo"
+        return "$box ${line.productTitle} — $pack (нужно $need) — $price$promo"
     }
 
     private fun mealWord(n: Int): String = when {
