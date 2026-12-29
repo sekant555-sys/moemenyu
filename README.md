@@ -4,6 +4,7 @@ Android-приложение — аналог «Лёгкости» только 
 
 - **Репозиторий:** <https://github.com/sekant555-sys/moemenyu>
 - **Последний релиз и APK:** <https://github.com/sekant555-sys/moemenyu/releases/latest>
+- **Релиз 1.6.1 (app_open при каждом возврате в приложение):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.6.1>
 - **Релиз 1.6 (8 кухонь и 201 рецепт):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.6>
 - **Релиз 1.5.1 (чистый текст списка при отправке в мессенджеры):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.5.1>
 - **Релиз 1.5 (поделиться списком, режим готовки, закрепление блюд, обновление в приложении):** <https://github.com/sekant555-sys/moemenyu/releases/tag/v1.5>
@@ -20,7 +21,7 @@ Android-приложение — аналог «Лёгкости» только 
 |---|---|
 | Название | МоеМеню |
 | Пакет | `ru.moemenyu.app` |
-| Версия | 1.6 (versionCode 9) |
+| Версия | 1.6.1 (versionCode 10) |
 | minSdk / targetSdk | 26 (Android 8.0) / 37 |
 | Стек | Kotlin 2.2.10, Jetpack Compose (BOM 2025.12.00), Material 3, AGP 9.5.1, Gradle 9.6 |
 | Хранилище | `user_state.json` (профиль, план, избранное, отметки, пропущенное обновление, выбранные товары, настройка статистики, прогресс готовки, закреплённые блюда), `magnit_prices.json` (последний живой снимок цен и вариантов товаров), каталог в `assets` |
@@ -105,14 +106,14 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk` (готовая копия — `dist/MoeMenu-1.6.apk`, debug-подпись). Для сборки с Firebase Analytics положите `google-services.json` от проекта `moemenyu-app` в `app/`; без него APK собирается с отключённой аналитикой.
+APK: `app/build/outputs/apk/debug/app-debug.apk` (готовая копия — `dist/MoeMenu-1.6.1.apk`, debug-подпись). Для сборки с Firebase Analytics положите `google-services.json` от проекта `moemenyu-app` в `app/`; без него APK собирается с отключённой аналитикой.
 
 Установка на телефон по Wi-Fi (отладка по Wi-Fi должна быть включена):
 
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb connect <IP_ТЕЛЕФОНА>:<ПОРТ>
-& $adb -s <IP_ТЕЛЕФОНА>:<ПОРТ> install -r dist\MoeMenu-1.6.apk
+& $adb -s <IP_ТЕЛЕФОНА>:<ПОРТ> install -r dist\MoeMenu-1.6.1.apk
 ```
 
 ## Тесты
