@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -57,7 +58,9 @@ import ru.moemenyu.app.ui.components.SecondaryButton
 import ru.moemenyu.app.ui.components.SoftCard
 import ru.moemenyu.app.ui.screens.CartScreen
 import ru.moemenyu.app.ui.screens.FavoritesScreen
+import ru.moemenyu.app.ui.screens.IdeasScreen
 import ru.moemenyu.app.ui.screens.ProfileScreen
+import ru.moemenyu.app.ui.screens.TodayScreen
 import kotlin.math.abs
 
 val DAY_SHORT = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
@@ -85,15 +88,16 @@ fun mealWord(n: Int): String = when {
 private data class TabItem(val label: String, val icon: Int)
 
 private val TABS = listOf(
-    TabItem("Меню", R.drawable.ic_home),
+    TabItem("Сегодня", R.drawable.ic_home),
     TabItem("Покупки", R.drawable.ic_cart),
     TabItem("Избранное", R.drawable.ic_heart_filled),
+    TabItem("Идеи", R.drawable.ic_ideas),
     TabItem("Профиль", R.drawable.ic_person),
 )
 
 @Composable
 fun MainScaffold(vm: AppViewModel) {
-    val currentTab = (vm.screen as? Screen.Main)?.tab ?: Tabs.MENU
+    val currentTab = (vm.screen as? Screen.Main)?.tab ?: Tabs.TODAY
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
@@ -126,9 +130,10 @@ fun MainScaffold(vm: AppViewModel) {
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when (currentTab) {
-                Tabs.MENU -> MenuScreen(vm)
+                Tabs.TODAY -> TodayScreen(vm)
                 Tabs.CART -> CartScreen(vm)
                 Tabs.FAVORITES -> FavoritesScreen(vm)
+                Tabs.IDEAS -> IdeasScreen(vm)
                 else -> ProfileScreen(vm)
             }
         }
@@ -138,7 +143,21 @@ fun MainScaffold(vm: AppViewModel) {
 // ---------------------------------- Menu ------------------------------------
 
 @Composable
-fun MenuScreen(vm: AppViewModel) {
+fun WeekScreen(vm: AppViewModel) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(colors.background)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+    ) {
+        MenuScreen(vm, showBack = true)
+    }
+}
+
+@Composable
+fun MenuScreen(vm: AppViewModel, showBack: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val profile = vm.profile ?: return
     val plan = vm.plan ?: return
@@ -155,6 +174,7 @@ fun MenuScreen(vm: AppViewModel) {
             ScreenHeader(
                 title = "Меню на неделю",
                 subtitle = "${profile.peopleLabel} · ${profile.mealsPerDay} ${mealWord(profile.mealsPerDay)} в день",
+                onBack = if (showBack) ({ vm.back() }) else null,
             )
         }
         item { MenuBudgetCard(cart = cart, onClick = vm::openBudget) }

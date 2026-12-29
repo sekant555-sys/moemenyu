@@ -1,6 +1,7 @@
 package ru.moemenyu.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -43,10 +45,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.moemenyu.app.R
+import ru.moemenyu.app.data.Avatars
 import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Fmt
 import ru.moemenyu.app.data.Ingredient
+import ru.moemenyu.app.domain.IdeaRules
 import ru.moemenyu.app.ui.AppViewModel
 import ru.moemenyu.app.ui.Tabs
 import ru.moemenyu.app.ui.components.EmojiTile
@@ -153,6 +157,7 @@ fun ProfileScreen(vm: AppViewModel) {
     val profile = vm.profile ?: return
     val catalog = vm.catalogData
     var showAnalyticsOffDialog by remember { mutableStateOf(false) }
+    var showIdentityDialog by remember { mutableStateOf(false) }
     val homemade = catalog.homemadeIngredients
     val stockCount = profile.stockCount(homemade)
     val favoriteCount = vm.favorites.size
@@ -185,6 +190,38 @@ fun ProfileScreen(vm: AppViewModel) {
                                 color = colors.onSurfaceVariant,
                             )
                         }
+                    }
+                }
+            }
+
+            // ------------------------- Community identity --------------------
+            item {
+                SoftCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        EmojiTile(
+                            emoji = vm.identity.emoji,
+                            size = 52.dp,
+                            emojiSize = 26,
+                            background = colors.primaryContainer.copy(alpha = 0.6f),
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Вы в идеях сообщества", style = MaterialTheme.typography.titleMedium)
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                if (vm.identity.hasNickname) "Ник: ${vm.identity.nickname}"
+                                else "Ник не выбран — нужен, чтобы предложить идею",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                        SettingsAction(
+                            text = if (vm.identity.hasNickname) "Изменить" else "Выбрать",
+                            onClick = {
+                                vm.clearIdentityError()
+                                showIdentityDialog = true
+                            },
+                        )
                     }
                 }
             }
@@ -495,6 +532,16 @@ fun ProfileScreen(vm: AppViewModel) {
             )
         }
 
+        if (showIdentityDialog) {
+            IdentityDialog(
+                vm = vm,
+                onDismiss = {
+                    vm.clearIdentityError()
+                    showIdentityDialog = false
+                },
+            )
+        }
+
         if (vm.showResetDialog) {
             AlertDialog(
                 onDismissRequest = { vm.showResetDialog = false },
@@ -521,6 +568,88 @@ fun ProfileScreen(vm: AppViewModel) {
             )
         }
     }
+}
+
+@Composable
+private fun IdentityDialog(vm: AppViewModel, onDismiss: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    var nickname by remember { mutableStateOf(vm.identity.nickname) }
+    var avatar by remember { mutableStateOf(vm.identity.avatar) }
+    val validation = IdeaRules.validateNickname(nickname)
+    val errorText = vm.identityError ?: validation
+    AlertDialog(
+        onDismissRequest = { if (!vm.identitySaving) onDismiss() },
+        containerColor = colors.surfaceContainerLowest,
+        shape = RoundedCornerShape(28.dp),
+        title = { Text("Ник и аватар") },
+        text = {
+            Column {
+                Text(
+                    "Ник и аватар видны рядом с вашими идеями в разделе «Идеи». Можно менять в любое время.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(10.dp))
+                OutlinedTextField(
+                    value = nickname,
+                    onValueChange = {
+                        nickname = it.take(IdeaRules.MAX_NICKNAME_LENGTH + 4)
+                        vm.clearIdentityError()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text("Ник") },
+                    isError = errorText != null,
+                    supportingText = {
+                        Text(errorText ?: "${nickname.trim().length}/${IdeaRules.MAX_NICKNAME_LENGTH} · буквы, цифры, _ и -")
+                    },
+                )
+                Spacer(Modifier.height(10.dp))
+                Text("Аватар", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(8.dp))
+                Avatars.all.chunked(5).forEach { rowAvatars ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        rowAvatars.forEach { option ->
+                            val selected = option.id == avatar
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
+                                    .then(
+                                        if (selected) Modifier.border(1.5.dp, colors.primary, RoundedCornerShape(14.dp))
+                                        else Modifier
+                                    )
+                                    .clickable { avatar = option.id },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(option.emoji, fontSize = 24.sp, lineHeight = 28.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    vm.saveIdentity(nickname, avatar) { ok, _ ->
+                        if (ok) onDismiss()
+                    }
+                },
+                enabled = validation == null && !vm.identitySaving,
+            ) {
+                Text(if (vm.identitySaving) "Сохраняем…" else "Сохранить", fontWeight = FontWeight.SemiBold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !vm.identitySaving) { Text("Отмена") }
+        },
+    )
 }
 
 private fun priceSourceText(vm: AppViewModel): String {

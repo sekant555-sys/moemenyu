@@ -1,0 +1,148 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    // Public community profile: nickname + preset avatar (no personal data).
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'nicknameKey', 'avatar', 'updatedAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2
+        && request.resource.data.nickname.size() <= 20;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Nickname uniqueness reservation: nicknames/{lowercaseNickname}.
+    // The lowercase key is computed by the client and stored in nicknameKey: rules string
+    // lower() only handles ASCII, so it cannot lowercase Cyrillic nicknames reliably.
+    match /nicknames/{key} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.nicknameKey is string
+        && request.resource.data.nicknameKey.size() >= 2
+        && request.resource.data.nicknameKey.size() <= 20
+        && key == request.resource.data.nicknameKey;
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.nicknameKey is string
+        && request.resource.data.nicknameKey.size() >= 2
+        && request.resource.data.nicknameKey.size() <= 20
+        && key == request.resource.data.nicknameKey;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Weekly ideas: one document per user per ISO week (document id = author uid).
+    match /weeks/{weekId}/ideas/{ideaId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && ideaId == request.auth.uid
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 280
+        && request.resource.data.authorNickname is string
+        && request.resource.data.authorNickname.size() >= 2
+        && request.resource.data.authorNickname.size() <= 20
+        && request.resource.data.authorAvatar is string
+        && request.resource.data.likeCount == 0
+        && request.resource.data.reportCount == 0
+        && request.resource.data.hidden == false
+        && request.resource.data.status == 'open'
+        && request.resource.data.doneVersion == ''
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn() && (
+        // Author may refresh the nickname/avatar label on their idea.
+        (request.auth.uid == resource.data.authorUid
+          && changedOnly(['authorNickname', 'authorAvatar'])
+          && request.resource.data.authorNickname is string
+          && request.resource.data.authorNickname.size() >= 2
+          && request.resource.data.authorNickname.size() <= 20
+          && request.resource.data.authorAvatar is string)
+        ||
+        // Like counter changes only together with the caller's own like document.
+        (changedOnly(['likeCount'])
+          && (
+            (request.resource.data.likeCount == resource.data.likeCount + 1
+              && existsAfter(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)/likes/$(request.auth.uid)))
+            ||
+            (request.resource.data.likeCount == resource.data.likeCount - 1
+              && !existsAfter(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)/likes/$(request.auth.uid)))
+          ))
+        ||
+        // A report increments reportCount; after 3 reports the idea is hidden.
+        (changedOnly(['reportCount', 'hidden'])
+          && request.resource.data.reportCount == resource.data.reportCount + 1
+          && existsAfter(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)/reports/$(request.auth.uid))
+          && request.resource.data.hidden == (resource.data.hidden || request.resource.data.reportCount >= 3))
+      );
+
+      // Ideas are removed only from the Firebase Console (admin bypasses rules).
+      allow delete: if false;
+
+      match /likes/{uid} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && exists(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId))
+          && getAfter(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)).data.likeCount
+             == get(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)).data.likeCount + 1;
+        allow delete: if signedIn()
+          && uid == request.auth.uid
+          && getAfter(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)).data.likeCount
+             == get(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)).data.likeCount - 1;
+        allow update: if false;
+      }
+
+      match /reports/{uid} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && exists(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId))
+          && getAfter(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)).data.reportCount
+             == get(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId)).data.reportCount + 1;
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && exists(/databases/$(database)/documents/weeks/$(weekId)/ideas/$(ideaId))
+          && request.resource.data.keys().hasOnly(['text', 'authorUid', 'authorNickname', 'authorAvatar', 'createdAt'])
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 200
+          && request.resource.data.authorNickname is string
+          && request.resource.data.authorNickname.size() >= 2
+          && request.resource.data.authorNickname.size() <= 20
+          && request.resource.data.authorAvatar is string
+          && request.resource.data.createdAt == request.time;
+        allow delete: if signedIn() && resource.data.authorUid == request.auth.uid;
+        allow update: if false;
+      }
+    }
+
+    // Implemented requests ("Сделано") are maintained from the Firebase Console.
+    match /doneIdeas/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}

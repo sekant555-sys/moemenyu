@@ -303,6 +303,8 @@ data class PersistedState(
     val cookingProgress: Map<String, Set<Int>> = emptyMap(),
     /** User-pinned dishes: "day:mealType" -> recipeId. */
     val pinnedMeals: Map<String, String> = emptyMap(),
+    /** Community identity: nickname and preset avatar (no personal data). */
+    val identity: UserIdentity = UserIdentity(),
 ) {
     val onboarded: Boolean get() = profile != null
 }

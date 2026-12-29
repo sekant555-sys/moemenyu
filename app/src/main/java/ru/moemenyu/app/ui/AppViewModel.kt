@@ -26,12 +26,21 @@ import ru.moemenyu.app.MoeMenuApp
 import ru.moemenyu.app.data.Allergens
 import ru.moemenyu.app.data.AnalyticsEvents
 import ru.moemenyu.app.data.Appliances
+import ru.moemenyu.app.data.Avatars
 import ru.moemenyu.app.data.Cart
 import ru.moemenyu.app.data.Catalog
 import ru.moemenyu.app.data.CatalogLoader
+import ru.moemenyu.app.data.CommunityComment
+import ru.moemenyu.app.data.CommunityIdea
+import ru.moemenyu.app.data.CommunityRepository
+import ru.moemenyu.app.data.CommunityUnavailableException
 import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Dislikes
+import ru.moemenyu.app.data.DoneIdea
+import ru.moemenyu.app.data.FirebaseCommunityRepository
+import ru.moemenyu.app.data.IdeaAlreadySubmittedException
+import ru.moemenyu.app.data.IdeaStatus
 import ru.moemenyu.app.data.Ingredient
 import ru.moemenyu.app.data.MagnetMeta
 import ru.moemenyu.app.data.MagnetRulesLoader
@@ -40,6 +49,7 @@ import ru.moemenyu.app.data.MagnitItem
 import ru.moemenyu.app.data.MagnitPriceStore
 import ru.moemenyu.app.data.MealTypes
 import ru.moemenyu.app.data.MoeAnalytics
+import ru.moemenyu.app.data.NicknameTakenException
 import ru.moemenyu.app.data.Pantry
 import ru.moemenyu.app.data.PersistedState
 import ru.moemenyu.app.data.PickedProduct
@@ -53,9 +63,13 @@ import ru.moemenyu.app.data.UpdateChecker
 import ru.moemenyu.app.data.UpdateDownloader
 import ru.moemenyu.app.data.UpdateInfo
 import ru.moemenyu.app.data.UpdateRepository
+import ru.moemenyu.app.data.UserIdentity
 import ru.moemenyu.app.data.UserStore
 import ru.moemenyu.app.data.WeekPlan
+import ru.moemenyu.app.domain.IdeaRules
 import ru.moemenyu.app.domain.MenuGenerator
+import ru.moemenyu.app.domain.TodayPlan
+import ru.moemenyu.app.domain.Weeks
 import kotlin.random.Random
 
 sealed interface Screen {
@@ -67,13 +81,18 @@ sealed interface Screen {
     data class RecipePicker(val day: Int, val mealType: String) : Screen
     data object Budget : Screen
     data object Stock : Screen
+    data object Week : Screen
 }
 
 object Tabs {
-    const val MENU = 0
+    const val TODAY = 0
     const val CART = 1
     const val FAVORITES = 2
-    const val PROFILE = 3
+    const val IDEAS = 3
+    const val PROFILE = 4
+
+    /** Kept as an alias so older call sites that meant "the main menu tab" compile. */
+    const val MENU = TODAY
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -112,6 +131,46 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Pinned dishes per slot: "day:mealType" -> recipeId. */
     var pinnedMeals by mutableStateOf<Map<String, String>>(emptyMap())
         private set
+
+    /** Community identity (nickname + preset avatar). Local copy, synced to Firestore on save. */
+    var identity by mutableStateOf(UserIdentity())
+        private set
+    var identitySaving by mutableStateOf(false)
+        private set
+    var identityError by mutableStateOf<String?>(null)
+        private set
+
+    // Community ideas board (Firestore: anonymous auth, one idea per week, likes)
+    private val community: CommunityRepository by lazy { FirebaseCommunityRepository(app) }
+    var ideasWeekId by mutableStateOf(Weeks.weekId())
+        private set
+    var ideas by mutableStateOf<List<CommunityIdea>>(emptyList())
+        private set
+    var doneIdeas by mutableStateOf<List<DoneIdea>>(emptyList())
+        private set
+    var previousWinner by mutableStateOf<CommunityIdea?>(null)
+        private set
+    var previousWinnerWeekId by mutableStateOf(Weeks.previousWeekId())
+        private set
+    var ideasLoading by mutableStateOf(false)
+        private set
+    var ideasLoaded by mutableStateOf(false)
+        private set
+    var ideasError by mutableStateOf<String?>(null)
+        private set
+    var ideasSubmitting by mutableStateOf(false)
+        private set
+    var communityUid by mutableStateOf<String?>(null)
+        private set
+    var likesInFlight by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var commentsByIdea by mutableStateOf<Map<String, List<CommunityComment>>>(emptyMap())
+        private set
+    var commentsLoading by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var commentSubmitting by mutableStateOf<Set<String>>(emptySet())
+        private set
+    private var ideasLoadJob: Job? = null
 
     var screen by mutableStateOf<Screen>(Screen.Welcome)
         private set
@@ -180,6 +239,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     init {
         val persisted = store.load()
         analytics.setEnabled(persisted.profile?.analyticsEnabled ?: true)
+        identity = persisted.identity
         productChoices = persisted.productChoices.filterKeys { it in baseCatalog.ingredientById }
         cookingProgress = persisted.cookingProgress.filterKeys { it in baseCatalog.recipeById }
         pinnedMeals = persisted.pinnedMeals.filter { (key, recipeId) ->
@@ -311,15 +371,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         Screen.Onboarding -> "onboarding"
         Screen.Budget -> "budget"
         Screen.Stock -> "stock"
+        Screen.Week -> "week"
         is Screen.Recipe -> "recipe"
         is Screen.Cooking -> "cooking"
         is Screen.RecipePicker -> "recipe_picker"
         is Screen.Main -> when (current.tab) {
-            Tabs.MENU -> "menu"
+            Tabs.TODAY -> "today"
             Tabs.CART -> "cart"
             Tabs.FAVORITES -> "favorites"
+            Tabs.IDEAS -> "ideas"
             Tabs.PROFILE -> "profile"
-            else -> "menu"
+            else -> "today"
         }
     }
 
@@ -530,7 +592,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 checked = persisted.checked.filter { id -> rebuiltCart.lines.any { it.ingredientId == id } }.toSet()
             }
         }
-        screen = if (profile != null && plan != null) Screen.Main(Tabs.MENU) else Screen.Welcome
+        screen = if (profile != null && plan != null) Screen.Main(Tabs.TODAY) else Screen.Welcome
     }
 
     private fun normalize(p: Profile): Profile {
@@ -564,6 +626,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 productChoices = productChoices,
                 cookingProgress = cookingProgress,
                 pinnedMeals = pinnedMeals,
+                identity = identity,
             )
         )
     }
@@ -588,6 +651,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun switchTab(tab: Int) {
         backStack.clear()
         screen = Screen.Main(tab)
+        if (tab == Tabs.IDEAS) loadCommunity()
     }
 
     fun openRecipe(recipeId: String, day: Int? = null, mealType: String? = null) {
@@ -632,10 +696,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return generator.eligibleRecipes(p, mealType)
     }
 
+    fun openWeek(day: Int = selectedDay) {
+        selectedDay = day.coerceIn(0, 6)
+        navigate(Screen.Week)
+    }
+
+    /** Shows the week menu on the given day (used after pinning a dish on Today). */
     fun showMenuDay(day: Int) {
         selectedDay = day.coerceIn(0, 6)
         backStack.clear()
-        screen = Screen.Main(Tabs.MENU)
+        screen = Screen.Main(Tabs.TODAY)
+        navigate(Screen.Week)
     }
 
     /** Pins [recipeId] to the given slot and updates the current plan/cart immediately. */
@@ -758,10 +829,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         checked = emptySet()
         onboardingError = null
         editing = false
-        selectedDay = 0
+        selectedDay = TodayPlan.dayIndex()
         backStack.clear()
         persist()
-        screen = Screen.Main(if (wasEditing) Tabs.PROFILE else Tabs.MENU)
+        screen = Screen.Main(if (wasEditing) Tabs.PROFILE else Tabs.TODAY)
         message = if (wasEditing) "Меню пересобрано с новыми настройками" else null
         if (!wasEditing) {
             analytics.track(
@@ -1064,6 +1135,256 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         persist()
     }
 
+    // --------------------------- Community identity -------------------------
+
+    /** Avatar picked in Profile; saved locally at once and synced to the reserved nickname. */
+    fun setAvatar(avatarId: String) {
+        val normalized = Avatars.normalize(avatarId)
+        if (normalized == identity.avatar) return
+        val updated = identity.copy(avatar = normalized)
+        identity = updated
+        persist()
+        if (updated.hasNickname) {
+            viewModelScope.launch {
+                withContext(Dispatchers.IO) { community.saveIdentity(updated.nickname, normalized) }
+            }
+        }
+    }
+
+    /**
+     * Validates the nickname locally, reserves it in Firestore (unique across users) and saves
+     * the identity locally. [onDone] receives success flag and an optional error message.
+     */
+    fun saveIdentity(nickname: String, avatarId: String, onDone: (Boolean, String?) -> Unit = { _, _ -> }) {
+        val clean = nickname.trim()
+        val error = IdeaRules.validateNickname(clean)
+        if (error != null) {
+            identityError = error
+            onDone(false, error)
+            return
+        }
+        if (identitySaving) return
+        val avatar = Avatars.normalize(avatarId)
+        identitySaving = true
+        identityError = null
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.saveIdentity(clean, avatar) }
+            identitySaving = false
+            if (result.isSuccess) {
+                identity = UserIdentity(nickname = clean, avatar = avatar)
+                persist()
+                analytics.track(AnalyticsEvents.nicknameSet(avatar))
+                onDone(true, null)
+            } else {
+                val msg = friendlyCommunityError(result.exceptionOrNull())
+                identityError = msg
+                onDone(false, msg)
+            }
+        }
+    }
+
+    fun clearIdentityError() {
+        identityError = null
+    }
+
+    // --------------------------- Community ideas ----------------------------
+
+    /** The current user's idea for the open week, if already submitted. */
+    val myIdea: CommunityIdea?
+        get() = communityUid?.let { uid ->
+            ideas.firstOrNull { it.authorUid == uid && it.weekId == ideasWeekId }
+        }
+
+    /** Loads the current week's ideas and the implemented list; keeps cached lists on failure. */
+    fun loadCommunity(force: Boolean = false) {
+        val nowWeek = Weeks.weekId()
+        if (nowWeek != ideasWeekId) {
+            ideasWeekId = nowWeek
+            ideas = emptyList()
+            ideasLoaded = false
+        }
+        if (ideasLoading) return
+        if (ideasLoaded && !force) return
+        val week = ideasWeekId
+        val prevWeek = Weeks.previousWeekId()
+        ideasLoading = true
+        ideasError = null
+        ideasLoadJob = viewModelScope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+                val uid = runCatching { community.signIn() }.getOrNull()
+                val weekResult = community.loadWeek(week)
+                val prevResult = community.loadWeek(prevWeek)
+                val doneResult = community.loadDoneIdeas()
+                Quad(uid, weekResult, prevResult, doneResult)
+            }
+            ideasLoading = false
+            val (uid, weekResult, prevResult, doneResult) = outcome
+            if (uid != null) communityUid = uid
+            weekResult.onSuccess { list ->
+                if (week == ideasWeekId) {
+                    ideas = list
+                    ideasLoaded = true
+                    ideasError = null
+                }
+            }.onFailure { e ->
+                if (ideas.isEmpty()) ideasError = friendlyCommunityError(e)
+            }
+            prevResult.onSuccess { list ->
+                previousWinnerWeekId = prevWeek
+                previousWinner = IdeaRules.pickWinner(list)
+            }
+            doneResult.onSuccess { doneIdeas = it }
+        }
+    }
+
+    private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
+
+    fun refreshIdeas() = loadCommunity(force = true)
+
+    fun submitIdea(rawText: String) {
+        val text = rawText.trim()
+        val error = IdeaRules.validateIdea(text)
+        if (error != null) {
+            message = error
+            return
+        }
+        val id = identity
+        if (!id.hasNickname) {
+            message = "Сначала выберите ник в профиле"
+            return
+        }
+        if (ideasSubmitting) return
+        if (myIdea != null) {
+            message = "Вы уже предложили идею на этой неделе"
+            return
+        }
+        ideasSubmitting = true
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                community.submitIdea(text, id.nickname, id.avatar)
+            }
+            ideasSubmitting = false
+            result.onSuccess {
+                analytics.track(AnalyticsEvents.ideaSubmitted(text.length))
+                message = "Идея отправлена на голосование"
+                loadCommunity(force = true)
+            }.onFailure { e ->
+                message = friendlyCommunityError(e)
+            }
+        }
+    }
+
+    fun toggleIdeaLike(ideaId: String) {
+        val idea = ideas.firstOrNull { it.id == ideaId && it.weekId == ideasWeekId } ?: return
+        if (ideaId in likesInFlight) return
+        if (!Weeks.isOpen(idea.weekId)) {
+            message = "Голосование за эту неделю уже завершено"
+            return
+        }
+        val liked = !idea.likedByMe
+        likesInFlight = likesInFlight + ideaId
+        ideas = ideas.map {
+            if (it.id == ideaId) {
+                it.copy(
+                    likedByMe = liked,
+                    likeCount = (it.likeCount + if (liked) 1 else -1).coerceAtLeast(0),
+                )
+            } else it
+        }
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.setLike(idea, liked) }
+            likesInFlight = likesInFlight - ideaId
+            if (result.isSuccess) {
+                analytics.track(AnalyticsEvents.ideaLiked(liked))
+            } else {
+                ideas = ideas.map { if (it.id == ideaId) idea else it }
+                message = friendlyCommunityError(result.exceptionOrNull())
+            }
+        }
+    }
+
+    fun reportIdea(ideaId: String) {
+        val idea = ideas.firstOrNull { it.id == ideaId } ?: return
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.reportIdea(idea) }
+            result.onSuccess {
+                message = "Жалоба отправлена — идею проверит модератор"
+                loadCommunity(force = true)
+            }.onFailure { e ->
+                message = friendlyCommunityError(e)
+            }
+        }
+    }
+
+    fun loadComments(ideaId: String) {
+        val idea = ideas.firstOrNull { it.id == ideaId } ?: return
+        if (ideaId in commentsLoading) return
+        commentsLoading = commentsLoading + ideaId
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.loadComments(idea) }
+            commentsLoading = commentsLoading - ideaId
+            result.onSuccess { list ->
+                commentsByIdea = commentsByIdea + (ideaId to list)
+            }.onFailure { e ->
+                message = friendlyCommunityError(e)
+            }
+        }
+    }
+
+    fun addComment(ideaId: String, rawText: String, onResult: (Boolean) -> Unit = {}) {
+        val text = rawText.trim()
+        val error = IdeaRules.validateComment(text)
+        if (error != null) {
+            message = error
+            onResult(false)
+            return
+        }
+        val id = identity
+        if (!id.hasNickname) {
+            message = "Сначала выберите ник в профиле"
+            onResult(false)
+            return
+        }
+        val idea = ideas.firstOrNull { it.id == ideaId } ?: return
+        if (ideaId in commentSubmitting) return
+        commentSubmitting = commentSubmitting + ideaId
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                community.addComment(idea, text, id.nickname, id.avatar)
+            }
+            commentSubmitting = commentSubmitting - ideaId
+            if (result.isSuccess) {
+                onResult(true)
+                loadComments(ideaId)
+            } else {
+                message = friendlyCommunityError(result.exceptionOrNull())
+                onResult(false)
+            }
+        }
+    }
+
+    fun deleteComment(ideaId: String, commentId: String) {
+        val comment = commentsByIdea[ideaId]?.firstOrNull { it.id == commentId } ?: return
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.deleteComment(comment) }
+            result.onSuccess {
+                commentsByIdea = commentsByIdea + (
+                    ideaId to commentsByIdea[ideaId].orEmpty().filterNot { it.id == commentId }
+                )
+                message = "Комментарий удалён"
+            }.onFailure { e ->
+                message = friendlyCommunityError(e)
+            }
+        }
+    }
+
+    private fun friendlyCommunityError(error: Throwable?): String = when (error) {
+        is NicknameTakenException -> error.message ?: "Этот ник уже занят — выберите другой"
+        is IdeaAlreadySubmittedException -> error.message ?: "Вы уже предложили идею на этой неделе"
+        is CommunityUnavailableException -> error.message ?: "Нет подключения к Firebase"
+        else -> "Не удалось связаться с сервером — проверьте интернет"
+    }
+
     // ------------------------------- Stock edit -----------------------------
 
     fun updateStock(ingredient: Ingredient, count: Int) {
@@ -1110,6 +1431,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         productChoices = emptyMap()
         cookingProgress = emptyMap()
         pinnedMeals = emptyMap()
+        identity = UserIdentity()
+        identitySaving = false
+        identityError = null
+        communityUid = null
+        ideas = emptyList()
+        doneIdeas = emptyList()
+        previousWinner = null
+        previousWinnerWeekId = Weeks.previousWeekId()
+        ideasWeekId = Weeks.weekId()
+        ideasLoaded = false
+        ideasLoading = false
+        ideasError = null
+        ideasSubmitting = false
+        likesInFlight = emptySet()
+        commentsByIdea = emptyMap()
+        commentsLoading = emptySet()
+        commentSubmitting = emptySet()
         // keep the price snapshot, but return every ingredient to its default product
         catalog = buildCatalog(baseCatalog, magnitMeta ?: baseCatalog.meta, catalog.alternatives, emptyMap())
         generator = MenuGenerator(catalog)

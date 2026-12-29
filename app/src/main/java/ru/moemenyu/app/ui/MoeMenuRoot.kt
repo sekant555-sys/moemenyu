@@ -78,6 +78,7 @@ fun MoeMenuRoot(vm: AppViewModel) {
             is Screen.RecipePicker -> RecipePickerScreen(vm, current.day, current.mealType)
             Screen.Budget -> BudgetScreen(vm)
             Screen.Stock -> StockScreen(vm)
+            Screen.Week -> WeekScreen(vm)
         }
         SnackbarHost(
             hostState = snackbarHostState,
@@ -87,6 +88,7 @@ fun MoeMenuRoot(vm: AppViewModel) {
                 .then(
                     when {
                         vm.screen is Screen.Main -> Modifier.padding(bottom = 84.dp)
+                        vm.screen is Screen.Week -> Modifier.padding(bottom = 16.dp)
                         vm.screen is Screen.Recipe && (vm.screen as Screen.Recipe).day != null -> Modifier.padding(bottom = 72.dp)
                         else -> Modifier
                     }

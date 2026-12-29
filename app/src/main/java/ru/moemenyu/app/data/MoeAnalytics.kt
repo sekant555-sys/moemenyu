@@ -2,10 +2,7 @@ package ru.moemenyu.app.data
 
 import android.content.Context
 import android.os.Bundle
-import com.google.firebase.FirebaseApp
-import com.google.firebase.FirebaseOptions
 import com.google.firebase.analytics.FirebaseAnalytics
-import ru.moemenyu.app.BuildConfig
 
 /**
  * Thin wrapper around Firebase Analytics.
@@ -30,19 +27,7 @@ class MoeAnalytics(context: Context) {
     }
 
     private fun initFirebase(): FirebaseAnalytics? = runCatching {
-        if (FirebaseApp.getApps(appContext).isEmpty()) {
-            val appId = BuildConfig.FIREBASE_APP_ID
-            if (appId.isBlank()) return@runCatching null
-            val builder = FirebaseOptions.Builder()
-                .setApplicationId(appId)
-                .setApiKey(BuildConfig.FIREBASE_API_KEY)
-                .setProjectId(BuildConfig.FIREBASE_PROJECT_ID)
-                .setGcmSenderId(BuildConfig.FIREBASE_SENDER_ID)
-            if (BuildConfig.FIREBASE_STORAGE_BUCKET.isNotBlank()) {
-                builder.setStorageBucket(BuildConfig.FIREBASE_STORAGE_BUCKET)
-            }
-            FirebaseApp.initializeApp(appContext, builder.build())
-        }
+        if (FirebaseSetup.app(appContext) == null) return@runCatching null
         FirebaseAnalytics.getInstance(appContext)
     }.getOrNull()
 

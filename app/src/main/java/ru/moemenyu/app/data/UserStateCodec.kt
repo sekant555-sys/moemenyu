@@ -68,6 +68,12 @@ object UserStateCodec {
             state.pinnedMeals.forEach { (slot, recipeId) -> pinned.put(slot, recipeId) }
             root.put("pinnedMeals", pinned)
         }
+        if (state.identity.nickname.isNotBlank() || state.identity.avatar != Avatars.DEFAULT) {
+            val identity = JSONObject()
+            if (state.identity.nickname.isNotBlank()) identity.put("nickname", state.identity.nickname)
+            identity.put("avatar", Avatars.normalize(state.identity.avatar))
+            root.put("identity", identity)
+        }
         return root.toString()
     }
 
@@ -150,6 +156,12 @@ object UserStateCodec {
                     }
                     map
                 } ?: emptyMap(),
+                identity = root.optJSONObject("identity")?.let { obj ->
+                    UserIdentity(
+                        nickname = obj.optString("nickname", "").trim(),
+                        avatar = Avatars.normalize(obj.optString("avatar", Avatars.DEFAULT)),
+                    )
+                } ?: UserIdentity(),
             )
         }.getOrNull()
     }

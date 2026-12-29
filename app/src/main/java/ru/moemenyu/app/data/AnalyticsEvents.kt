@@ -15,6 +15,9 @@ object AnalyticsEvents {
     const val PRODUCT_SWAPPED = "product_swapped"
     const val PRICE_REFRESH = "price_refresh"
     const val UPDATE_CHECKED = "update_checked"
+    const val IDEA_SUBMITTED = "idea_submitted"
+    const val IDEA_LIKED = "idea_liked"
+    const val NICKNAME_SET = "nickname_set"
 
     fun appOpen(): AnalyticsEvent = AnalyticsEvent(APP_OPEN)
 
@@ -90,6 +93,15 @@ object AnalyticsEvents {
                 "update_available" to if (updateAvailable) 1 else 0,
             ),
         )
+
+    fun ideaSubmitted(length: Int): AnalyticsEvent =
+        AnalyticsEvent(IDEA_SUBMITTED, linkedMapOf("length" to length))
+
+    fun ideaLiked(liked: Boolean): AnalyticsEvent =
+        AnalyticsEvent(IDEA_LIKED, linkedMapOf("liked" to if (liked) 1 else 0))
+
+    fun nicknameSet(avatarId: String): AnalyticsEvent =
+        AnalyticsEvent(NICKNAME_SET, linkedMapOf("avatar" to avatarId))
 
     fun trigger(isManual: Boolean): String = if (isManual) "manual" else "auto"
 
