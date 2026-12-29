@@ -1,5 +1,6 @@
 package ru.moemenyu.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -7,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import ru.moemenyu.app.data.NotificationsHelper
 import ru.moemenyu.app.ui.AppViewModel
 import ru.moemenyu.app.ui.MoeMenuRoot
 import ru.moemenyu.app.ui.theme.MoeMenuTheme
@@ -23,6 +25,20 @@ class MainActivity : ComponentActivity() {
             MoeMenuTheme {
                 MoeMenuRoot(vm)
             }
+        }
+        openNotificationsFromIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        openNotificationsFromIntent(intent)
+    }
+
+    private fun openNotificationsFromIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(NotificationsHelper.EXTRA_OPEN_NOTIFICATIONS, false) == true) {
+            intent.removeExtra(NotificationsHelper.EXTRA_OPEN_NOTIFICATIONS)
+            vm.openNotifications()
         }
     }
 

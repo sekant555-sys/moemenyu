@@ -41,6 +41,33 @@ data class CommunityComment(
     val authorEmoji: String get() = Avatars.emoji(authorAvatar)
 }
 
+object NotificationType {
+    const val LIKE = "like"
+    const val COMMENT = "comment"
+    const val IN_PROGRESS = "in_progress"
+    const val DONE = "done"
+    const val WINNER = "winner"
+}
+
+/** A community notification stored in users/{uid}/notifications/{id}. */
+data class AppNotification(
+    val id: String = "",
+    val type: String = "",
+    val ideaId: String = "",
+    val weekId: String = "",
+    val ideaText: String = "",
+    val actorUid: String = "",
+    val actorNickname: String = "",
+    val actorAvatar: String = Avatars.DEFAULT,
+    val commentText: String = "",
+    val commentId: String = "",
+    val doneVersion: String = "",
+    val read: Boolean = false,
+    val createdAt: Long = 0L,
+) {
+    val actorEmoji: String get() = Avatars.emoji(actorAvatar)
+}
+
 /** An implemented request shown in the "Сделано" section. Stored in Firestore doneIdeas/{id}. */
 data class DoneIdea(
     val id: String = "",

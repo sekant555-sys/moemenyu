@@ -168,9 +168,34 @@ class FirebaseCommunityRepository(context: Context) : CommunityRepository {
             if (!ideaSnap.exists()) return@runTransaction null
             val likeSnap = tx.get(likeRef)
             val current = ideaSnap.getLong("likeCount")?.toInt() ?: 0
-            if (liked && !likeSnap.exists()) {
+            val addLike = liked && !likeSnap.exists()
+            val authorUid = ideaSnap.getString("authorUid") ?: ideaRef.id
+            val notifRef = if (addLike && authorUid != uid) {
+                firestore.collection("users").document(authorUid)
+                    .collection("notifications").document("like_${ideaRef.id}_$uid")
+            } else null
+            val notifSnap = notifRef?.let { tx.get(it) }
+            val actorSnap = if (notifRef != null && notifSnap?.exists() == false) {
+                tx.get(firestore.collection("users").document(uid))
+            } else null
+            if (addLike) {
                 tx.set(likeRef, mapOf("uid" to uid, "createdAt" to FieldValue.serverTimestamp()))
                 tx.update(ideaRef, "likeCount", current + 1)
+                if (notifRef != null && notifSnap?.exists() == false) {
+                    val text = (ideaSnap.getString("text") ?: idea.text).trim().take(120)
+                    tx.set(
+                        notifRef,
+                        notificationFields(
+                            actorUid = uid,
+                            type = NotificationType.LIKE,
+                            ideaId = ideaRef.id,
+                            weekId = idea.weekId,
+                            ideaText = text,
+                            actorNickname = actorSnap?.getString("nickname").orEmpty(),
+                            actorAvatar = Avatars.normalize(actorSnap?.getString("avatar")),
+                        ),
+                    )
+                }
             } else if (!liked && likeSnap.exists()) {
                 tx.delete(likeRef)
                 tx.update(ideaRef, "likeCount", (current - 1).coerceAtLeast(0))
@@ -233,18 +258,40 @@ class FirebaseCommunityRepository(context: Context) : CommunityRepository {
         avatarId: String,
     ): Result<Unit> = runCatching {
         val uid = signIn()
-        val commentRef = db().collection("weeks").document(idea.weekId)
+        val firestore = db()
+        val commentRef = firestore.collection("weeks").document(idea.weekId)
             .collection("ideas").document(idea.id)
             .collection("comments").document()
-        commentRef.set(
+        val batch = firestore.batch()
+        batch.set(
+            commentRef,
             mapOf(
                 "text" to text.trim(),
                 "authorUid" to uid,
                 "authorNickname" to nickname.trim(),
                 "authorAvatar" to avatarId,
                 "createdAt" to FieldValue.serverTimestamp(),
+            ),
+        )
+        if (idea.authorUid.isNotBlank() && idea.authorUid != uid) {
+            val notifRef = firestore.collection("users").document(idea.authorUid)
+                .collection("notifications").document("comment_${commentRef.id}")
+            batch.set(
+                notifRef,
+                notificationFields(
+                    actorUid = uid,
+                    type = NotificationType.COMMENT,
+                    ideaId = idea.id,
+                    weekId = idea.weekId,
+                    ideaText = idea.text.trim().take(120),
+                    actorNickname = nickname,
+                    actorAvatar = avatarId,
+                    commentText = text.trim().take(200),
+                    commentId = commentRef.id,
+                ),
             )
-        ).awaitResult()
+        }
+        batch.commit().awaitResult()
         Unit
     }
 
@@ -255,6 +302,103 @@ class FirebaseCommunityRepository(context: Context) : CommunityRepository {
             .collection("comments").document(comment.id)
             .delete()
             .awaitResult()
+        Unit
+    }
+
+    override suspend fun loadNotifications(): Result<List<AppNotification>> = runCatching {
+        val uid = signIn()
+        val snapshot = db().collection("users").document(uid).collection("notifications")
+            .orderBy("createdAt", Query.Direction.DESCENDING)
+            .limit(50)
+            .get()
+            .awaitResult()
+        snapshot.documents.mapNotNull { doc ->
+            val type = doc.getString("type") ?: return@mapNotNull null
+            AppNotification(
+                id = doc.id,
+                type = type,
+                ideaId = doc.getString("ideaId").orEmpty(),
+                weekId = doc.getString("weekId").orEmpty(),
+                ideaText = doc.getString("ideaText").orEmpty(),
+                actorUid = doc.getString("actorUid").orEmpty(),
+                actorNickname = doc.getString("actorNickname").orEmpty(),
+                actorAvatar = Avatars.normalize(doc.getString("actorAvatar")),
+                commentText = doc.getString("commentText").orEmpty(),
+                commentId = doc.getString("commentId").orEmpty(),
+                doneVersion = doc.getString("doneVersion").orEmpty(),
+                read = doc.getBoolean("read") ?: false,
+                createdAt = readTimestamp(doc.get("createdAt")),
+            )
+        }
+    }
+
+    override suspend fun markNotificationRead(id: String): Result<Unit> = runCatching {
+        val uid = signIn()
+        db().collection("users").document(uid).collection("notifications")
+            .document(id).update("read", true).awaitResult()
+        Unit
+    }
+
+    override suspend fun markAllNotificationsRead(): Result<Unit> = runCatching {
+        val uid = signIn()
+        val firestore = db()
+        val snapshot = firestore.collection("users").document(uid).collection("notifications")
+            .whereEqualTo("read", false)
+            .limit(100)
+            .get()
+            .awaitResult()
+        if (snapshot.isEmpty) return@runCatching
+        val batch = firestore.batch()
+        for (doc in snapshot.documents) batch.update(doc.reference, "read", true)
+        batch.commit().awaitResult()
+        Unit
+    }
+
+    override suspend fun ensureOwnNotifications(
+        ideas: List<CommunityIdea>,
+        winner: CommunityIdea?,
+        winnerWeekId: String,
+    ): Result<Unit> = runCatching {
+        val uid = signIn()
+        val firestore = db()
+        val items = LinkedHashMap<String, Map<String, Any?>>()
+        for (idea in ideas) {
+            if (idea.authorUid != uid) continue
+            when (idea.status) {
+                IdeaStatus.IN_PROGRESS -> items["status_in_progress_${idea.id}"] = notificationFields(
+                    actorUid = uid,
+                    type = NotificationType.IN_PROGRESS,
+                    ideaId = idea.id,
+                    weekId = idea.weekId,
+                    ideaText = idea.text.trim().take(120),
+                )
+                IdeaStatus.DONE -> items["status_done_${idea.id}_${idea.doneVersion}"] = notificationFields(
+                    actorUid = uid,
+                    type = NotificationType.DONE,
+                    ideaId = idea.id,
+                    weekId = idea.weekId,
+                    ideaText = idea.text.trim().take(120),
+                    doneVersion = idea.doneVersion,
+                )
+            }
+        }
+        if (winner != null && winner.authorUid == uid) {
+            items["winner_${winnerWeekId}_${winner.id}"] = notificationFields(
+                actorUid = uid,
+                type = NotificationType.WINNER,
+                ideaId = winner.id,
+                weekId = winnerWeekId,
+                ideaText = winner.text.trim().take(120),
+            )
+        }
+        for ((notifId, fields) in items) {
+            val ref = firestore.collection("users").document(uid)
+                .collection("notifications").document(notifId)
+            firestore.runTransaction { tx ->
+                if (!tx.get(ref).exists()) tx.set(ref, fields)
+                null
+            }.awaitResult()
+        }
         Unit
     }
 
@@ -299,6 +443,32 @@ class FirebaseCommunityRepository(context: Context) : CommunityRepository {
             hidden = doc.getBoolean("hidden") ?: false,
         )
     }
+
+    private fun notificationFields(
+        actorUid: String,
+        type: String,
+        ideaId: String,
+        weekId: String,
+        ideaText: String,
+        actorNickname: String = "",
+        actorAvatar: String = Avatars.DEFAULT,
+        commentText: String = "",
+        commentId: String = "",
+        doneVersion: String = "",
+    ): Map<String, Any?> = mapOf(
+        "type" to type,
+        "ideaId" to ideaId,
+        "weekId" to weekId,
+        "ideaText" to ideaText,
+        "actorUid" to actorUid,
+        "actorNickname" to actorNickname.trim(),
+        "actorAvatar" to Avatars.normalize(actorAvatar),
+        "commentText" to commentText,
+        "commentId" to commentId,
+        "doneVersion" to doneVersion,
+        "read" to false,
+        "createdAt" to FieldValue.serverTimestamp(),
+    )
 
     private fun readTimestamp(value: Any?): Long = when (value) {
         is com.google.firebase.Timestamp -> value.toDate().time

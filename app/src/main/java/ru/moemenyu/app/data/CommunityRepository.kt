@@ -25,5 +25,18 @@ interface CommunityRepository {
 
     suspend fun deleteComment(comment: CommunityComment): Result<Unit>
 
+    suspend fun loadNotifications(): Result<List<AppNotification>>
+
+    suspend fun markNotificationRead(id: String): Result<Unit>
+
+    suspend fun markAllNotificationsRead(): Result<Unit>
+
+    /** Creates notifications for the owner's ideas that changed status / won the week. */
+    suspend fun ensureOwnNotifications(
+        ideas: List<CommunityIdea>,
+        winner: CommunityIdea?,
+        winnerWeekId: String,
+    ): Result<Unit>
+
     suspend fun loadDoneIdeas(): Result<List<DoneIdea>>
 }

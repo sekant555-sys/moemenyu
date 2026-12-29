@@ -18,6 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -79,6 +81,22 @@ fun IdeasScreen(vm: AppViewModel) {
                 title = "Идеи сообщества",
                 subtitle = "Одна идея в неделю · побеждает та, что набрала больше лайков",
                 trailing = {
+                    BadgedBox(
+                        badge = {
+                            if (vm.unreadNotifications > 0) {
+                                Badge { Text(if (vm.unreadNotifications > 99) "99+" else vm.unreadNotifications.toString()) }
+                            }
+                        }
+                    ) {
+                        IconButton(onClick = vm::openNotifications) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_notifications),
+                                contentDescription = "Уведомления",
+                                tint = colors.onSurfaceVariant,
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    }
                     IconButton(onClick = vm::refreshIdeas, enabled = !vm.ideasLoading) {
                         Icon(
                             painter = painterResource(R.drawable.ic_refresh),

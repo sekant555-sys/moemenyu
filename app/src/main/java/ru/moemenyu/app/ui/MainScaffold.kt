@@ -112,7 +112,23 @@ fun MainScaffold(vm: AppViewModel) {
                             selected = currentTab == index,
                             onClick = { vm.switchTab(index) },
                             icon = {
-                                Icon(painterResource(item.icon), contentDescription = item.label, modifier = Modifier.size(24.dp))
+                                val showBadge = index == Tabs.IDEAS && vm.unreadNotifications > 0
+                                if (showBadge) {
+                                    BadgedBox(
+                                        badge = {
+                                            Badge {
+                                                Text(
+                                                    if (vm.unreadNotifications > 99) "99+" else vm.unreadNotifications.toString(),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                )
+                                            }
+                                        }
+                                    ) {
+                                        Icon(painterResource(item.icon), contentDescription = item.label, modifier = Modifier.size(24.dp))
+                                    }
+                                } else {
+                                    Icon(painterResource(item.icon), contentDescription = item.label, modifier = Modifier.size(24.dp))
+                                }
                             },
                             label = { Text(item.label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                             colors = NavigationBarItemDefaults.colors(

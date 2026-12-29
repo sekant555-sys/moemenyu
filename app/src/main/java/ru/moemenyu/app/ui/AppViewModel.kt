@@ -25,6 +25,7 @@ import ru.moemenyu.app.BuildConfig
 import ru.moemenyu.app.MoeMenuApp
 import ru.moemenyu.app.data.Allergens
 import ru.moemenyu.app.data.AnalyticsEvents
+import ru.moemenyu.app.data.AppNotification
 import ru.moemenyu.app.data.Appliances
 import ru.moemenyu.app.data.Avatars
 import ru.moemenyu.app.data.Cart
@@ -82,6 +83,7 @@ sealed interface Screen {
     data object Budget : Screen
     data object Stock : Screen
     data object Week : Screen
+    data object Notifications : Screen
 }
 
 object Tabs {
@@ -170,6 +172,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var commentSubmitting by mutableStateOf<Set<String>>(emptySet())
         private set
+    var notifications by mutableStateOf<List<AppNotification>>(emptyList())
+        private set
+    var notificationsLoading by mutableStateOf(false)
+        private set
+    var notificationsError by mutableStateOf<String?>(null)
+        private set
+    val unreadNotifications: Int get() = notifications.count { !it.read }
     private var ideasLoadJob: Job? = null
 
     var screen by mutableStateOf<Screen>(Screen.Welcome)
@@ -251,6 +260,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         analytics.track(AnalyticsEvents.appOpen())
         checkForUpdatesOnStart()
         maybeAutoRefreshMagnitPrices()
+        if (identity.hasNickname) loadNotifications()
     }
 
     // ------------------------------ Bootstrap -------------------------------
@@ -372,6 +382,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         Screen.Budget -> "budget"
         Screen.Stock -> "stock"
         Screen.Week -> "week"
+        Screen.Notifications -> "notifications"
         is Screen.Recipe -> "recipe"
         is Screen.Cooking -> "cooking"
         is Screen.RecipePicker -> "recipe_picker"
@@ -651,7 +662,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun switchTab(tab: Int) {
         backStack.clear()
         screen = Screen.Main(tab)
-        if (tab == Tabs.IDEAS) loadCommunity()
+        if (tab == Tabs.IDEAS) {
+            loadCommunity()
+            loadNotifications()
+        }
     }
 
     fun openRecipe(recipeId: String, day: Int? = null, mealType: String? = null) {
@@ -1215,6 +1229,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val weekResult = community.loadWeek(week)
                 val prevResult = community.loadWeek(prevWeek)
                 val doneResult = community.loadDoneIdeas()
+                if (uid != null) {
+                    val weekIdeas = weekResult.getOrNull().orEmpty()
+                    val prevIdeas = prevResult.getOrNull().orEmpty()
+                    runCatching {
+                        community.ensureOwnNotifications(
+                            ideas = weekIdeas + prevIdeas,
+                            winner = IdeaRules.pickWinner(prevIdeas),
+                            winnerWeekId = prevWeek,
+                        )
+                    }
+                }
                 Quad(uid, weekResult, prevResult, doneResult)
             }
             ideasLoading = false
@@ -1234,6 +1259,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 previousWinner = IdeaRules.pickWinner(list)
             }
             doneResult.onSuccess { doneIdeas = it }
+            if (identity.hasNickname) loadNotifications()
         }
     }
 
@@ -1378,6 +1404,59 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ----------------------------- Notifications ----------------------------
+
+    fun openNotifications() {
+        navigate(Screen.Notifications)
+        loadNotifications()
+    }
+
+    fun loadNotifications() {
+        if (notificationsLoading) return
+        notificationsLoading = true
+        notificationsError = null
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.loadNotifications() }
+            notificationsLoading = false
+            result.onSuccess { list ->
+                notifications = list
+                notificationsError = null
+            }.onFailure { e ->
+                notificationsError = friendlyCommunityError(e)
+            }
+        }
+    }
+
+    fun markNotificationRead(id: String) {
+        val target = notifications.firstOrNull { it.id == id } ?: return
+        if (target.read) return
+        notifications = notifications.map { if (it.id == id) it.copy(read = true) else it }
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.markNotificationRead(id) }
+            if (result.isFailure) {
+                notifications = notifications.map { if (it.id == id) target else it }
+            }
+        }
+    }
+
+    fun markAllNotificationsRead() {
+        if (notifications.none { !it.read }) return
+        val before = notifications
+        notifications = notifications.map { it.copy(read = true) }
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { community.markAllNotificationsRead() }
+            if (result.isFailure) {
+                notifications = before
+                message = friendlyCommunityError(result.exceptionOrNull())
+            }
+        }
+    }
+
+    fun openNotification(notification: AppNotification) {
+        markNotificationRead(notification.id)
+        switchTab(Tabs.IDEAS)
+    }
+
     private fun friendlyCommunityError(error: Throwable?): String = when (error) {
         is NicknameTakenException -> error.message ?: "Этот ник уже занят — выберите другой"
         is IdeaAlreadySubmittedException -> error.message ?: "Вы уже предложили идею на этой неделе"
@@ -1448,6 +1527,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         commentsByIdea = emptyMap()
         commentsLoading = emptySet()
         commentSubmitting = emptySet()
+        notifications = emptyList()
+        notificationsLoading = false
+        notificationsError = null
         // keep the price snapshot, but return every ingredient to its default product
         catalog = buildCatalog(baseCatalog, magnitMeta ?: baseCatalog.meta, catalog.alternatives, emptyMap())
         generator = MenuGenerator(catalog)

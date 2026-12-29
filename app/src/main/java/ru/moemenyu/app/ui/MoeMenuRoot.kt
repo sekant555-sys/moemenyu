@@ -79,6 +79,7 @@ fun MoeMenuRoot(vm: AppViewModel) {
             Screen.Budget -> BudgetScreen(vm)
             Screen.Stock -> StockScreen(vm)
             Screen.Week -> WeekScreen(vm)
+            Screen.Notifications -> ru.moemenyu.app.ui.screens.NotificationsScreen(vm)
         }
         SnackbarHost(
             hostState = snackbarHostState,

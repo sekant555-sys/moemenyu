@@ -20,6 +20,65 @@ service cloud.firestore {
         && request.resource.data.nickname.size() >= 2
         && request.resource.data.nickname.size() <= 20;
       allow delete: if signedIn() && request.auth.uid == uid;
+
+      // Likes / comments / status notifications for the user's own ideas.
+      match /notifications/{notifId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow update: if signedIn() && request.auth.uid == uid
+          && changedOnly(['read'])
+          && request.resource.data.read is bool;
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly([
+            'type', 'ideaId', 'weekId', 'ideaText', 'actorUid', 'actorNickname', 'actorAvatar',
+            'commentText', 'commentId', 'doneVersion', 'read', 'createdAt'
+          ])
+          && request.resource.data.read == false
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.type is string
+          && request.resource.data.ideaId is string
+          && request.resource.data.weekId is string
+          && request.resource.data.ideaText is string
+          && request.resource.data.actorUid is string
+          && request.resource.data.actorNickname is string
+          && request.resource.data.actorAvatar is string
+          && request.resource.data.commentText is string
+          && request.resource.data.commentId is string
+          && request.resource.data.doneVersion is string
+          && (
+            // Owner: status change or weekly win for the owner's own idea.
+            (request.auth.uid == uid
+              && request.resource.data.actorUid == uid
+              && request.resource.data.type in ['in_progress', 'done', 'winner']
+              && request.resource.data.commentText == ''
+              && request.resource.data.commentId == ''
+              && (notifId.matches('status_(in_progress|done)_.*') || notifId.matches('winner_.*'))
+              && exists(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId))
+              && get(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId)).data.authorUid == uid)
+            ||
+            // Another user liked the idea; the like document is created in the same transaction.
+            (request.auth.uid != uid
+              && request.resource.data.type == 'like'
+              && request.resource.data.actorUid == request.auth.uid
+              && request.resource.data.commentText == ''
+              && request.resource.data.commentId == ''
+              && request.resource.data.doneVersion == ''
+              && notifId == 'like_' + request.resource.data.ideaId + '_' + request.auth.uid
+              && exists(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId))
+              && get(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId)).data.authorUid == uid
+              && existsAfter(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId)/likes/$(request.auth.uid)))
+            ||
+            // Another user commented; the notification is created in the same batch as the comment.
+            (request.auth.uid != uid
+              && request.resource.data.type == 'comment'
+              && request.resource.data.actorUid == request.auth.uid
+              && request.resource.data.doneVersion == ''
+              && request.resource.data.commentId.size() > 0
+              && notifId == 'comment_' + request.resource.data.commentId
+              && exists(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId))
+              && get(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId)).data.authorUid == uid
+              && existsAfter(/databases/$(database)/documents/weeks/$(request.resource.data.weekId)/ideas/$(request.resource.data.ideaId)/comments/$(request.resource.data.commentId)))
+          );
+      }
     }
 
     // Nickname uniqueness reservation: nicknames/{lowercaseNickname}.
