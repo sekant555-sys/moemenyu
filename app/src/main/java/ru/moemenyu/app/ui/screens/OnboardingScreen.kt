@@ -2,6 +2,10 @@
 
 package ru.moemenyu.app.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -33,12 +38,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,8 +61,10 @@ import ru.moemenyu.app.data.Cuisines
 import ru.moemenyu.app.data.Diet
 import ru.moemenyu.app.data.Dislikes
 import ru.moemenyu.app.data.Fmt
+import androidx.core.content.ContextCompat
 import ru.moemenyu.app.data.Ingredient
 import ru.moemenyu.app.data.MealTypes
+import ru.moemenyu.app.domain.PantryVoiceResult
 import ru.moemenyu.app.ui.AppViewModel
 import ru.moemenyu.app.ui.components.ChipButton
 import ru.moemenyu.app.ui.components.CircleIconButton
@@ -591,6 +605,19 @@ private fun TasteStep(vm: AppViewModel) {
 private fun PantryStep(vm: AppViewModel) {
     val draft = vm.draft
     val colors = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    var hasMicPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                PackageManager.PERMISSION_GRANTED
+        )
+    }
+    val micLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        hasMicPermission = granted
+        if (granted) vm.startPantryVoice() else vm.message = "Без разрешения на микрофон голосовой ввод недоступен"
+    }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp),
@@ -602,6 +629,42 @@ private fun PantryStep(vm: AppViewModel) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
+        }
+        item {
+            SoftCard(modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    EmojiTile(
+                        emoji = "🎤",
+                        size = 44.dp,
+                        emojiSize = 22,
+                        background = colors.primaryContainer.copy(alpha = 0.6f),
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Сказать голосом", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Например: «дома есть яйца, молоко и гречка»",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                PrimaryButton(
+                    text = if (vm.voiceBusy) vm.voiceStage ?: "Слушаю…" else "🎤 Сказать, что есть дома",
+                    onClick = {
+                        if (hasMicPermission) vm.startPantryVoice() else micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    },
+                    enabled = !vm.voiceBusy,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Распознавание работает офлайн на телефоне, запись не сохраняется и никуда не отправляется.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
         }
         item {
             SoftCard(modifier = Modifier.fillMaxWidth()) {
@@ -657,4 +720,82 @@ private fun PantryStep(vm: AppViewModel) {
             HintCard("🏠", "Заготовки можно добавить и позже — в профиле, в разделе «Домашние заготовки». Указывайте количество на неделю.", container = colors.tertiaryContainer.copy(alpha = 0.55f))
         }
     }
+    vm.voiceResult?.let { result ->
+        PantryVoiceDialog(vm, result)
+    }
+}
+
+@Composable
+private fun PantryVoiceDialog(vm: AppViewModel, result: PantryVoiceResult) {
+    val colors = MaterialTheme.colorScheme
+    var addSelected by remember(result) { mutableStateOf(result.add) }
+    var removeSelected by remember(result) { mutableStateOf(result.remove) }
+    AlertDialog(
+        onDismissRequest = { if (!vm.voiceBusy) vm.dismissPantryVoice() },
+        containerColor = colors.surfaceContainerLowest,
+        shape = RoundedCornerShape(28.dp),
+        title = { Text(if (result.isEmpty) "Не расслышал продукты" else "Что я услышал") },
+        text = {
+            Column {
+                Text(
+                    "«${result.rawText.ifBlank { "…" }}»",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(10.dp))
+                if (result.isEmpty) {
+                    Text(
+                        "Попробуйте сказать иначе, например: «дома есть яйца, молоко и гречка».",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                } else {
+                    Text("Отметьте, что применить:", style = MaterialTheme.typography.labelLarge)
+                    Spacer(Modifier.height(8.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        addSelected.sorted().forEach { id ->
+                            val ingredient = vm.ingredient(id) ?: return@forEach
+                            val on = id in addSelected
+                            ChipButton(
+                                text = "+ ${pantryLabel(ingredient)}",
+                                emoji = ingredient.emoji,
+                                selected = on,
+                                onClick = { addSelected = if (on) addSelected - id else addSelected + id },
+                            )
+                        }
+                        removeSelected.sorted().forEach { id ->
+                            val ingredient = vm.ingredient(id) ?: return@forEach
+                            val on = id in removeSelected
+                            ChipButton(
+                                text = "− ${pantryLabel(ingredient)}",
+                                emoji = ingredient.emoji,
+                                selected = on,
+                                onClick = { removeSelected = if (on) removeSelected - id else removeSelected + id },
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            if (result.isEmpty) {
+                TextButton(onClick = {
+                    vm.dismissPantryVoice()
+                    vm.startPantryVoice()
+                }) { Text("Повторить", fontWeight = FontWeight.SemiBold) }
+            } else {
+                TextButton(onClick = {
+                    vm.applyPantryVoice(addSelected, removeSelected)
+                }) { Text("Применить", fontWeight = FontWeight.SemiBold) }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { vm.dismissPantryVoice() }) {
+                Text(if (result.isEmpty) "Закрыть" else "Отмена")
+            }
+        },
+    )
 }

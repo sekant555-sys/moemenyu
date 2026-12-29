@@ -69,8 +69,13 @@ import ru.moemenyu.app.data.UserStore
 import ru.moemenyu.app.data.WeekPlan
 import ru.moemenyu.app.domain.IdeaRules
 import ru.moemenyu.app.domain.MenuGenerator
+import ru.moemenyu.app.domain.PantryVoiceParser
+import ru.moemenyu.app.domain.PantryVoiceResult
 import ru.moemenyu.app.domain.TodayPlan
 import ru.moemenyu.app.domain.Weeks
+import ru.moemenyu.app.voice.TinyAsr
+import ru.moemenyu.app.voice.VoiceModelManager
+import ru.moemenyu.app.voice.VoiceRecorder
 import kotlin.random.Random
 
 sealed interface Screen {
@@ -200,6 +205,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var selectedDay by mutableStateOf(0)
     var message by mutableStateOf<String?>(null)
     var showResetDialog by mutableStateOf(false)
+
+    // Voice input for "Что есть дома" (TinyASR, offline)
+    var voiceBusy by mutableStateOf(false)
+        private set
+    var voiceStage by mutableStateOf<String?>(null)
+        private set
+    var voiceResult by mutableStateOf<PantryVoiceResult?>(null)
+        private set
 
     // Update check (GitHub Releases) — the only network feature, can be disabled in Profile
     private val updateRepository = UpdateRepository()
@@ -1464,6 +1477,81 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         else -> "Не удалось связаться с сервером — проверьте интернет"
     }
 
+    // ------------------------------ Voice pantry ----------------------------
+
+    /** Records 5 seconds, recognizes Russian speech offline and parses pantry products. */
+    fun startPantryVoice() {
+        if (voiceBusy) return
+        voiceBusy = true
+        voiceResult = null
+        voiceStage = "Готовлю модель…"
+        viewModelScope.launch {
+            val app = getApplication<Application>()
+            val model = VoiceModelManager.ensureLoaded(app)
+            if (model.isFailure) {
+                voiceBusy = false
+                voiceStage = null
+                message = "Голосовой ввод недоступен: ${model.exceptionOrNull()?.message ?: "ошибка"}"
+                return@launch
+            }
+            voiceStage = "Слушаю… говорите (5 сек)"
+            val recorded = withContext(Dispatchers.IO) { runCatching { VoiceRecorder.record(5) } }
+            if (recorded.isFailure) {
+                voiceBusy = false
+                voiceStage = null
+                message = "Не удалось записать: ${recorded.exceptionOrNull()?.message ?: "проверьте микрофон"}"
+                return@launch
+            }
+            val pcm = recorded.getOrDefault(FloatArray(0))
+            if (pcm.isEmpty()) {
+                voiceBusy = false
+                voiceStage = null
+                message = "Не удалось записать звук"
+                return@launch
+            }
+            voiceStage = "Распознаю…"
+            val raw = withContext(Dispatchers.IO) { runCatching { TinyAsr.decode(pcm, "ru") }.getOrDefault("") }
+            val recognizedText = extractRecognizedText(raw)
+            val parsed = PantryVoiceParser.parse(recognizedText)
+            voiceBusy = false
+            voiceStage = null
+            voiceResult = parsed
+        }
+    }
+
+    fun dismissPantryVoice() {
+        voiceResult = null
+    }
+
+    /** Applies confirmed voice results to the draft pantry (onboarding / profile edit step 4). */
+    fun applyPantryVoice(add: Set<String>, remove: Set<String>) {
+        val allowed = pantryIds
+        val cleanAdd = add.filter { it in allowed }.toSet()
+        val cleanRemove = remove.filter { it in allowed }.toSet()
+        draft = draft.copy(pantry = (draft.pantry + cleanAdd) - cleanRemove)
+        voiceResult = null
+        val total = draft.pantry.size
+        message = if (total == 0) "Продукты дома очищены" else "Продукты дома: отмечено $total"
+    }
+
+    private fun extractRecognizedText(rawJsonLines: String): String {
+        if (rawJsonLines.isBlank()) return ""
+        val sb = StringBuilder()
+        val regex = Regex("\"text\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"")
+        for (match in regex.findAll(rawJsonLines)) {
+            val text = match.groupValues[1]
+                .replace("\\\"", "\"")
+                .replace("\\\\", "\\")
+                .replace("\\n", " ")
+                .replace("\\t", " ")
+            if (text.isNotBlank()) {
+                if (sb.isNotEmpty()) sb.append(' ')
+                sb.append(text)
+            }
+        }
+        return sb.toString()
+    }
+
     // ------------------------------- Stock edit -----------------------------
 
     fun updateStock(ingredient: Ingredient, count: Int) {
@@ -1497,6 +1585,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         draft = Profile()
         onboardingStep = 0
         onboardingError = null
+        voiceBusy = false
+        voiceStage = null
+        voiceResult = null
         selectedDay = 0
         backStack.clear()
         store.clear()

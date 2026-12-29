@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Local notifications about likes/comments on the user's ideas (Android 13+). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Offline voice input for "Что есть дома" (recorded audio is never stored or sent). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- No advertising identifiers or ad signals: analytics stays anonymous. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
